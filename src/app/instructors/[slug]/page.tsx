@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getAllInstructors, getInstructorBySlug } from "@/lib/content/instructors";
-import { PortraitPlaceholder } from "@/components/ui/portrait-placeholder";
+import { InstructorPortrait } from "@/components/ui/instructor-portrait";
 import { MDXContent } from "@/components/mdx-content";
 import { RattanDivider } from "@/components/ui/rattan-divider";
 
@@ -36,7 +36,7 @@ export default async function InstructorDetailPage({
     <div className="mx-auto max-w-5xl px-4 py-20 sm:px-6 lg:px-8">
       <div className="grid grid-cols-1 gap-12 lg:grid-cols-[320px_1fr]">
         <div>
-          <PortraitPlaceholder name={instructor.name} className="w-full" />
+          <InstructorPortrait name={instructor.name} image={instructor.image} sizes="(min-width: 1024px) 24rem, 100vw" className="w-full" />
           <dl className="mt-6 space-y-4 border-t border-surface-border pt-6 text-sm">
             {instructor.rank && (
               <div>

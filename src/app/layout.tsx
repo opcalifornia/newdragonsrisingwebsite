@@ -27,6 +27,14 @@ export const metadata: Metadata = {
   },
   description: siteConfig.description,
   metadataBase: new URL(siteConfig.url),
+  openGraph: {
+    type: "website",
+    siteName: siteConfig.name,
+    title: `${siteConfig.name} — home of the Mestizo Method`,
+    description: siteConfig.description,
+    images: [{ url: "/brand/og-base.jpg", width: 1200, height: 630, alt: "The New Dragons Rising crest over the dojo floor." }],
+  },
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -36,6 +44,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${cinzel.variable} ${inter.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col bg-black text-text-body">
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-sm focus:bg-white focus:px-4 focus:py-2 focus:text-black"
+        >
+          Skip to content
+        </a>
         <JsonLd
           data={{
             "@context": "https://schema.org",
@@ -58,7 +72,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         />
         <CartProvider>
           <SiteHeader />
-          <main className="flex-1">{children}</main>
+          <main id="main" className="flex-1">{children}</main>
           <SiteFooter />
           <CookieConsent />
           <AnalyticsGate />

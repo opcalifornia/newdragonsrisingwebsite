@@ -1,14 +1,7 @@
 "use client";
 
-import {
-  createContext,
-  useCallback,
-  useContext,
-  useEffect,
-  useMemo,
-  useState,
-  type ReactNode,
-} from "react";
+import { createContext, useCallback, useContext, useMemo, type ReactNode } from "react";
+import { createLocalStore } from "@/lib/local-store";
 
 export type CartItem = {
   slug: string;
@@ -30,65 +23,51 @@ type CartContextValue = {
 
 const CartContext = createContext<CartContextValue | null>(null);
 
-const STORAGE_KEY = "ndr-cart";
+const store = createLocalStore("ndr-cart");
+
+function parse(raw: string | null | undefined): CartItem[] {
+  if (!raw) return [];
+  try {
+    const value = JSON.parse(raw);
+    return Array.isArray(value) ? value : [];
+  } catch {
+    return [];
+  }
+}
+
+/** Reads the latest stored cart, applies a change, writes it back. */
+function update(change: (items: CartItem[]) => CartItem[]) {
+  store.write(JSON.stringify(change(parse(store.read()))));
+}
 
 export function CartProvider({ children }: { children: ReactNode }) {
-  const [items, setItems] = useState<CartItem[]>([]);
-  const [hydrated, setHydrated] = useState(false);
-
-  useEffect(() => {
-    try {
-      const raw = window.localStorage.getItem(STORAGE_KEY);
-      if (raw) setItems(JSON.parse(raw));
-    } catch {
-      // localStorage unavailable — cart just starts empty
-    }
-    setHydrated(true);
-  }, []);
-
-  useEffect(() => {
-    if (!hydrated) return;
-    try {
-      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
-    } catch {
-      // ignore
-    }
-  }, [items, hydrated]);
+  // The cart lives in localStorage; this renders straight from it.
+  const raw = store.useRaw();
+  const items = useMemo(() => parse(raw), [raw]);
 
   const addItem = useCallback<CartContextValue["addItem"]>((item, quantity = 1) => {
-    setItems((prev) => {
-      const existing = prev.find(
-        (i) => i.slug === item.slug && i.variant === item.variant,
-      );
+    update((prev) => {
+      const existing = prev.find((i) => i.slug === item.slug && i.variant === item.variant);
       if (existing) {
-        return prev.map((i) =>
-          i === existing ? { ...i, quantity: i.quantity + quantity } : i,
-        );
+        return prev.map((i) => (i === existing ? { ...i, quantity: i.quantity + quantity } : i));
       }
       return [...prev, { ...item, quantity }];
     });
   }, []);
 
   const removeItem = useCallback<CartContextValue["removeItem"]>((slug, variant) => {
-    setItems((prev) =>
-      prev.filter((i) => !(i.slug === slug && i.variant === variant)),
+    update((prev) => prev.filter((i) => !(i.slug === slug && i.variant === variant)));
+  }, []);
+
+  const setQuantity = useCallback<CartContextValue["setQuantity"]>((slug, variant, quantity) => {
+    update((prev) =>
+      prev
+        .map((i) => (i.slug === slug && i.variant === variant ? { ...i, quantity } : i))
+        .filter((i) => i.quantity > 0),
     );
   }, []);
 
-  const setQuantity = useCallback<CartContextValue["setQuantity"]>(
-    (slug, variant, quantity) => {
-      setItems((prev) =>
-        prev
-          .map((i) =>
-            i.slug === slug && i.variant === variant ? { ...i, quantity } : i,
-          )
-          .filter((i) => i.quantity > 0),
-      );
-    },
-    [],
-  );
-
-  const clear = useCallback(() => setItems([]), []);
+  const clear = useCallback(() => update(() => []), []);
 
   const count = useMemo(
     () => items.reduce((sum, i) => sum + i.quantity, 0),

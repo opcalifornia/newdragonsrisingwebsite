@@ -4,9 +4,9 @@ import { verifySession, getUser } from "@/lib/auth/dal";
 import { logout } from "@/app/actions/auth";
 import { RattanDivider } from "@/components/ui/rattan-divider";
 import { getEnrollmentsForUser, computeProgress } from "@/lib/db/enrollments";
+import { getSubscription } from "@/lib/db/subscriptions";
 import { getOrdersForUser } from "@/lib/db/orders";
 import { getModuleBySlug } from "@/lib/data/modules";
-import { isStripeConfigured } from "@/lib/stripe";
 
 export const metadata: Metadata = { title: "My Account" };
 
@@ -27,9 +27,11 @@ export default async function AccountPage() {
       const m = getModuleBySlug(e.moduleSlug);
       if (!m) return null;
       const totalLessons = m.curriculum.flatMap((u) => u.lessons).length;
-      return { module: m, progress: computeProgress(e, totalLessons) };
+      return { module: m, progress: computeProgress(e, totalLessons), completedAt: e.completedAt };
     })
-    .filter((x): x is { module: NonNullable<ReturnType<typeof getModuleBySlug>>; progress: number } => x !== null);
+    .filter((x) => x !== null);
+
+  const subscription = await getSubscription(session.userId);
 
   const orders = await getOrdersForUser(session.userId);
 
@@ -66,45 +68,46 @@ export default async function AccountPage() {
         {enrolledModules.length === 0 ? (
           <p className="mt-6 text-text-muted">
             You&rsquo;re not enrolled in any training modules yet.{" "}
-            <Link href="/modules" className="text-white underline underline-offset-4">
-              Browse the catalog
+            <Link href="/academy" className="text-white underline underline-offset-4">
+              Browse the Academy
             </Link>
             .
           </p>
         ) : (
           <div className="mt-6 space-y-4">
-            {enrolledModules.map(({ module: m, progress }) => (
-              <Link
-                key={m.slug}
-                href={`/modules/${m.slug}`}
-                className="block rounded-sm border border-surface-border p-5 hover:border-white/30"
-              >
+            {enrolledModules.map(({ module: m, progress, completedAt }) => (
+              <div key={m.slug} className="rounded-sm border border-surface-border p-5">
                 <div className="flex items-center justify-between">
-                  <p className="text-white">{m.title}</p>
+                  <Link href={`/modules/${m.slug}`} className="text-white hover:text-gold-highlight">
+                    {m.title}
+                  </Link>
                   <p className="text-sm text-text-muted">{progress}%</p>
                 </div>
                 <div className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-surface-border">
-                  <div
-                    className="h-full rounded-full bg-red-core"
-                    style={{ width: `${progress}%` }}
-                  />
+                  <div className="h-full rounded-full bg-red-core" style={{ width: `${progress}%` }} />
                 </div>
-                {progress >= 100 && (
-                  <p className="mt-3 text-xs text-red-highlight">
-                    Certificate of completion earned
-                  </p>
-                )}
-              </Link>
+                <div className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm">
+                  <Link href={`/modules/${m.slug}`} className="text-text-body underline hover:text-white">
+                    Continue
+                  </Link>
+                  <Link href={`/academy/testing?course=${m.slug}`} className="text-text-body underline hover:text-white">
+                    Test for rank
+                  </Link>
+                  {completedAt && (
+                    <Link href={`/account/certificates/${m.slug}`} className="text-gold-highlight underline hover:text-white">
+                      Certificate of completion
+                    </Link>
+                  )}
+                </div>
+              </div>
             ))}
           </div>
         )}
-        <p className="mt-4 text-xs text-text-muted">
-          {isStripeConfigured()
-            ? "Enrollment happens after a successful Stripe payment (via webhook)."
-            : "Stripe isn't connected in this environment, so enrolling grants access immediately with no payment step."}{" "}
-          Progress is stored in-memory (src/lib/auth/enrollment-db.ts), not
-          a persistent database yet — see README.
-        </p>
+        {subscription && (
+          <p className="mt-4 text-sm text-gold-core">
+            All-access: {subscription.plan === "monthly" ? "monthly" : "paid in full"} · {subscription.status}
+          </p>
+        )}
       </section>
 
       <RattanDivider className="my-12" />
@@ -141,30 +144,17 @@ export default async function AccountPage() {
         )}
       </section>
 
-      {(session.role === "instructor" || session.role === "admin") && (
-        <>
-          <RattanDivider className="my-12" />
-          <section>
-            <h2 className="font-display text-2xl text-white">
-              Instructor Tools
-            </h2>
-            <p className="mt-4 text-text-muted">
-              Role-gated section — visible to instructor and admin
-              accounts only. Curriculum management tools go here.
-            </p>
-          </section>
-        </>
-      )}
-
       {session.role === "admin" && (
         <>
           <RattanDivider className="my-12" />
           <section>
-            <h2 className="font-display text-2xl text-white">Admin</h2>
-            <p className="mt-4 text-text-muted">
-              Role-gated section — visible to admin accounts only. User
-              management, order history, and site settings go here.
-            </p>
+            <h2 className="font-display text-2xl text-white">Owner</h2>
+            <Link
+              href="/admin"
+              className="mt-4 inline-block rounded-sm border border-gold-core px-5 py-2.5 text-sm text-gold-highlight hover:bg-gold-core hover:text-black"
+            >
+              Open the dashboard
+            </Link>
           </section>
         </>
       )}

@@ -29,6 +29,8 @@ const nextConfig: NextConfig = {
       { source: "/profile/:path*", destination: "/join", permanent: true },
       { source: "/service-page/:slug", destination: "/modules/:slug", permanent: true },
       { source: "/modules", destination: "/academy", permanent: true },
+      // The old "Book Online" page listed the three courses and a trial request.
+      { source: "/book-online", destination: "/train", permanent: true },
     ];
   },
 };

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { AboutTabs } from "@/components/layout/about-tabs";
 import { Reveal } from "@/components/motion/reveal";
+import { Photo } from "@/components/ui/photo";
 import { RattanDivider } from "@/components/ui/rattan-divider";
 
 export const metadata: Metadata = {
@@ -31,6 +32,16 @@ export default function AboutPage() {
         </p>
       </Reveal>
 
+      <Reveal>
+        <Photo
+          src="/images/dojo/group-blades.jpg"
+          alt="Five New Dragons Rising members in black uniforms holding training blades."
+          sizes="(min-width: 1024px) 56rem, 100vw"
+          className="mt-14 aspect-[16/9]"
+          imgClassName="object-[50%_22%]"
+        />
+      </Reveal>
+
       <RattanDivider className="my-16" />
 
       <Reveal>
@@ -46,11 +57,11 @@ export default function AboutPage() {
           grow together.
         </p>
         <p className="mt-6 text-lg leading-relaxed text-text-body">
-          That mission continues through New Dragons Rising's
+          That mission continues through New Dragons Rising&rsquo;s
           collaboration with the American Filipino Martial Arts
-          Association, extending the reach of the Mestizo Method and its
-          principles beyond Stockton to martial artists and affiliate
-          schools across the country.
+          Association, and through a standing invitation to martial
+          artists and schools beyond Stockton to train, share and grow
+          with us.
         </p>
       </Reveal>
     </div>

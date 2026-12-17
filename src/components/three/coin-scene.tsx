@@ -13,34 +13,27 @@ import {
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 
 /** A neutral studio to reflect in the gold — generated in-process, nothing fetched. */
-function StudioReflections() {
-  const { gl, scene } = useThree();
-  useEffect(() => {
+function useStudioReflections() {
+  const gl = useThree((state) => state.gl);
+  const env = useMemo(() => {
     const pmrem = new PMREMGenerator(gl);
-    const env = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-    scene.environment = env;
-    return () => {
-      scene.environment = null;
-      env.dispose();
-      pmrem.dispose();
-    };
-  }, [gl, scene]);
-  return null;
+    const texture = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+    pmrem.dispose();
+    return texture;
+  }, [gl]);
+  useEffect(() => () => env.dispose(), [env]);
+  return env;
 }
 
 function Coin({ pointer }: { pointer: { x: number; y: number } }) {
   const group = useRef<Group>(null);
   const spin = useRef(0);
+  const env = useStudioReflections();
   const [face, bump] = useLoader(TextureLoader, ["/brand/coin-face.webp", "/brand/coin-bump.webp"]);
-
-  useMemo(() => {
-    face.colorSpace = SRGBColorSpace;
-    face.anisotropy = 8;
-  }, [face]);
 
   useFrame((state, delta) => {
     if (!group.current) return;
-    // Struck, then settling: one and a half turns in, easing to rest.
+    // Struck, then settling: a full turn in, easing to rest.
     spin.current = Math.min(1, spin.current + delta * 0.55);
     const settle = 1 - Math.pow(1 - spin.current, 4);
     const entrance = (1 - settle) * Math.PI * 2;
@@ -60,21 +53,16 @@ function Coin({ pointer }: { pointer: { x: number; y: number } }) {
       {/* The cylinder's caps face ±Y; stand it up so a cap faces the camera. */}
       <mesh rotation={[Math.PI / 2, Math.PI / 2, 0]}>
         <cylinderGeometry args={[1.7, 1.7, 0.2, 128, 1]} />
-        <meshStandardMaterial attach="material-0" color="#b39a3f" metalness={1} roughness={0.28} />
-        <meshStandardMaterial
-          attach="material-1"
-          map={face}
-          bumpMap={bump}
-          bumpScale={2.2}
-          metalness={0.55}
-          roughness={0.38}
-        />
-        <meshStandardMaterial attach="material-2" color="#0a0a0a" metalness={0.8} roughness={0.35} />
+        <meshStandardMaterial attach="material-0" color="#b39a3f" metalness={1} roughness={0.28} envMap={env} />
+        <meshStandardMaterial attach="material-1" bumpMap={bump} bumpScale={2.2} metalness={0.55} roughness={0.38} envMap={env}>
+          <primitive object={face} attach="map" colorSpace={SRGBColorSpace} anisotropy={8} />
+        </meshStandardMaterial>
+        <meshStandardMaterial attach="material-2" color="#0a0a0a" metalness={0.8} roughness={0.35} envMap={env} />
       </mesh>
       {/* A raised gold lip around the face. */}
       <mesh>
         <torusGeometry args={[1.7, 0.075, 24, 160]} />
-        <meshStandardMaterial color="#c1ac4d" metalness={1} roughness={0.2} />
+        <meshStandardMaterial color="#c1ac4d" metalness={1} roughness={0.2} envMap={env} />
       </mesh>
     </group>
   );
@@ -94,7 +82,6 @@ export function CoinScene({
       gl={{ antialias: true, alpha: true }}
       onCreated={() => onReady()}
     >
-      <StudioReflections />
       <ambientLight intensity={0.25} />
       <directionalLight position={[3, 4, 5]} intensity={2.4} />
       <pointLight position={[-3.5, -1.5, 2.5]} intensity={40} color="#ff4a3d" />

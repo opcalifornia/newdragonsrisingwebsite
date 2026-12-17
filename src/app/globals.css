@@ -177,3 +177,17 @@ body::before {
     scroll-behavior: auto !important;
   }
 }
+
+/* Printing (certificates): the page itself, nothing of the site around it. */
+@media print {
+  header, footer, [role="dialog"], body::before { display: none !important; }
+  body { background: #fff !important; }
+  main { padding: 0 !important; }
+  #certificate {
+    box-shadow: none !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    margin: 0 !important;
+  }
+  @page { size: landscape; margin: 12mm; }
+}

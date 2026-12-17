@@ -1,4 +1,5 @@
 import type { FormStatus } from "@/hooks/use-api-form";
+import { siteConfig } from "@/lib/site-config";
 
 export function FormStatusMessage({
   status,
@@ -16,10 +17,9 @@ export function FormStatusMessage({
   }
   if (status === "not_configured") {
     return (
-      <div className="rounded-sm border border-dashed border-surface-border p-4 text-sm text-text-muted">
-        Email sending isn&rsquo;t connected yet — add{" "}
-        <code className="text-text-primary">RESEND_API_KEY</code> to enable
-        this form. See README.
+      <div className="rounded-sm border border-dashed border-surface-border p-4 text-sm text-text-muted" role="alert">
+        This form can&rsquo;t be received right now. Please call {siteConfig.contact.phone} or
+        email {siteConfig.contact.email} instead.
       </div>
     );
   }
@@ -27,7 +27,7 @@ export function FormStatusMessage({
     return (
       <div className="rounded-sm border border-dashed border-red-core/50 bg-red-core/5 p-4 text-sm text-text-body">
         Something went wrong sending this. Please try again or call{" "}
-        {"(209) 507-9630"}.
+        {siteConfig.contact.phone}.
       </div>
     );
   }

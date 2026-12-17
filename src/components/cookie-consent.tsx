@@ -1,27 +1,22 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import Link from "next/link";
-import { type Consent, readStoredConsent, saveConsent } from "@/lib/consent";
+import { type Consent, saveConsent, useConsent } from "@/lib/consent";
 
 export function CookieConsent() {
-  // Starts false on both server and client so hydration matches; flips
-  // true client-side once we can actually check localStorage.
-  const [visible, setVisible] = useState(false);
+  // undefined while unknown (server render, hydration) — the banner only
+  // appears once the browser confirms no choice has been stored.
+  const consent = useConsent();
   const [showPreferences, setShowPreferences] = useState(false);
   const [analytics, setAnalytics] = useState(false);
 
-  useEffect(() => {
-    if (readStoredConsent() === null) setVisible(true);
-  }, []);
-
   function save(consent: Consent) {
     saveConsent(consent);
-    setVisible(false);
     setShowPreferences(false);
   }
 
-  if (!visible) return null;
+  if (consent !== null) return null;
 
   return (
     <div

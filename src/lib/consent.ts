@@ -1,44 +1,33 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useMemo } from "react";
+import { createLocalStore } from "@/lib/local-store";
 
 export type Consent = { necessary: true; analytics: boolean };
 
-export const CONSENT_STORAGE_KEY = "ndr-cookie-consent";
-export const CONSENT_CHANGE_EVENT = "ndr-consent-changed";
+const store = createLocalStore("ndr-cookie-consent");
 
-export function readStoredConsent(): Consent | null {
+function parse(raw: string | null | undefined): Consent | null | undefined {
+  if (raw === undefined) return undefined;
+  if (raw === null) return null;
   try {
-    const raw = window.localStorage.getItem(CONSENT_STORAGE_KEY);
-    return raw ? (JSON.parse(raw) as Consent) : null;
+    return JSON.parse(raw) as Consent;
   } catch {
     return null;
   }
 }
 
 export function saveConsent(consent: Consent) {
-  try {
-    window.localStorage.setItem(CONSENT_STORAGE_KEY, JSON.stringify(consent));
-  } catch {
-    // localStorage unavailable — consent just won't persist across visits
-  }
-  window.dispatchEvent(new CustomEvent(CONSENT_CHANGE_EVENT, { detail: consent }));
+  store.write(JSON.stringify(consent));
 }
 
-/** Tracks whether the visitor has consented to analytics, live-updating as they choose in the cookie banner. */
+/** The visitor's choice: `undefined` before the browser has been asked, `null` if they haven't chosen. */
+export function useConsent(): Consent | null | undefined {
+  const raw = store.useRaw();
+  return useMemo(() => parse(raw), [raw]);
+}
+
+/** Whether analytics may run. Live: flips the moment the visitor chooses in the banner. */
 export function useAnalyticsConsent(): boolean {
-  const [analytics, setAnalytics] = useState(false);
-
-  useEffect(() => {
-    setAnalytics(readStoredConsent()?.analytics ?? false);
-
-    function onChange(e: Event) {
-      const consent = (e as CustomEvent<Consent>).detail;
-      setAnalytics(consent?.analytics ?? false);
-    }
-    window.addEventListener(CONSENT_CHANGE_EVENT, onChange);
-    return () => window.removeEventListener(CONSENT_CHANGE_EVENT, onChange);
-  }, []);
-
-  return analytics;
+  return useConsent()?.analytics ?? false;
 }

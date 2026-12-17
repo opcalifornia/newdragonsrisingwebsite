@@ -17,7 +17,7 @@ export function SiteFooter() {
         width={512}
         height={512}
         aria-hidden="true"
-        className="pointer-events-none absolute -right-24 -top-10 h-[34rem] w-[34rem] max-w-none opacity-[0.07]"
+        className="pointer-events-none absolute -right-24 -top-10 h-[34rem] w-[34rem] max-w-none opacity-[0.05]"
       />
 
       <div className="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">

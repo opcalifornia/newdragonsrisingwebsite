@@ -1,23 +1,53 @@
+"use client";
+
+import dynamic from "next/dynamic";
 import { Play } from "lucide-react";
+import type { VideoGrant } from "@/lib/video";
+
+// The player is heavy and only ever needed once someone presses into a lesson page.
+const MuxPlayer = dynamic(() => import("@mux/mux-player-react"), { ssr: false });
+
+export type LessonVideoState = "ready" | "not-filmed" | "not-connected";
 
 /**
- * Stands in for a real Mux Player / Cloudflare Stream embed — no video
- * hosting account exists in this environment to create real assets.
- * Once one is set up, replace the body of this component with the
- * provider's player (e.g. `<MuxPlayer playbackId={...} />`); every
- * caller already passes `lessonTitle`, so the swap is contained here.
+ * Plays a lesson when there is one to play, and says plainly why not
+ * otherwise: the lesson has no video yet, or the video host isn't
+ * connected.
  */
-export function LessonPlayer({ lessonTitle }: { lessonTitle: string }) {
+export function LessonPlayer({
+  lessonTitle,
+  grant,
+  state,
+}: {
+  lessonTitle: string;
+  grant?: VideoGrant | null;
+  state: LessonVideoState;
+}) {
+  if (state === "ready" && grant) {
+    return (
+      <div className="aspect-video overflow-hidden rounded-sm border border-surface-border bg-black">
+        <MuxPlayer
+          playbackId={grant.playbackId}
+          tokens={{ playback: grant.playbackToken, thumbnail: grant.thumbnailToken }}
+          metadata={{ video_title: lessonTitle }}
+          accentColor="#e41209"
+          style={{ width: "100%", height: "100%" }}
+        />
+      </div>
+    );
+  }
+
   return (
     <div className="relative aspect-video overflow-hidden rounded-sm border border-surface-border bg-surface">
-      <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 text-center">
+      <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 px-6 text-center">
         <div className="flex h-14 w-14 items-center justify-center rounded-full border border-red-core">
-          <Play className="ml-1 text-red-highlight" size={20} />
+          <Play className="ml-1 text-red-highlight" size={20} aria-hidden="true" />
         </div>
         <p className="text-white">{lessonTitle}</p>
         <p className="max-w-xs text-xs text-text-muted">
-          Video hosting isn&rsquo;t connected yet (no Mux/Cloudflare
-          Stream account) — this is a placeholder player.
+          {state === "not-filmed"
+            ? "This lesson is being filmed. It will play here as soon as it's ready."
+            : "Video hosting isn't connected yet — set MUX_SIGNING_KEY_ID and MUX_SIGNING_PRIVATE_KEY."}
         </p>
       </div>
     </div>

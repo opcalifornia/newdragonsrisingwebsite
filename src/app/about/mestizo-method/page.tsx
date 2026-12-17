@@ -4,6 +4,7 @@ import { AboutTabs } from "@/components/layout/about-tabs";
 import { Reveal } from "@/components/motion/reveal";
 import { RattanDivider } from "@/components/ui/rattan-divider";
 import { MestizoDepth } from "@/components/home/mestizo-depth";
+import { Photo } from "@/components/ui/photo";
 
 export const metadata: Metadata = {
   title: "The Mestizo Method",
@@ -32,6 +33,16 @@ export default function MestizoMethodPage() {
       </Reveal>
 
       <div className="space-y-14 text-lg leading-relaxed text-text-body">
+        <Reveal>
+          <Photo
+            src="/images/dojo/student-crossed-sticks.jpg"
+            alt="A student in a cap holding two rattan sticks crossed, medals around his neck."
+            sizes="(min-width: 768px) 48rem, 100vw"
+            className="aspect-[4/3]"
+            imgClassName="object-[50%_22%]"
+          />
+        </Reveal>
+
         <Reveal>
           <section>
             <h2 className="font-display text-2xl text-white">
@@ -145,6 +156,15 @@ export default function MestizoMethodPage() {
         <RattanDivider />
 
         <Reveal>
+          <Photo
+            src="/images/dojo/partner-drill-01.jpg"
+            alt="Two students drilling stick against padded stick on the mat."
+            sizes="(min-width: 768px) 48rem, 100vw"
+            className="aspect-[16/9]"
+          />
+        </Reveal>
+
+        <Reveal>
           <section>
             <h2 className="font-display text-2xl text-white">
               Invitation to the Martial Arts Community
@@ -216,6 +236,15 @@ export default function MestizoMethodPage() {
         </Reveal>
 
         <RattanDivider />
+
+        <Reveal>
+          <Photo
+            src="/images/dojo/sparring-overhead.jpg"
+            alt="Two men sparring with rattan sticks, one striking from overhead."
+            sizes="(min-width: 768px) 48rem, 100vw"
+            className="aspect-[16/9]"
+          />
+        </Reveal>
 
         <Reveal>
           <section>

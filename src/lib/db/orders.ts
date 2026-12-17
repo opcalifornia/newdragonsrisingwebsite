@@ -1,7 +1,14 @@
 import "server-only";
 import { sql, toIso } from "./client";
 
-export type OrderItem = { name: string; variant?: string; quantity: number; priceUsd: number };
+export type OrderItem = {
+  /** Product slug; absent on seminar tickets and on orders recorded before slugs were kept. */
+  slug?: string;
+  name: string;
+  variant?: string | null;
+  quantity: number;
+  priceUsd: number;
+};
 
 export type Order = {
   id: string;

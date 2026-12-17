@@ -3,7 +3,7 @@ import Link from "next/link";
 import { getAllBlogPosts } from "@/lib/data/blog-posts";
 import { Reveal } from "@/components/motion/reveal";
 import { CardTilt } from "@/components/motion/card-tilt";
-import { PortraitPlaceholder } from "@/components/ui/portrait-placeholder";
+import { Photo } from "@/components/ui/photo";
 
 export const metadata: Metadata = {
   title: "Blog",
@@ -34,7 +34,7 @@ export default function BlogIndexPage() {
           <Reveal key={post.slug} delay={i * 0.06}>
             <Link href={`/blog/${post.slug}`}>
               <CardTilt>
-                <PortraitPlaceholder name={post.title} aspect="aspect-[16/10]" />
+                <Photo src={post.cover.src} alt={post.cover.alt} sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" plain className="aspect-[16/10] rounded-none" />
                 <div className="p-5">
                   <p className="text-xs text-text-muted">
                     {post.author} · {formatDate(post.date)}

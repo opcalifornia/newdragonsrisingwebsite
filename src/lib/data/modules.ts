@@ -47,7 +47,8 @@ export type TrainingModule = {
    * Torres and the Mestizo Method. No invented names, dates or places.
    */
   heritage: string;
-  curriculum: { title: string; lessons: { id: string; title: string }[] }[];
+  /** `playbackId` is the lesson's Mux playback id (signed policy); absent until it is filmed. */
+  curriculum: { title: string; lessons: { id: string; title: string; playbackId?: string }[] }[];
   /** True while the outline above is a stand-in. */
   outlineIsSample: boolean;
   /** True when the whole course is a stand-in (hidden on production). */

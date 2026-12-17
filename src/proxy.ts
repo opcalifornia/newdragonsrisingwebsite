@@ -13,7 +13,7 @@ import { decrypt } from "@/lib/auth/session";
  * authorization check for role-gated content happens in the Data
  * Access Layer (src/lib/auth/dal.ts), close to the data.
  */
-const protectedRoutes = ["/account"];
+const protectedRoutes = ["/account", "/admin"];
 
 export async function proxy(request: NextRequest) {
   const path = request.nextUrl.pathname;
@@ -33,5 +33,5 @@ export async function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/account/:path*"],
+  matcher: ["/account/:path*", "/admin/:path*"],
 };
