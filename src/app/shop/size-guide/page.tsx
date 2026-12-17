@@ -31,7 +31,7 @@ export default function SizeGuidePage() {
         <>
           <section className="mt-12">
             <h2 className="font-display text-2xl text-white">Sticks</h2>
-            <div className="mt-4 overflow-x-auto">
+            <div className="relative mt-4 overflow-x-auto">
               <table className="w-full min-w-[20rem] text-left text-sm">
                 <thead className="text-text-muted">
                   <tr>
@@ -52,7 +52,7 @@ export default function SizeGuidePage() {
           </section>
           <section className="mt-12">
             <h2 className="font-display text-2xl text-white">Apparel</h2>
-            <div className="mt-4 overflow-x-auto">
+            <div className="relative mt-4 overflow-x-auto">
               <table className="w-full min-w-[24rem] text-left text-sm">
                 <thead className="text-text-muted">
                   <tr>

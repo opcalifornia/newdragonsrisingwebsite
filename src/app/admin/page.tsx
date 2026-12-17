@@ -38,7 +38,7 @@ const KIND_LABELS: Record<string, string> = {
 
 function LeadTable({ caption, leads }: { caption: string; leads: Lead[] }) {
   return (
-    <div className="overflow-x-auto">
+    <div className="relative overflow-x-auto">
       <table className="w-full min-w-[44rem] text-left text-sm">
         <caption className="sr-only">{caption}</caption>
         <thead className="text-xs uppercase tracking-wider text-text-muted">
@@ -168,7 +168,7 @@ export default async function AdminPage() {
               {env.map((e) => (
                 <li key={e.name} className="flex gap-3">
                   <span
-                    className={`mt-0.5 shrink-0 rounded-full px-2 py-0.5 text-[11px] ${
+                    className={`mt-0.5 shrink-0 self-start rounded-full px-2 py-0.5 text-[11px] ${
                       e.set
                         ? "bg-gold-core/15 text-gold-highlight"
                         : e.required
@@ -178,8 +178,8 @@ export default async function AdminPage() {
                   >
                     {e.set ? "Set" : e.required ? "Missing" : "Optional"}
                   </span>
-                  <span>
-                    <code className="text-white">{e.name}</code>
+                  <span className="min-w-0">
+                    <code className="break-all text-white">{e.name}</code>
                     <span className="block text-text-muted">{e.purpose}</span>
                   </span>
                 </li>
@@ -222,7 +222,7 @@ export default async function AdminPage() {
         {gaps.length === 0 ? (
           <Empty>Nothing outstanding.</Empty>
         ) : (
-          <div className="overflow-x-auto">
+          <div className="relative overflow-x-auto">
             <table className="w-full min-w-[40rem] text-left text-sm">
               <caption className="sr-only">Content the site is waiting on</caption>
               <thead className="text-xs uppercase tracking-wider text-text-muted">
@@ -314,7 +314,7 @@ export default async function AdminPage() {
         {enrollments.length === 0 ? (
           <Empty>No enrollments yet.</Empty>
         ) : (
-          <div className="overflow-x-auto">
+          <div className="relative overflow-x-auto">
             <table className="w-full min-w-[36rem] text-left text-sm">
               <caption className="sr-only">Recent enrollments</caption>
               <thead className="text-xs uppercase tracking-wider text-text-muted">
@@ -346,7 +346,7 @@ export default async function AdminPage() {
         {orders.length === 0 ? (
           <Empty>No orders yet. Orders are recorded by the Stripe webhook after payment.</Empty>
         ) : (
-          <div className="overflow-x-auto">
+          <div className="relative overflow-x-auto">
             <table className="w-full min-w-[36rem] text-left text-sm">
               <caption className="sr-only">Recent orders</caption>
               <thead className="text-xs uppercase tracking-wider text-text-muted">
