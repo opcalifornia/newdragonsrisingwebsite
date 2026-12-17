@@ -23,14 +23,14 @@ export default function ShopPage() {
     <div>
       <section className="relative isolate overflow-hidden border-b border-white/10">
         <Photo
-          src="/images/dojo/instructor-rattan.jpg"
+          src="/images/dojo/champions-belts.jpg"
           alt=""
           sizes="100vw"
           priority
-          className="absolute inset-0 -z-10 rounded-none opacity-35"
-          imgClassName="object-[50%_62%]"
+          className="absolute inset-0 -z-10 rounded-none opacity-45"
+          imgClassName="object-[50%_30%]"
         />
-        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-r from-black via-black/75 to-black/10" />
+        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-r from-black via-black/70 to-transparent" />
         <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 sm:py-28 lg:px-8">
           <p className="text-sm uppercase tracking-[0.3em] text-gold-core">The Shop</p>
           <h1 className="mt-4 font-display text-5xl leading-[1.02] text-white sm:text-7xl">
