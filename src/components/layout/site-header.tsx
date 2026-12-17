@@ -125,10 +125,13 @@ export function SiteHeader() {
       </div>
 
       {open && (
+        // Positioned against the header, not the viewport: the header's
+        // backdrop blur makes it the containing block for fixed children,
+        // which would collapse a `fixed inset-0` menu to the header's height.
         <nav
           id="mobile-menu"
           aria-label="Menu"
-          className="fixed inset-x-0 bottom-0 top-16 overflow-y-auto border-t border-white/10 bg-black px-6 pb-16 pt-8 lg:hidden"
+          className="absolute inset-x-0 top-full h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain border-t border-white/10 bg-black px-6 pb-24 pt-8 lg:hidden"
         >
           <ul className="space-y-1">
             {primaryNav.map((item) => (
