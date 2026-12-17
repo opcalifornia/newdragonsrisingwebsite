@@ -65,7 +65,8 @@ Mestizo Method history, the contact details.
 | `/trial` | Free first unit + the five-day email challenge |
 | `/academy/testing` | Rank test by video link or in person; instructor reviews in `/admin` |
 | `/account`, `/account/certificates/[slug]` | Progress, orders, printable certificates |
-| `/train`, `/classes/[slug]` | Stockton: trial booking, first-class guide, map; local pages per art |
+| `/train`, `/classes/[slug]` | Stockton, the home school: schedule, first-class guide, trial booking, map; local pages per art |
+| `/sacramento` | The second location's recruiting page: who it's for, first class, lineage, intro-class request |
 | `/affiliates`, `/schools` | School affiliation, instructor certification, directory by state |
 | `/seminars` | Events with `Event` data, `.ics`, recordings, host-a-seminar |
 | `/shop` | By need, starter kit, size guide, digital products |
@@ -76,6 +77,29 @@ Mestizo Method history, the contact details.
 Old Wix URLs (`/post/*`, `/english-*`, `/accessibility-statement`,
 `/groups`, `/members`, `/service-page/*`, `/book-online`) redirect
 permanently — see `next.config.ts`.
+
+## Locations
+
+`src/lib/data/locations.ts` holds one record per city (Stockton, the home
+school; Sacramento, the second location) and is the only place a city's
+address, schedule, kids program, phone or contact is written down. The
+pages, the footer, the structured data and the calendar files all read
+it, and a missing fact renders as "to be announced" rather than a guess.
+
+- **Switcher.** `LocationSwitcher` is navigation between `/train` and
+  `/sacramento`, and an in-place toggle on `/contact` and in the homepage
+  chooser. The choice is remembered in the visitor's browser
+  (`ndr-location`), and `/contact?location=sacramento` opens on that city.
+- **Lead tagging.** Class requests and contact messages carry the city
+  and are stored in `leads.location`. `/admin` shows the city on every
+  lead and filters by it (`/admin?location=sacramento`).
+- **Lead routing.** `src/lib/lead-routing.ts`: Stockton and
+  association-wide leads go to the association inbox; Sacramento leads go
+  only to `SACRAMENTO_LEADS_EMAIL`, with no fallback to Stockton.
+- **Search.** One `SportsOrganization` serving both cities, plus a
+  `SportsActivityLocation` for each city that has a street address
+  (`src/lib/structured-data.ts`). Sacramento's is emitted automatically
+  once its address is filled in.
 
 ## Data layer
 

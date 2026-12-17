@@ -4,11 +4,32 @@ Everything below is built and waiting. Each item says what to send, where
 it goes, and what the site does until it arrives. `/admin` shows the same
 list live.
 
+## Sacramento (the second location)
+
+Everything for Sacramento lives in one record in
+`src/lib/data/locations.ts`, except the inbox, which is an environment
+variable. Each gap shows honest public wording ("to be announced") and,
+in previews only, a dashed **TODO** marker beside it.
+
+| # | Send me | Where it goes | Until then |
+|---|---|---|---|
+| S1 | **Training address**: venue name, street, ZIP | `sacramento.address` | "Sacramento, CA. Training address to be announced." No map, and no local-business listing for search engines |
+| S2 | **Class days and times** (same shape as item 1 below) | `sacramento.schedule` | "Class days and times are being confirmed"; the form asks when they're free |
+| S3 | **Who teaches in Sacramento**: names, ranks, a bio and photo each | `sacramento.head`, `sacramento.instructorSlugs`, `content/instructors/` | "Who teaches in Sacramento will be announced with the schedule" |
+| S4 | **The inbox for Sacramento signups** (O.P.'s address) | `SACRAMENTO_LEADS_EMAIL` in Vercel | Sacramento signups are saved under Sacramento in `/admin` and emailed to nobody. They are never sent to the Stockton inbox |
+| S5 | **A public phone and email for Sacramento**, if there should be any | `sacramento.phone`, `sacramento.publicEmail` | "Use the message form for now" |
+| S6 | **Kids in Sacramento?** yes/no, minimum age, own classes or mixed | `sacramento.kidsProgram` | Kids block hidden |
+| S7 | **Anything different about a first class in Sacramento** (parking, which door, what to bring) | `src/lib/data/first-class.ts` | The five shared answers, unconfirmed, hidden on the live site |
+| S8 | **Sacramento photos** | `public/images/` | Home-school photos, captioned "Photographed at the home school in Stockton" |
+| S9 | **Map pin** (latitude, longitude) for both addresses | `geo` on each location | Left out of the search listing |
+| S10 | **Confirm the intro class is free** in Sacramento, and whether Stockton's is | `introClassFree` on each location | Sacramento says "free intro class" (as briefed); Stockton says "trial class" with no price |
+| S11 | **Confirm how O.P. is named**: one line beside the Sacramento form and one on the contact page say "O.P. Scurrah handles enrollment for Sacramento" | `sacramento.enrollmentContact` (set to `null` to remove the name everywhere) | Shown as written |
+
 ## Tonight, if you can
 
 | # | Send me | Shape | Until then |
 |---|---|---|---|
-| 1 | **Class schedule** | One line per class: day · start–end · class name · who it's for · instructor · open to first-timers? | `/train` hides the timetable; booking asks "when are you free?" |
+| 1 | **Stockton class schedule** | One line per class: day · start–end · class name · who it's for · instructor · open to first-timers? | `/train` says "being confirmed"; booking asks "when are you free?" |
 | 2 | **Do you teach kids?** | Yes/no, minimum age, own classes or mixed with adults | Kids block hidden everywhere |
 | 3 | **First-class answers** | Confirm or correct the five on `/train` (uniform? loaner sticks? sparring on day one?) | Shown with a "to confirm" badge in previews, hidden on the live site |
 

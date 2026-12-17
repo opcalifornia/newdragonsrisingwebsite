@@ -26,12 +26,22 @@ SEED_ADMIN_EMAIL=you@… SEED_ADMIN_PASSWORD='a long passphrase' npm run db:seed
 
 Sign in with those and open `/admin`. It shows what is still missing.
 
+Run `npm run db:migrate` again whenever a deploy adds a file to
+`db/migrations/` (`/admin` lists any that are pending). The Sacramento
+location added `0002_lead_location.sql`; until it is applied, new leads
+are emailed but not saved.
+
 ## 3. Email — Resend (15 min + DNS wait)
 
 Create an account, add the domain `newdragonsrising.com`, add the DNS
 records it shows you, wait for "verified". Set `RESEND_API_KEY` and
 `RESEND_FROM_EMAIL` (e.g. `hello@newdragonsrising.com`) in Vercel and
 redeploy. Submit the form on `/trial` with your own address to test.
+
+Also set `SACRAMENTO_LEADS_EMAIL` to the address Sacramento signups
+should go to (O.P.). Sacramento requests are emailed there and nowhere
+else; with it unset they are only saved under Sacramento in `/admin`.
+Test it with the form on `/sacramento`.
 
 ## 4. Payments — Stripe (20 min)
 
