@@ -1,18 +1,16 @@
 @import "tailwindcss";
 
 /*
-  Palette
-  -------
-  --red-core is a PLACEHOLDER sampled by eye from the NDR brand's typical
-  dragon-crest red, NOT extracted from the actual logo file (network
-  access to fetch it was unavailable this session, and no logo asset has
-  been supplied yet). When the real logo file is provided, re-sample the
-  exact hex and update the three --red-* values below — everything else
-  in the system (buttons, focus rings, rimlight, card specular highlight)
-  derives from this ramp, so correcting it here corrects the whole site.
+  Palette — sampled from the real crest (public/brand/crest.png)
+  ----------------------------------------------------------------
+  --red-core is the crest's ring red, averaged over its flat fill.
+  --gold-core is the dragons' scale gold at the 85th percentile of
+  brightness; shadow and highlight are the 30th and 95th.
 
-  The ramp exists so red can do lighting work (shadow/core/highlight)
-  instead of sitting flat on top of black.
+  Contrast on black: red-core 4.4:1 (large text, borders, fills only),
+  red-highlight 6.4:1 (small red text), gold-core 9:1. White on
+  red-core is 4.8:1; red-press is the hover fill and keeps white text
+  above 6:1 — hovering to the *lighter* red would drop it under AA.
 */
 :root {
   --black: #000000;
@@ -25,10 +23,14 @@
   --text-body: #d8d3ca;
   --text-muted: #948e83;
 
-  /* PLACEHOLDER ramp — see note above */
-  --red-shadow: #3a0b10;
-  --red-core: #c41e2e;
-  --red-highlight: #ff4b54;
+  --red-shadow: #4a0603;
+  --red-press: #c00f07;
+  --red-core: #e41209;
+  --red-highlight: #ff4a3d;
+
+  --gold-shadow: #85712d;
+  --gold-core: #c1ac4d;
+  --gold-highlight: #ecd98f;
 
   --font-display: var(--font-cinzel);
   --font-body: var(--font-inter);
@@ -48,6 +50,11 @@
   --color-red-shadow: var(--red-shadow);
   --color-red-core: var(--red-core);
   --color-red-highlight: var(--red-highlight);
+  --color-red-press: var(--red-press);
+
+  --color-gold-shadow: var(--gold-shadow);
+  --color-gold-core: var(--gold-core);
+  --color-gold-highlight: var(--gold-highlight);
 
   --font-display: var(--font-display);
   --font-body: var(--font-body);
@@ -75,6 +82,91 @@ h1, h2, h3, h4, .font-display {
 :focus-visible {
   outline: 2px solid var(--red-highlight);
   outline-offset: 2px;
+}
+
+/* Film grain over the whole site: one static SVG, no script, no repaint. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  pointer-events: none;
+  opacity: 0.07;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Gold leaf: the crest's gold ramp laid across type. Rank, certificates, the crest's own words. */
+.text-gold-foil {
+  background: linear-gradient(
+    100deg,
+    var(--gold-shadow) 0%,
+    var(--gold-core) 22%,
+    var(--gold-highlight) 45%,
+    var(--gold-core) 62%,
+    var(--gold-shadow) 100%
+  );
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: foil-drift 9s ease-in-out infinite alternate;
+}
+
+.gold-rule {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold-core) 20%, var(--gold-highlight) 50%, var(--gold-core) 80%, transparent);
+}
+
+.red-rule {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--red-core) 30%, var(--red-highlight) 50%, var(--red-core) 70%, transparent);
+}
+
+/* A photograph treated as part of the black: crushed shadows, a red floor, a soft vignette. */
+.photo-cinematic {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--surface);
+}
+.photo-cinematic > img {
+  filter: contrast(1.08) saturate(0.82) brightness(0.92);
+}
+.photo-cinematic::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, transparent 45%, rgb(0 0 0 / 0.78) 100%),
+    radial-gradient(120% 90% at 50% 40%, transparent 55%, rgb(0 0 0 / 0.6) 100%);
+}
+
+@keyframes foil-drift {
+  from { background-position: 0% 50%; }
+  to { background-position: 100% 50%; }
+}
+@keyframes marquee {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+@keyframes ember-rise {
+  0% { transform: translate3d(0, 0, 0) scale(1); opacity: 0; }
+  12% { opacity: 0.9; }
+  100% { transform: translate3d(var(--drift, 20px), -70vh, 0) scale(0.3); opacity: 0; }
+}
+@keyframes medallion-idle {
+  0%, 100% { transform: rotateX(8deg) rotateY(-16deg); }
+  50% { transform: rotateX(-4deg) rotateY(16deg); }
+}
+@keyframes sheen-sweep {
+  0%, 55% { transform: translateX(-130%) rotate(18deg); }
+  85%, 100% { transform: translateX(130%) rotate(18deg); }
+}
+@keyframes halo-pulse {
+  0%, 100% { opacity: 0.55; transform: scale(1); }
+  50% { opacity: 0.85; transform: scale(1.06); }
 }
 
 @media (prefers-reduced-motion: reduce) {

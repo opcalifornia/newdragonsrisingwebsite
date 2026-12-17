@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { getStripe, isStripeConfigured } from "@/lib/stripe";
-import { enroll } from "@/lib/auth/enrollment-db";
-import { recordOrder } from "@/lib/auth/orders-db";
+import { enroll } from "@/lib/db/enrollments";
+import { recordOrder } from "@/lib/db/orders";
 import type Stripe from "stripe";
 
 /**

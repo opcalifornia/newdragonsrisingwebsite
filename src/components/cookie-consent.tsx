@@ -56,7 +56,7 @@ export function CookieConsent() {
           <button
             type="button"
             onClick={() => save({ necessary: true, analytics: true })}
-            className="rounded-sm bg-red-core px-4 py-2 text-sm font-medium text-white hover:bg-red-highlight"
+            className="rounded-sm bg-red-core px-4 py-2 text-sm font-medium text-white hover:bg-red-press"
           >
             Accept All
           </button>
@@ -86,7 +86,7 @@ export function CookieConsent() {
           <button
             type="button"
             onClick={() => save({ necessary: true, analytics })}
-            className="mt-5 rounded-sm bg-red-core px-4 py-2 text-sm font-medium text-white hover:bg-red-highlight"
+            className="mt-5 rounded-sm bg-red-core px-4 py-2 text-sm font-medium text-white hover:bg-red-press"
           >
             Save Preferences
           </button>

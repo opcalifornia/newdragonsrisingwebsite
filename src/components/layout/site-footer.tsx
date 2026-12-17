@@ -1,109 +1,98 @@
+import Image from "next/image";
 import Link from "next/link";
 import { FacebookIcon, InstagramIcon } from "@/components/ui/social-icons";
-import {
-  aboutNav,
-  legalNav,
-  primaryNav,
-  siteConfig,
-  socialLinks,
-} from "@/lib/site-config";
-import { RattanDivider } from "@/components/ui/rattan-divider";
+import { footerNav, legalNav, siteConfig, socialLinks } from "@/lib/site-config";
 
 export function SiteFooter() {
   const year = new Date().getFullYear();
+  const { contact } = siteConfig;
 
   return (
-    <footer className="mt-24 border-t border-surface-border bg-black">
-      <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-        <RattanDivider className="mb-12" />
+    <footer className="relative mt-28 overflow-hidden bg-black">
+      <div className="gold-rule" />
+      {/* The crest, enormous and almost gone, behind everything. */}
+      <Image
+        src="/brand/crest-512.png"
+        alt=""
+        width={512}
+        height={512}
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-24 -top-10 h-[34rem] w-[34rem] max-w-none opacity-[0.07]"
+      />
 
-        <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-[1.2fr_2fr]">
           <div>
-            <p className="font-display text-lg text-white">
-              {siteConfig.name}
-            </p>
-            <p className="mt-3 text-sm leading-relaxed text-text-muted">
-              {siteConfig.tagline}
-            </p>
-            <div className="mt-4 flex gap-4">
-              {socialLinks.facebook ? (
-                <a
-                  href={socialLinks.facebook}
-                  aria-label="Facebook"
-                  className="text-text-muted hover:text-red-core"
-                >
-                  <FacebookIcon className="h-5 w-5" />
-                </a>
-              ) : null}
-              {socialLinks.instagram ? (
-                <a
-                  href={socialLinks.instagram}
-                  aria-label="Instagram"
-                  className="text-text-muted hover:text-red-core"
-                >
-                  <InstagramIcon className="h-5 w-5" />
-                </a>
-              ) : null}
+            <div className="flex items-center gap-4">
+              <Image src="/brand/crest-192.png" alt="" width={72} height={72} />
+              <div>
+                <p className="font-display text-xl tracking-wide text-white">{siteConfig.name}</p>
+                <p className="mt-1 text-xs uppercase tracking-[0.2em] text-gold-core">
+                  American Filipino Martial Arts Assoc. · Mestizo Method
+                </p>
+              </div>
             </div>
-          </div>
 
-          <div>
-            <p className="text-sm font-medium text-white">Explore</p>
-            <ul className="mt-3 space-y-2 text-sm text-text-muted">
-              {primaryNav.slice(0, 5).map((item) => (
-                <li key={item.href}>
-                  <Link href={item.href} className="hover:text-white">
-                    {item.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div>
-            <p className="text-sm font-medium text-white">About</p>
-            <ul className="mt-3 space-y-2 text-sm text-text-muted">
-              {aboutNav.map((item) => (
-                <li key={item.href}>
-                  <Link href={item.href} className="hover:text-white">
-                    {item.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div>
-            <p className="text-sm font-medium text-white">Contact</p>
-            <ul className="mt-3 space-y-2 text-sm text-text-muted">
-              <li>
-                <a
-                  href={siteConfig.contact.phoneHref}
-                  className="hover:text-white"
-                >
-                  {siteConfig.contact.phone}
-                </a>
-              </li>
-              <li>
-                <a
-                  href={`mailto:${siteConfig.contact.email}`}
-                  className="hover:text-white"
-                >
-                  {siteConfig.contact.email}
-                </a>
-              </li>
-              <li>
-                {siteConfig.contact.address.line1}
+            <address className="mt-8 space-y-2 text-sm not-italic text-text-muted">
+              <p>
+                {contact.address.line1}
                 <br />
-                {siteConfig.contact.address.city},{" "}
-                {siteConfig.contact.address.state}{" "}
-                {siteConfig.contact.address.zip}
-              </li>
-            </ul>
+                {contact.address.city}, {contact.address.state} {contact.address.zip}
+              </p>
+              <p>
+                <a href={contact.phoneHref} className="hover:text-white">
+                  {contact.phone}
+                </a>
+              </p>
+              <p>
+                <a href={`mailto:${contact.email}`} className="hover:text-white">
+                  {contact.email}
+                </a>
+              </p>
+            </address>
+
+            {(socialLinks.facebook || socialLinks.instagram) && (
+              <div className="mt-6 flex gap-4">
+                {socialLinks.facebook && (
+                  <a href={socialLinks.facebook} aria-label="Facebook" className="text-text-muted hover:text-white">
+                    <FacebookIcon className="h-5 w-5" />
+                  </a>
+                )}
+                {socialLinks.instagram && (
+                  <a href={socialLinks.instagram} aria-label="Instagram" className="text-text-muted hover:text-white">
+                    <InstagramIcon className="h-5 w-5" />
+                  </a>
+                )}
+              </div>
+            )}
+
+            <Link
+              href="/trial"
+              className="mt-8 inline-block rounded-sm bg-red-core px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-red-press"
+            >
+              Start Free — First Lessons On Us
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-2 gap-10 sm:grid-cols-3">
+            {footerNav.map((group) => (
+              <nav key={group.title} aria-label={group.title}>
+                <p className="text-xs uppercase tracking-[0.2em] text-red-highlight">{group.title}</p>
+                <ul className="mt-4 space-y-2.5 text-sm text-text-muted">
+                  {group.links.map((link) => (
+                    <li key={link.href}>
+                      <Link href={link.href} className="hover:text-white">
+                        {link.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            ))}
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col gap-4 border-t border-surface-border pt-6 text-xs text-text-muted sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-14 flex flex-col gap-4 border-t border-white/10 pt-6 text-xs text-text-muted sm:flex-row sm:items-center sm:justify-between">
           <p>
             &copy; {year} {siteConfig.name}. All rights reserved.
           </p>
@@ -115,6 +104,11 @@ export function SiteFooter() {
                 </Link>
               </li>
             ))}
+            <li>
+              <Link href="/contact" className="hover:text-white">
+                Contact
+              </Link>
+            </li>
           </ul>
         </div>
       </div>

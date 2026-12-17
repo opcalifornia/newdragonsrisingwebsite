@@ -50,7 +50,7 @@ export function AddToCart({ product }: { product: Product }) {
           setAdded(true);
           setTimeout(() => setAdded(false), 1800);
         }}
-        className="w-full rounded-sm bg-red-core px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-red-highlight"
+        className="w-full rounded-sm bg-red-core px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-red-press"
       >
         {added ? "Added to Cart" : "Add to Cart"}
       </button>

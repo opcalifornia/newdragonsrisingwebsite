@@ -2,7 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { verifySession } from "@/lib/auth/dal";
-import { enroll, setLessonComplete } from "@/lib/auth/enrollment-db";
+import { enroll, setLessonComplete } from "@/lib/db/enrollments";
 import { getModuleBySlug } from "@/lib/data/modules";
 
 export async function enrollInModule(moduleSlug: string) {

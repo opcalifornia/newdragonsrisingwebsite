@@ -2,6 +2,8 @@
 
 import Link from "next/link";
 import { useCart } from "@/lib/cart-context";
+import { FreeShippingMeter } from "@/components/shop/free-shipping-meter";
+import { freeShippingThresholdUsd } from "@/lib/site-config";
 
 export default function CartPage() {
   const { items, removeItem, setQuantity, subtotalUsd } = useCart();
@@ -13,7 +15,7 @@ export default function CartPage() {
         <p className="mt-4 text-text-muted">Your cart is empty.</p>
         <Link
           href="/shop"
-          className="mt-8 inline-block rounded-sm bg-red-core px-8 py-3 text-sm font-medium text-white hover:bg-red-highlight"
+          className="mt-8 inline-block rounded-sm bg-red-core px-8 py-3 text-sm font-medium text-white hover:bg-red-press"
         >
           Browse the Shop
         </Link>
@@ -69,6 +71,10 @@ export default function CartPage() {
         ))}
       </div>
 
+      <div className="mt-8">
+        <FreeShippingMeter thresholdUsd={freeShippingThresholdUsd} />
+      </div>
+
       <div className="mt-8 flex items-center justify-between">
         <p className="text-text-muted">Subtotal</p>
         <p className="font-display text-2xl text-white">${subtotalUsd}</p>
@@ -76,7 +82,7 @@ export default function CartPage() {
 
       <Link
         href="/checkout"
-        className="mt-8 block w-full rounded-sm bg-red-core px-6 py-3 text-center text-sm font-medium text-white transition-colors hover:bg-red-highlight"
+        className="mt-8 block w-full rounded-sm bg-red-core px-6 py-3 text-center text-sm font-medium text-white transition-colors hover:bg-red-press"
       >
         Proceed to Checkout
       </Link>

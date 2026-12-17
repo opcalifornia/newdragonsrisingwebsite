@@ -17,7 +17,7 @@ export default function TrialPage() {
   if (!offer) notFound();
 
   const { module: m, freeUnit, freeLessons, lockedUnits, lockedLessonCount } = offer;
-  const instructor = getInstructorBySlug(m.instructorSlug);
+  const instructor = m.instructorSlug ? getInstructorBySlug(m.instructorSlug) : undefined;
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:px-8">

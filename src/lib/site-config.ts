@@ -30,15 +30,82 @@ export const socialLinks = {
   instagram: null as string | null, // TODO: real NDR Instagram URL
 };
 
+/**
+ * Orders at or above this subtotal ship free; the cart, the product page
+ * and checkout all read this one value. null hides every mention of it.
+ * TODO(client): set the real threshold (or leave null for none).
+ */
+export const freeShippingThresholdUsd: number | null = null;
+
+/**
+ * Flat shipping charge for orders under the threshold, added at checkout.
+ * TODO(client): the real rate. null = no shipping line is added (set
+ * rates in the Stripe dashboard instead, or leave unshipped until known).
+ */
+export const flatShippingRateUsd: number | null = null;
+
+/**
+ * Where members talk to each other. The site hosts no public posting of
+ * its own (the old site's open Groups feed filled with spam); it links
+ * out to a space the dojo moderates.
+ * TODO(client): the invite URL of the real community (Discord, Facebook
+ * group, Skool, …) and its name.
+ */
+export const community: { name: string; url: string } | null = null;
+
+/**
+ * The hero plays this file behind the crest when it exists in public/.
+ * Shoot ~10 seconds, muted, looping, 1920×1080 or wider, under 4 MB.
+ */
+export const heroFilm = {
+  src: "/media/hero-loop.mp4",
+  poster: "/images/dojo/sparring-overhead.jpg",
+};
+
 export const primaryNav = [
-  { label: "About", href: "/about" },
-  { label: "Instructors", href: "/instructors" },
-  { label: "Training Modules", href: "/modules" },
+  { label: "Academy", href: "/academy" },
+  { label: "Train in Stockton", href: "/train" },
+  { label: "Seminars", href: "/seminars" },
   { label: "Shop", href: "/shop" },
-  { label: "Seminars & Events", href: "/seminars" },
-  { label: "Blog", href: "/blog" },
-  { label: "Book Online", href: "/book-online" },
-  { label: "Contact", href: "/contact" },
+  { label: "Lineage", href: "/about" },
+  { label: "Instructors", href: "/instructors" },
+  { label: "Affiliates", href: "/affiliates" },
+] as const;
+
+/** Everything else, grouped for the footer and the mobile menu. */
+export const footerNav = [
+  {
+    title: "Learn",
+    links: [
+      { label: "The Academy", href: "/academy" },
+      { label: "Start free", href: "/trial" },
+      { label: "Rank testing", href: "/academy/testing" },
+      { label: "Video library", href: "/videos" },
+      { label: "Glossary", href: "/glossary" },
+      { label: "Blog", href: "/blog" },
+    ],
+  },
+  {
+    title: "Train",
+    links: [
+      { label: "Train in Stockton", href: "/train" },
+      { label: "Seminars & events", href: "/seminars" },
+      { label: "Instructors", href: "/instructors" },
+      { label: "Shop", href: "/shop" },
+    ],
+  },
+  {
+    title: "The Association",
+    links: [
+      { label: "About", href: "/about" },
+      { label: "The Mestizo Method", href: "/about/mestizo-method" },
+      { label: "Lineage", href: "/about/lineage" },
+      { label: "In Memoriam: Rudy Torres Jr.", href: "/about/in-memoriam" },
+      { label: "Affiliates & instructors", href: "/affiliates" },
+      { label: "School directory", href: "/schools" },
+      { label: "Community", href: "/community" },
+    ],
+  },
 ] as const;
 
 export const aboutNav = [

@@ -52,7 +52,7 @@ export default async function CheckoutSuccessPage({
       )}
       <Link
         href="/account"
-        className="mt-8 inline-block rounded-sm bg-red-core px-8 py-3 text-sm font-medium text-white transition-colors hover:bg-red-highlight"
+        className="mt-8 inline-block rounded-sm bg-red-core px-8 py-3 text-sm font-medium text-white transition-colors hover:bg-red-press"
       >
         Go to My Account
       </Link>

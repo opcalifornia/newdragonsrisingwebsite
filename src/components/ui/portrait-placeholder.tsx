@@ -48,7 +48,7 @@ export function PortraitPlaceholder({
       />
       <span
         className="font-display text-4xl text-white/80"
-        style={{ textShadow: "0 0 24px rgba(196,30,46,0.5)" }}
+        style={{ textShadow: "0 0 24px rgba(228,18,9,0.5)" }}
       >
         {initials(name)}
       </span>

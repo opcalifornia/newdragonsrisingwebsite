@@ -2,7 +2,7 @@
 
 import * as z from "zod";
 import { redirect } from "next/navigation";
-import { createUser, findUserByEmail } from "@/lib/auth/mock-db";
+import { createUser, findUserByEmail } from "@/lib/db/users";
 import { hashPassword, verifyPassword } from "@/lib/auth/password";
 import { createSession, deleteSession } from "@/lib/auth/session";
 

@@ -11,7 +11,7 @@ import { CurriculumChecklist } from "@/components/modules/curriculum-checklist";
 import { JsonLd } from "@/components/json-ld";
 import { siteConfig } from "@/lib/site-config";
 import { getOptionalSession } from "@/lib/auth/dal";
-import { getEnrollment, computeProgress } from "@/lib/auth/enrollment-db";
+import { getEnrollment, computeProgress } from "@/lib/db/enrollments";
 import { enrollInModule } from "@/app/actions/enrollment";
 import { isStripeConfigured } from "@/lib/stripe";
 import { EnrollButton } from "@/components/modules/enroll-button";
@@ -45,7 +45,7 @@ export default async function ModuleDetailPage({
   const { slug } = await params;
   const m = getModuleBySlug(slug);
   if (!m) notFound();
-  const instructor = getInstructorBySlug(m.instructorSlug);
+  const instructor = m.instructorSlug ? getInstructorBySlug(m.instructorSlug) : undefined;
 
   const session = await getOptionalSession();
   const enrollment = session ? await getEnrollment(session.userId, slug) : null;
@@ -213,7 +213,7 @@ export default async function ModuleDetailPage({
               <form action={enrollAction}>
                 <button
                   type="submit"
-                  className="mt-6 w-full rounded-sm bg-red-core px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-red-highlight"
+                  className="mt-6 w-full rounded-sm bg-red-core px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-red-press"
                 >
                   Enroll Now
                 </button>
@@ -229,7 +229,7 @@ export default async function ModuleDetailPage({
           ) : (
             <Link
               href={`/login?from=/modules/${slug}`}
-              className="mt-6 block w-full rounded-sm bg-red-core px-6 py-3 text-center text-sm font-medium text-white transition-colors hover:bg-red-highlight"
+              className="mt-6 block w-full rounded-sm bg-red-core px-6 py-3 text-center text-sm font-medium text-white transition-colors hover:bg-red-press"
             >
               Log In to Enroll
             </Link>

@@ -74,7 +74,7 @@ export function AuthForm({
       <button
         type="submit"
         disabled={pending}
-        className="w-full rounded-sm bg-red-core px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-red-highlight disabled:opacity-60"
+        className="w-full rounded-sm bg-red-core px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-red-press disabled:opacity-60"
       >
         {pending ? "Please wait…" : mode === "login" ? "Log In" : "Create Account"}
       </button>

@@ -42,7 +42,7 @@ export function MestizoDepth() {
                 transformStyle: "preserve-3d",
                 boxShadow:
                   d.depth === 1
-                    ? "0 30px 60px -20px rgba(196,30,46,0.35)"
+                    ? "0 30px 60px -20px rgba(228,18,9,0.35)"
                     : "0 20px 40px -20px rgba(0,0,0,0.6)",
                 zIndex: d.depth === 1 ? 10 : 1,
               }}
@@ -52,7 +52,7 @@ export function MestizoDepth() {
                 style={{
                   background:
                     d.depth === 1
-                      ? "linear-gradient(160deg, rgba(196,30,46,0.18), transparent 60%)"
+                      ? "linear-gradient(160deg, rgba(228,18,9,0.18), transparent 60%)"
                       : "linear-gradient(160deg, rgba(255,255,255,0.04), transparent 60%)",
                 }}
               />
@@ -63,18 +63,16 @@ export function MestizoDepth() {
           );
         })}
 
+        {/* Where the three meet. Sits below the planes so no label covers another. */}
         <div
-          className="absolute left-1/2 top-1/2 flex h-24 w-24 items-center justify-center rounded-full border border-red-core text-center"
-          style={{
-            transform: "translate(-50%, -50%) translateZ(90px)",
-            boxShadow: "0 0 40px rgba(196,30,46,0.45)",
-          }}
+          className="absolute left-1/2 top-[calc(50%+9.5rem)] flex items-center gap-3 whitespace-nowrap"
+          style={{ transform: "translate(-50%, -50%) translateZ(60px)" }}
         >
-          <span className="font-display text-xs uppercase tracking-widest text-red-highlight">
-            Mestizo
-            <br />
-            Method
+          <span className="h-px w-10 bg-gold-core" />
+          <span className="font-display text-sm uppercase tracking-[0.3em] text-gold-highlight">
+            One method
           </span>
+          <span className="h-px w-10 bg-gold-core" />
         </div>
       </div>
     </div>

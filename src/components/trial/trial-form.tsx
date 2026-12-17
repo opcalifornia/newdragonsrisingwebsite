@@ -69,7 +69,7 @@ export function TrialForm({
         <div className="mt-6 flex flex-col gap-3">
           <Link
             href={`/modules/${moduleSlug}`}
-            className="rounded-sm bg-red-core px-6 py-3 text-center text-sm font-medium text-white transition-colors hover:bg-red-highlight"
+            className="rounded-sm bg-red-core px-6 py-3 text-center text-sm font-medium text-white transition-colors hover:bg-red-press"
           >
             Open {moduleTitle}
           </Link>
@@ -142,7 +142,7 @@ export function TrialForm({
       <button
         type="submit"
         disabled={status === "loading"}
-        className="w-full rounded-sm bg-red-core px-6 py-3.5 text-sm font-medium text-white transition-colors hover:bg-red-highlight disabled:cursor-not-allowed disabled:opacity-60"
+        className="w-full rounded-sm bg-red-core px-6 py-3.5 text-sm font-medium text-white transition-colors hover:bg-red-press disabled:cursor-not-allowed disabled:opacity-60"
       >
         {status === "loading" ? "Unlocking…" : "Unlock My Free Lessons"}
       </button>

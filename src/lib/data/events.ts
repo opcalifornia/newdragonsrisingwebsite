@@ -1,54 +1,67 @@
+import { withoutHiddenSamples } from "@/lib/sample-data";
+
 /**
- * Mock seminar/event data — the old site had no events calendar.
- * Placeholder structure for the client to replace with real dates.
+ * Seminars and events. The old site had no events calendar, so every
+ * event here is sample data (`sample: true`) — titles, dates and prices
+ * are stand-ins and are filtered out of a production deploy.
+ *
+ * TODO(client): real events — title, start and end time, where, price,
+ * who is teaching.
  */
 
 export type SeminarEvent = {
   slug: string;
   title: string;
-  date: string;
+  /** ISO date-time with offset; drives the Event structured data and the calendar file. */
+  startsAt: string;
+  endsAt: string;
   location: string;
   priceUsd: number;
   description: string;
-  past: boolean;
+  sample?: boolean;
 };
 
 export const events: SeminarEvent[] = [
   {
     slug: "kali-advanced-seminar-spring",
     title: "Kali Advanced Techniques Seminar",
-    date: "2026-04-18",
+    startsAt: "2027-04-17T10:00:00-07:00",
+    endsAt: "2027-04-17T14:00:00-07:00",
     location: "New Dragons Rising, Stockton, CA",
     priceUsd: 150,
-    description:
-      "A live seminar covering advanced Kali angles, disarms, and retention drills.",
-    past: false,
+    description: "A live seminar on advanced Kali.",
+    sample: true,
   },
   {
     slug: "mestizo-method-open-house",
     title: "Mestizo Method Open House",
-    date: "2026-05-09",
+    startsAt: "2027-05-08T11:00:00-07:00",
+    endsAt: "2027-05-08T13:00:00-07:00",
     location: "New Dragons Rising, Stockton, CA",
     priceUsd: 0,
-    description:
-      "An open house introducing the Mestizo Method to new and prospective students.",
-    past: false,
+    description: "An open house introducing the Mestizo Method to new and prospective students.",
+    sample: true,
   },
   {
     slug: "arnis-mastery-cohort",
     title: "Arnis Mastery Course — Winter Cohort",
-    date: "2025-11-14",
+    startsAt: "2025-11-14T10:00:00-08:00",
+    endsAt: "2025-11-14T14:00:00-08:00",
     location: "New Dragons Rising, Stockton, CA",
     priceUsd: 200,
-    description: "Comprehensive foundation course in Arnis.",
-    past: true,
+    description: "Foundation course in Arnis.",
+    sample: true,
   },
 ];
 
+export function isPast(event: SeminarEvent, now = new Date()) {
+  return new Date(event.endsAt).getTime() < now.getTime();
+}
+
 export function getAllEvents() {
-  return events;
+  return withoutHiddenSamples(events);
 }
 
 export function getEventBySlug(slug: string) {
-  return events.find((e) => e.slug === slug);
+  return getAllEvents().find((e) => e.slug === slug);
 }

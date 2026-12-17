@@ -3,7 +3,7 @@ import * as z from "zod";
 import { getStripe, isStripeConfigured } from "@/lib/stripe";
 import { getProductBySlug } from "@/lib/data/products";
 import { getModuleBySlug } from "@/lib/data/modules";
-import { getEventBySlug } from "@/lib/data/events";
+import { getEventBySlug, isPast } from "@/lib/data/events";
 import { getOptionalSession } from "@/lib/auth/dal";
 
 const CartRequestSchema = z.object({
@@ -103,7 +103,7 @@ export async function POST(request: Request) {
     if (!event) {
       return NextResponse.json({ error: "unknown_event" }, { status: 404 });
     }
-    if (event.past) {
+    if (isPast(event)) {
       return NextResponse.json({ error: "event_concluded" }, { status: 400 });
     }
     lineItems = [

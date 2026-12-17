@@ -2,7 +2,7 @@ import "server-only";
 import { cache } from "react";
 import { redirect } from "next/navigation";
 import { decrypt, getSessionCookie, type SessionPayload } from "./session";
-import { findUserById } from "./mock-db";
+import { findUserById } from "@/lib/db/users";
 
 /**
  * Optimistic check — reads the session from the cookie only, does not

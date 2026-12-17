@@ -1,12 +1,25 @@
 /**
- * Mock catalog data for Training Modules. Pricing for the first three
- * entries is real, carried over from the old site's /book-online page
- * (content/source/book-online.md) — Kali Advanced Techniques ($150),
- * Esgrima Basics ($100), Arnis Mastery Course ($200). Everything else
- * (curriculum outlines, prerequisites, lesson lists) is placeholder
- * structure for the client to replace with real curriculum — clearly
- * not scraped or invented as fact, just shaped to match the schema.
+ * Academy course catalog.
+ *
+ * REAL, carried over from the old site's booking pages
+ * (/service-page/{esgrima-basics,kali-advanced-techniques,arnis-mastery-course}):
+ * each course's title, tagline, price and description, and that Esgrima
+ * Basics is a beginners course, Kali Advanced Techniques an advanced
+ * class, and the Arnis course is taught "under the guidance of Grand
+ * Master Rudy Torres".
+ *
+ * SAMPLE, for the client to replace:
+ *  - every lesson outline (`outlineIsSample`) — unit and lesson titles are
+ *    stand-ins shaped like a curriculum, not the real one;
+ *  - `whatYouLearn` and `prerequisites` where marked;
+ *  - the whole "Mestizo Method Foundations" course (`sample: true`), which
+ *    the old site never listed.
+ *
+ * TODO(client): real unit/lesson titles per course, who teaches each, the
+ * level of the Arnis course, and which formats each is offered in.
  */
+
+import { withoutHiddenSamples } from "@/lib/sample-data";
 
 export type ModuleLevel = "Beginner" | "Intermediate" | "Advanced" | "Instructor";
 export type ModuleFormat = "video" | "live-seminar" | "in-person";
@@ -16,78 +29,51 @@ export type TrainingModule = {
   slug: string;
   title: string;
   tagline: string;
+  /** The old site's own description of the course. */
+  description?: string;
   discipline: ModuleDiscipline;
   level: ModuleLevel;
   format: ModuleFormat[];
   priceUsd: number;
-  instructorSlug: string;
+  /** null until the client confirms who teaches it. */
+  instructorSlug: string | null;
+  image: { src: string; alt: string };
   prerequisites: string[];
   whatYouLearn: string[];
   /**
-   * A couple of sentences on where this discipline comes from — written to
-   * set the tone before someone opens a lesson, not to assert specific
-   * unverifiable genealogy. Grounded in two kinds of fact: what's publicly
-   * documented about Filipino martial arts history (e.g. Arnis's status as
-   * the Philippines' national martial art/sport under Republic Act 9850),
-   * and what the client's own site already says about Grandmaster Rudy
-   * Torres and the Mestizo Method. No invented names, dates, or places.
+   * A couple of sentences on where this discipline comes from — tone, not
+   * genealogy. Grounded in publicly documented Filipino martial arts
+   * history and in what the client's own site says about Grandmaster Rudy
+   * Torres and the Mestizo Method. No invented names, dates or places.
    */
   heritage: string;
   curriculum: { title: string; lessons: { id: string; title: string }[] }[];
+  /** True while the outline above is a stand-in. */
+  outlineIsSample: boolean;
+  /** True when the whole course is a stand-in (hidden on production). */
+  sample?: boolean;
 };
 
 export const trainingModules: TrainingModule[] = [
   {
-    slug: "kali-advanced-techniques",
-    title: "Kali Advanced Techniques",
-    tagline: "Experience Kali Like Never Before",
-    discipline: "Kali",
-    level: "Advanced",
-    format: ["live-seminar", "in-person"],
-    priceUsd: 150,
-    instructorSlug: "rudy-torres",
-    heritage:
-      "Kali is older than any dojo it's ever been taught in — refined hand to hand, blade to blade, by generations who needed it to work before it ever needed to be written down. Nothing here is a technique lifted from a book; it's a living inheritance, and every practitioner who has carried it before you trusted it to you the same way it was trusted to them.",
-    prerequisites: ["Esgrima Basics", "12+ months active training"],
-    whatYouLearn: [
-      "Advanced footwork and angling under pressure",
-      "Weapon retention and disarms",
-      "Transitioning between empty-hand and weapon ranges",
-    ],
-    curriculum: [
-      {
-        title: "Module 1 — Advanced Angles",
-        lessons: [
-          { id: "angle-combinations", title: "Angle combinations" },
-          { id: "broken-rhythm-timing", title: "Broken rhythm timing" },
-        ],
-      },
-      {
-        title: "Module 2 — Disarms & Retention",
-        lessons: [
-          { id: "live-disarm-drills", title: "Live disarm drills" },
-          { id: "retention-against-resistance", title: "Retention against resistance" },
-        ],
-      },
-    ],
-  },
-  {
     slug: "esgrima-basics",
     title: "Esgrima Basics",
     tagline: "Master the Art of Escrima",
+    description:
+      "Dive into the fundamentals of Escrima with our comprehensive beginners course. Learn striking, blocking, and footwork techniques essential for self-defense and sports. Expertise grounded in the legacy of Grand Master Rudy Torres.",
     discipline: "Escrima",
     level: "Beginner",
     format: ["video", "in-person"],
     priceUsd: 100,
-    instructorSlug: "david-aviles",
+    instructorSlug: null,
+    image: {
+      src: "/images/dojo/group-outdoor-sticks.jpg",
+      alt: "New Dragons Rising students and instructors standing outdoors with rattan sticks.",
+    },
     heritage:
       "These strikes were never confined to a training hall — they were shaped over centuries in backyards and barrios by Filipino families who needed them to survive, then handed down because survival is worth passing on. The basics you learn here are the same ones every generation of this art has started with, taught the same way: hand to hand, not page to page.",
     prerequisites: [],
-    whatYouLearn: [
-      "Foundational stances and grips",
-      "The 12 basic strikes",
-      "Solo and partner striking drills",
-    ],
+    whatYouLearn: ["Striking", "Blocking", "Footwork"],
     curriculum: [
       {
         title: "Module 1 — Foundations",
@@ -104,24 +90,27 @@ export const trainingModules: TrainingModule[] = [
         ],
       },
     ],
+    outlineIsSample: true,
   },
   {
     slug: "arnis-mastery-course",
     title: "Arnis Mastery Course",
     tagline: "Comprehensive Foundation in Arnis",
+    description:
+      "Achieve mastery in Arnis through this extensive course, which covers a wide range of techniques and styles. Delve into the rich history and lineage under the guidance of Grand Master Rudy Torres.",
     discipline: "Arnis",
     level: "Intermediate",
     format: ["video", "live-seminar"],
     priceUsd: 200,
-    instructorSlug: "mark-cantu",
+    instructorSlug: "rudy-torres",
+    image: {
+      src: "/images/dojo/group-medals.jpg",
+      alt: "Five New Dragons Rising members in uniform holding up medals.",
+    },
     heritage:
       "Arnis carries the weight of a nation behind it — declared the Philippines' official national martial art and sport by law, built on centuries of exchange between masters who had far more on the line than a rank test. Every pattern in this course descends from that lineage. You're not studying a system; you're being entrusted with one.",
-    prerequisites: ["Esgrima Basics"],
-    whatYouLearn: [
-      "Arnis-specific footwork patterns",
-      "Stick-and-dagger combinations",
-      "Transitioning Arnis principles into empty-hand defense",
-    ],
+    prerequisites: [],
+    whatYouLearn: ["A wide range of Arnis techniques and styles", "The history and lineage of the art"],
     curriculum: [
       {
         title: "Module 1 — Footwork & Patterns",
@@ -138,6 +127,44 @@ export const trainingModules: TrainingModule[] = [
         ],
       },
     ],
+    outlineIsSample: true,
+  },
+  {
+    slug: "kali-advanced-techniques",
+    title: "Kali Advanced Techniques",
+    tagline: "Experience Kali Like Never Before",
+    description:
+      "Elevate your Kali skills in this advanced class, focusing on intricate weapon handling and defensive strategies. Gain insight into the global impact and cultural significance of Filipino Martial Arts.",
+    discipline: "Kali",
+    level: "Advanced",
+    format: ["live-seminar", "in-person"],
+    priceUsd: 150,
+    instructorSlug: null,
+    image: {
+      src: "/images/dojo/group-uniforms-mat.jpg",
+      alt: "Eight New Dragons Rising members in black uniforms posed on the red mat with sticks.",
+    },
+    heritage:
+      "Kali is older than any dojo it's ever been taught in — refined hand to hand, blade to blade, by generations who needed it to work before it ever needed to be written down. Nothing here is a technique lifted from a book; it's a living inheritance, and every practitioner who has carried it before you trusted it to you the same way it was trusted to them.",
+    prerequisites: [],
+    whatYouLearn: ["Intricate weapon handling", "Defensive strategies"],
+    curriculum: [
+      {
+        title: "Module 1 — Advanced Angles",
+        lessons: [
+          { id: "angle-combinations", title: "Angle combinations" },
+          { id: "broken-rhythm-timing", title: "Broken rhythm timing" },
+        ],
+      },
+      {
+        title: "Module 2 — Disarms & Retention",
+        lessons: [
+          { id: "live-disarm-drills", title: "Live disarm drills" },
+          { id: "retention-against-resistance", title: "Retention against resistance" },
+        ],
+      },
+    ],
+    outlineIsSample: true,
   },
   {
     slug: "mestizo-method-foundations",
@@ -148,13 +175,16 @@ export const trainingModules: TrainingModule[] = [
     format: ["in-person"],
     priceUsd: 120,
     instructorSlug: "rudy-torres",
+    image: {
+      src: "/images/dojo/group-blades.jpg",
+      alt: "Five New Dragons Rising members in black uniforms holding training blades.",
+    },
     heritage:
       "The Mestizo Method isn't a style someone invented — it's a lifetime Grandmaster Rudy Torres spent drawing Escrima, Arnis, and Kali together into one coherent art, then handing it to the instructors who trained under him to carry forward. What you learn in this module descends directly from that lineage. You're not learning about it — you're joining it.",
     prerequisites: [],
     whatYouLearn: [
       "The core principles behind the Mestizo Method",
       "How Esgrima, Kali, and Arnis inform one another",
-      "Building a personal training path toward rank",
     ],
     curriculum: [
       {
@@ -165,13 +195,19 @@ export const trainingModules: TrainingModule[] = [
         ],
       },
     ],
+    outlineIsSample: true,
+    sample: true,
   },
 ];
 
+
+
 export function getAllModules() {
-  return trainingModules;
+  return withoutHiddenSamples(trainingModules);
 }
 
 export function getModuleBySlug(slug: string) {
-  return trainingModules.find((m) => m.slug === slug);
+  return getAllModules().find((m) => m.slug === slug);
 }
+
+export const LEVEL_ORDER: ModuleLevel[] = ["Beginner", "Intermediate", "Advanced", "Instructor"];

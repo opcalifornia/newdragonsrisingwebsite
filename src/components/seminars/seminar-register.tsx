@@ -43,7 +43,7 @@ export function PaidSeminarRegisterButton({
         type="button"
         onClick={handleClick}
         disabled={status === "loading"}
-        className="w-full rounded-sm bg-red-core px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-red-highlight disabled:cursor-not-allowed disabled:opacity-60"
+        className="w-full rounded-sm bg-red-core px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-red-press disabled:cursor-not-allowed disabled:opacity-60"
       >
         {status === "loading" ? "Redirecting to payment…" : `Register — $${priceUsd}`}
       </button>
@@ -112,7 +112,7 @@ export function FreeSeminarRegisterForm({ eventTitle }: { eventTitle: string }) 
       <button
         type="submit"
         disabled={status === "loading"}
-        className="w-full rounded-sm bg-red-core px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-red-highlight disabled:cursor-not-allowed disabled:opacity-60"
+        className="w-full rounded-sm bg-red-core px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-red-press disabled:cursor-not-allowed disabled:opacity-60"
       >
         {status === "loading" ? "Registering…" : "Register — Free"}
       </button>

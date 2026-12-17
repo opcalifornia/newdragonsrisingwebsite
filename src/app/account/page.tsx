@@ -3,8 +3,8 @@ import Link from "next/link";
 import { verifySession, getUser } from "@/lib/auth/dal";
 import { logout } from "@/app/actions/auth";
 import { RattanDivider } from "@/components/ui/rattan-divider";
-import { getEnrollmentsForUser, computeProgress } from "@/lib/auth/enrollment-db";
-import { getOrdersForUser } from "@/lib/auth/orders-db";
+import { getEnrollmentsForUser, computeProgress } from "@/lib/db/enrollments";
+import { getOrdersForUser } from "@/lib/db/orders";
 import { getModuleBySlug } from "@/lib/data/modules";
 import { isStripeConfigured } from "@/lib/stripe";
 

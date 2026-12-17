@@ -1,68 +1,28 @@
-"use client";
-
-import { useMemo, useState } from "react";
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import { testimonials } from "@/lib/data/testimonials";
-import { Reveal } from "@/components/motion/reveal";
-import { cn } from "@/lib/utils";
 
-const disciplines = ["All", "Escrima", "Arnis", "Kali", "Mestizo Method"] as const;
+export const metadata: Metadata = {
+  title: "Testimonials",
+  description: "What students and affiliate schools say about New Dragons Rising.",
+};
 
+/** Exists only once there are real testimonials to show; 404s until then. */
 export default function TestimonialsPage() {
-  const [filter, setFilter] = useState<(typeof disciplines)[number]>("All");
-
-  const filtered = useMemo(
-    () =>
-      filter === "All"
-        ? testimonials
-        : testimonials.filter((t) => t.discipline === filter),
-    [filter],
-  );
+  if (testimonials.length === 0) notFound();
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-20 sm:px-6 lg:px-8">
-      <Reveal>
-        <p className="text-sm uppercase tracking-[0.2em] text-red-highlight">
-          Testimonials
-        </p>
-        <h1 className="mt-3 font-display text-4xl text-white sm:text-5xl">
-          What Our Students Say
-        </h1>
-        <div className="mt-6 rounded-sm border border-dashed border-surface-border p-4 text-sm text-text-muted">
-          The old site had no testimonials at all. Every entry below is a
-          clearly-marked placeholder — real quotes go here once
-          submitted by students and affiliate schools.
-        </div>
-      </Reveal>
-
-      <div className="mt-10 flex flex-wrap gap-2">
-        {disciplines.map((d) => (
-          <button
-            key={d}
-            type="button"
-            onClick={() => setFilter(d)}
-            className={cn(
-              "rounded-full border px-4 py-1.5 text-sm transition-colors",
-              filter === d
-                ? "border-red-core bg-red-core text-white"
-                : "border-surface-border text-text-muted hover:border-white/40 hover:text-white",
-            )}
-          >
-            {d}
-          </button>
-        ))}
-      </div>
-
-      <div className="mt-10 grid grid-cols-1 gap-8 md:grid-cols-3">
-        {filtered.map((t, i) => (
-          <Reveal key={t.id} delay={i * 0.05}>
-            <blockquote className="h-full rounded-sm border border-dashed border-surface-border p-6 text-text-muted">
-              <p className="italic leading-relaxed">&ldquo;{t.quote}&rdquo;</p>
-              <footer className="mt-4 text-sm text-text-primary">
-                — {t.attribution}
-              </footer>
-              <p className="mt-2 text-xs text-red-highlight">{t.discipline}</p>
-            </blockquote>
-          </Reveal>
+      <p className="text-sm uppercase tracking-[0.2em] text-red-highlight">In their words</p>
+      <h1 className="mt-3 font-display text-4xl text-white sm:text-5xl">Testimonials</h1>
+      <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2">
+        {testimonials.map((t) => (
+          <figure key={t.name} className="rounded-sm border border-white/10 bg-surface p-6">
+            <blockquote className="text-lg leading-relaxed text-text-body">&ldquo;{t.quote}&rdquo;</blockquote>
+            <figcaption className="mt-4 text-sm text-white">
+              {t.name} <span className="text-text-muted">· {t.context}</span>
+            </figcaption>
+          </figure>
         ))}
       </div>
     </div>

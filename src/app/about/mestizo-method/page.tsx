@@ -243,7 +243,7 @@ export default function MestizoMethodPage() {
             </p>
             <Link
               href="/join"
-              className="mt-8 inline-block rounded-sm bg-red-core px-8 py-3 text-sm font-medium text-white transition-colors hover:bg-red-highlight"
+              className="mt-8 inline-block rounded-sm bg-red-core px-8 py-3 text-sm font-medium text-white transition-colors hover:bg-red-press"
             >
               Join New Dragons Rising
             </Link>

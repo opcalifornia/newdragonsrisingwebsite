@@ -18,6 +18,8 @@ export async function sendEmail(input: {
   subject: string;
   html: string;
   replyTo?: string;
+  /** Defaults to the dojo's own inbox; set for mail that goes to a visitor. */
+  to?: string;
 }): Promise<{ ok: true } | { ok: false; error: string }> {
   if (!isEmailConfigured()) {
     return { ok: false, error: "not_configured" };
@@ -28,7 +30,7 @@ export async function sendEmail(input: {
 
   const { error } = await resend.emails.send({
     from: `New Dragons Rising <${from}>`,
-    to: siteConfig.contact.email,
+    to: input.to ?? siteConfig.contact.email,
     subject: input.subject,
     html: input.html,
     replyTo: input.replyTo,

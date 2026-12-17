@@ -1,7 +1,7 @@
 import "server-only";
 import { SignJWT, jwtVerify } from "jose";
 import { cookies } from "next/headers";
-import type { UserRole } from "./mock-db";
+import type { UserRole } from "@/lib/db/users";
 
 /**
  * SESSION_SECRET must be set in production — this fallback exists only

@@ -19,7 +19,6 @@ const staticRoutes = [
   "/shop",
   "/join",
   "/seminars",
-  "/testimonials",
   "/blog",
   "/book-online",
   "/contact",
