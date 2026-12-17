@@ -1,4 +1,5 @@
 import { withoutHiddenSamples } from "@/lib/sample-data";
+import type { LocationSlug } from "./locations";
 
 /**
  * The first-class guide: the questions a nervous beginner actually has.
@@ -9,8 +10,20 @@ import { withoutHiddenSamples } from "@/lib/sample-data";
  *
  * TODO(client): confirm or correct each answer (uniform? loaner sticks?
  * sparring on day one? where to park?), then remove `sample: true`.
+ *
+ * The same answers are shown for every location until someone says a
+ * city differs. To give one city its own answer, add `only: ["sacramento"]`
+ * to an item (and `only: ["stockton"]` to the one it replaces).
+ * TODO(client): anything about a first class that is different in
+ * Sacramento (where to park, which door, what to bring).
  */
-export type FirstClassItem = { question: string; answer: string; sample?: boolean };
+export type FirstClassItem = {
+  question: string;
+  answer: string;
+  sample?: boolean;
+  /** Leave out for an answer that holds everywhere. */
+  only?: LocationSlug[];
+};
 
 const items: FirstClassItem[] = [
   {
@@ -40,6 +53,6 @@ const items: FirstClassItem[] = [
   },
 ];
 
-export function getFirstClassGuide() {
-  return withoutHiddenSamples(items);
+export function getFirstClassGuide(location: LocationSlug) {
+  return withoutHiddenSamples(items).filter((item) => !item.only || item.only.includes(location));
 }

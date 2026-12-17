@@ -2,10 +2,12 @@ import Image from "next/image";
 import Link from "next/link";
 import { FacebookIcon, InstagramIcon } from "@/components/ui/social-icons";
 import { footerNav, legalNav, siteConfig, socialLinks } from "@/lib/site-config";
+import { cityLine, formatAddress, getLocation } from "@/lib/data/locations";
 
 export function SiteFooter() {
   const year = new Date().getFullYear();
   const { contact } = siteConfig;
+  const sacramento = getLocation("sacramento");
 
   return (
     <footer className="relative mt-28 overflow-hidden bg-black">
@@ -35,6 +37,7 @@ export function SiteFooter() {
 
             <address className="mt-8 space-y-2 text-sm not-italic text-text-muted">
               <p>
+                <span className="block text-xs uppercase tracking-[0.2em] text-gold-core">Stockton · home school</span>
                 {contact.address.line1}
                 <br />
                 {contact.address.city}, {contact.address.state} {contact.address.zip}
@@ -48,6 +51,14 @@ export function SiteFooter() {
                 <a href={`mailto:${contact.email}`} className="hover:text-white">
                   {contact.email}
                 </a>
+              </p>
+              <p className="pt-4">
+                <span className="block text-xs uppercase tracking-[0.2em] text-gold-core">Sacramento · new location</span>
+                {formatAddress(sacramento) ?? `${cityLine(sacramento)}. Address to be announced.`}
+                <br />
+                <Link href={sacramento.href} className="underline hover:text-white">
+                  Request an intro class
+                </Link>
               </p>
             </address>
 

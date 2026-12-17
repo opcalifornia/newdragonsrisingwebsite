@@ -2,15 +2,20 @@
 
 import { useApiForm } from "@/hooks/use-api-form";
 import { FormStatusMessage } from "@/components/ui/form-status-message";
+import { getLocation } from "@/lib/data/locations";
+import { useLocationChoice } from "@/lib/location-choice";
 
+/** Sends a message to whichever location the switcher on the page is set to. */
 export function ContactForm() {
   const { status, submit } = useApiForm("/api/contact");
+  const location = getLocation(useLocationChoice());
 
   function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const form = new FormData(e.currentTarget);
     submit({
       formType: "contact",
+      location: location.slug,
       name: form.get("name"),
       email: form.get("email"),
       message: form.get("message"),
@@ -23,6 +28,9 @@ export function ContactForm() {
 
   return (
     <form onSubmit={handleSubmit} className="space-y-5">
+      <p className="text-sm text-text-muted" aria-live="polite">
+        Your message goes to <span className="text-white">{location.city}</span>.
+      </p>
       <div>
         <label htmlFor="contact-name" className="text-sm text-text-muted">
           Name
@@ -66,7 +74,7 @@ export function ContactForm() {
         disabled={status === "loading"}
         className="w-full rounded-sm bg-red-fill px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-red-press disabled:cursor-not-allowed disabled:opacity-60"
       >
-        {status === "loading" ? "Sending…" : "Send Message"}
+        {status === "loading" ? "Sending…" : `Send to ${location.city}`}
       </button>
     </form>
   );

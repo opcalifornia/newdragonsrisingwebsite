@@ -3,7 +3,8 @@
 import { useState } from "react";
 import { useApiForm } from "@/hooks/use-api-form";
 import { FormStatusMessage } from "@/components/ui/form-status-message";
-import type { ClassSlot, Weekday } from "@/lib/data/schedule";
+import { time12, type ClassSlot, type Weekday } from "@/lib/data/schedule";
+import type { LocationSlug } from "@/lib/data/locations";
 
 const DAY_INDEX: Record<Weekday, number> = {
   Sunday: 0,
@@ -23,17 +24,29 @@ function nextDateFor(day: Weekday): string {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 }
 
-const time12 = (t: string) => {
-  const [h, m] = t.split(":").map(Number);
-  return `${h % 12 || 12}:${String(m).padStart(2, "0")} ${h < 12 ? "am" : "pm"}`;
-};
-
 /**
- * Books a first class. With a published schedule the visitor picks a real
- * class and gets a calendar file for its next date; without one they say
- * when they're free and the dojo replies with a time.
+ * Books a first class at one location. With a published schedule the
+ * visitor picks a real class and gets a calendar file for its next date;
+ * without one they say when they're free and that location replies with
+ * a time. The request is tagged with the location, which decides who is
+ * notified.
  */
-export function TrialClassForm({ slots, askForWhom }: { slots: ClassSlot[]; askForWhom: boolean }) {
+export function TrialClassForm({
+  location,
+  slots,
+  askForWhom,
+  submitLabel = "Book My Trial Class",
+  replyFrom = "An instructor",
+}: {
+  location: LocationSlug;
+  slots: ClassSlot[];
+  askForWhom: boolean;
+  submitLabel?: string;
+  /** Who gets back to the visitor, as it reads at the start of a sentence. */
+  replyFrom?: string;
+}) {
+  // Both cities' forms can be in one document, so field ids carry the city.
+  const fid = (name: string) => `tc-${location}-${name}`;
   const { status, submit } = useApiForm("/api/contact");
   const [slotId, setSlotId] = useState(slots[0]?.id ?? "");
   const slot = slots.find((s) => s.id === slotId);
@@ -45,6 +58,7 @@ export function TrialClassForm({ slots, askForWhom }: { slots: ClassSlot[]; askF
     const value = (key: string) => (form.get(key) as string | null)?.trim() || undefined;
     submit({
       formType: "trial-class",
+      location,
       name: value("name"),
       email: value("email"),
       phone: value("phone"),
@@ -62,7 +76,7 @@ export function TrialClassForm({ slots, askForWhom }: { slots: ClassSlot[]; askF
         {slot && date ? (
           <>
             <p className="mt-2 text-sm text-text-body">
-              {slot.name}, {slot.day} at {time12(slot.start)}. An instructor will confirm by
+              {slot.name}, {slot.day} at {time12(slot.start)}. {replyFrom} will confirm by
               email — put it in your calendar now so it&rsquo;s real.
             </p>
             <a
@@ -74,7 +88,7 @@ export function TrialClassForm({ slots, askForWhom }: { slots: ClassSlot[]; askF
           </>
         ) : (
           <p className="mt-2 text-sm text-text-body">
-            An instructor will reply with a class time that fits when you said you&rsquo;re free.
+            {replyFrom} will reply with a class time that fits when you said you&rsquo;re free.
           </p>
         )}
       </div>
@@ -87,24 +101,24 @@ export function TrialClassForm({ slots, askForWhom }: { slots: ClassSlot[]; askF
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
       <div>
-        <label htmlFor="tc-name" className="text-sm text-text-muted">Full name</label>
-        <input id="tc-name" name="name" required autoComplete="name" className={inputClass} />
+        <label htmlFor={fid("name")} className="text-sm text-text-muted">Full name</label>
+        <input id={fid("name")} name="name" required autoComplete="name" className={inputClass} />
       </div>
       <div>
-        <label htmlFor="tc-email" className="text-sm text-text-muted">Email</label>
-        <input id="tc-email" name="email" type="email" required autoComplete="email" className={inputClass} />
+        <label htmlFor={fid("email")} className="text-sm text-text-muted">Email</label>
+        <input id={fid("email")} name="email" type="email" required autoComplete="email" className={inputClass} />
       </div>
       <div>
-        <label htmlFor="tc-phone" className="text-sm text-text-muted">
+        <label htmlFor={fid("phone")} className="text-sm text-text-muted">
           Phone <span className="text-text-muted">(optional)</span>
         </label>
-        <input id="tc-phone" name="phone" type="tel" autoComplete="tel" className={inputClass} />
+        <input id={fid("phone")} name="phone" type="tel" autoComplete="tel" className={inputClass} />
       </div>
 
       {slots.length > 0 ? (
         <div>
-          <label htmlFor="tc-slot" className="text-sm text-text-muted">Which class?</label>
-          <select id="tc-slot" value={slotId} onChange={(e) => setSlotId(e.target.value)} className={inputClass}>
+          <label htmlFor={fid("slot")} className="text-sm text-text-muted">Which class?</label>
+          <select id={fid("slot")} value={slotId} onChange={(e) => setSlotId(e.target.value)} className={inputClass}>
             {slots.map((s) => (
               <option key={s.id} value={s.id}>
                 {s.day} {time12(s.start)} — {s.name}
@@ -114,9 +128,9 @@ export function TrialClassForm({ slots, askForWhom }: { slots: ClassSlot[]; askF
         </div>
       ) : (
         <div>
-          <label htmlFor="tc-preferred" className="text-sm text-text-muted">When are you usually free?</label>
+          <label htmlFor={fid("preferred")} className="text-sm text-text-muted">When are you usually free?</label>
           <input
-            id="tc-preferred"
+            id={fid("preferred")}
             name="preferred"
             required
             placeholder="e.g. weekday evenings, Saturday mornings"
@@ -127,8 +141,8 @@ export function TrialClassForm({ slots, askForWhom }: { slots: ClassSlot[]; askF
 
       {askForWhom && (
         <div>
-          <label htmlFor="tc-for" className="text-sm text-text-muted">Who is the class for?</label>
-          <select id="tc-for" name="forWhom" defaultValue="Me" className={inputClass}>
+          <label htmlFor={fid("for")} className="text-sm text-text-muted">Who is the class for?</label>
+          <select id={fid("for")} name="forWhom" defaultValue="Me" className={inputClass}>
             <option>Me</option>
             <option>My child</option>
             <option>Both of us</option>
@@ -137,10 +151,10 @@ export function TrialClassForm({ slots, askForWhom }: { slots: ClassSlot[]; askF
       )}
 
       <div>
-        <label htmlFor="tc-notes" className="text-sm text-text-muted">
+        <label htmlFor={fid("notes")} className="text-sm text-text-muted">
           Anything we should know <span className="text-text-muted">(optional)</span>
         </label>
-        <textarea id="tc-notes" name="notes" rows={3} className={inputClass} />
+        <textarea id={fid("notes")} name="notes" rows={3} className={inputClass} />
       </div>
 
       <FormStatusMessage status={status} successText="" />
@@ -150,7 +164,7 @@ export function TrialClassForm({ slots, askForWhom }: { slots: ClassSlot[]; askF
         disabled={status === "loading"}
         className="w-full rounded-sm bg-red-fill px-6 py-3.5 text-sm font-medium text-white transition-colors hover:bg-red-press disabled:opacity-60"
       >
-        {status === "loading" ? "Sending…" : "Book My Trial Class"}
+        {status === "loading" ? "Sending…" : submitLabel}
       </button>
     </form>
   );

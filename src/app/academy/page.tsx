@@ -106,7 +106,7 @@ export default function AcademyPage() {
               {[
                 ["Free lessons", `${offer.freeLessons.length} lessons from ${offer.module.title}`],
                 ["Five-day challenge", "One short email a day. Unsubscribe any time."],
-                ["Then decide", "Carry on online, or come and train in Stockton."],
+                ["Then decide", "Carry on online, or come and train in Stockton or Sacramento."],
               ].map(([title, body], i) => (
                 <li key={title} className="flex gap-4">
                   <span className="font-display text-2xl text-gold-core">0{i + 1}</span>

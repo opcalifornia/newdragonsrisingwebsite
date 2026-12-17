@@ -3,8 +3,11 @@ export const siteConfig = {
   shortName: "NDR",
   tagline: "Unleash Your Potential",
   description:
-    "New Dragons Rising is a Filipino martial arts association in Stockton, CA, founded by Grandmaster Rudy Torres, teaching Escrima, Arnis, and Kali through the Mestizo Method.",
+    "New Dragons Rising is a Filipino martial arts association founded by Grandmaster Rudy Torres, teaching Escrima, Arnis, and Kali through the Mestizo Method at its home school in Stockton, CA, and a new location in Sacramento.",
   url: "https://www.newdragonsrising.com",
+  // The association's own contact details, which are the Stockton home
+  // school's. Per-city details (Sacramento included) live in
+  // src/lib/data/locations.ts.
   contact: {
     phone: "(209) 507-9630",
     phoneHref: "tel:+12095079630",
@@ -64,13 +67,15 @@ export const heroFilm = {
 
 export const primaryNav = [
   { label: "Academy", href: "/academy" },
-  { label: "Train in Stockton", href: "/train" },
+  // One entry for both cities: /train is the home school and carries the
+  // Stockton / Sacramento switcher. `also` keeps it lit on /sacramento.
+  { label: "Train", href: "/train", also: ["/sacramento", "/classes"] },
   { label: "Seminars", href: "/seminars" },
   { label: "Shop", href: "/shop" },
   { label: "Lineage", href: "/about" },
   { label: "Instructors", href: "/instructors" },
   { label: "Affiliates", href: "/affiliates" },
-] as const;
+] as const satisfies readonly { label: string; href: string; also?: readonly string[] }[];
 
 /** Everything else, grouped for the footer and the mobile menu. */
 export const footerNav = [
@@ -89,6 +94,7 @@ export const footerNav = [
     title: "Train",
     links: [
       { label: "Train in Stockton", href: "/train" },
+      { label: "Train in Sacramento", href: "/sacramento" },
       { label: "Escrima classes", href: "/classes/escrima-stockton" },
       { label: "Arnis classes", href: "/classes/arnis-stockton" },
       { label: "Kali classes", href: "/classes/kali-stockton" },

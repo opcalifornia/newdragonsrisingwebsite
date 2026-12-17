@@ -81,7 +81,7 @@ export function Hero() {
             Escrima · Arnis · Kali
             <span className="hidden sm:inline"> — </span>
             <br className="sm:hidden" />
-            Stockton, California
+            Stockton · Sacramento
           </p>
 
           <h1 className="mt-5 font-display leading-[0.95] text-white">
@@ -110,7 +110,7 @@ export function Hero() {
               href="/train"
               className="w-full rounded-sm border border-gold-core/60 px-8 py-3.5 text-center text-sm font-medium text-white transition-colors hover:border-gold-highlight hover:text-gold-highlight sm:w-auto"
             >
-              Train in Stockton
+              Train in Person
             </Link>
           </div>
         </div>

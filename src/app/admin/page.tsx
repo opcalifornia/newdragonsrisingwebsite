@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getUser } from "@/lib/auth/dal";
 import { getDatabaseStatus } from "@/lib/db/client";
-import { countLeadsByKind, listLeads, type Lead } from "@/lib/db/leads";
+import { countLeadsByKind, countLeadsByLocation, listLeads, type Lead } from "@/lib/db/leads";
+import { getAllLocations, getLocation, isLocationSlug } from "@/lib/data/locations";
 import { listRecentEnrollments } from "@/lib/db/enrollments";
 import { listRecentOrders } from "@/lib/db/orders";
 import { listRankTests } from "@/lib/db/rank-tests";
@@ -39,11 +41,11 @@ const KIND_LABELS: Record<string, string> = {
 function LeadTable({ caption, leads }: { caption: string; leads: Lead[] }) {
   return (
     <div className="relative overflow-x-auto">
-      <table className="w-full min-w-[44rem] text-left text-sm">
+      <table className="w-full min-w-[50rem] text-left text-sm">
         <caption className="sr-only">{caption}</caption>
         <thead className="text-xs uppercase tracking-wider text-text-muted">
           <tr>
-            {["When", "Type", "Who", "Details", "Status"].map((h) => (
+            {["When", "Type", "Location", "Who", "Details", "Status"].map((h) => (
               <th key={h} scope="col" className="border-b border-white/10 px-3 py-2 font-normal">{h}</th>
             ))}
           </tr>
@@ -53,6 +55,9 @@ function LeadTable({ caption, leads }: { caption: string; leads: Lead[] }) {
             <tr key={lead.id} className="align-top">
               <td className="whitespace-nowrap border-b border-white/5 px-3 py-3 text-text-muted">{when(lead.createdAt)}</td>
               <td className="whitespace-nowrap border-b border-white/5 px-3 py-3 text-gold-core">{KIND_LABELS[lead.kind] ?? lead.kind}</td>
+              <td className="whitespace-nowrap border-b border-white/5 px-3 py-3 text-text-body">
+                {lead.location ? getLocation(lead.location).city : <span className="text-text-muted">Online</span>}
+              </td>
               <td className="border-b border-white/5 px-3 py-3">
                 <span className="block text-white">{lead.name ?? "—"}</span>
                 {lead.email && (
@@ -112,21 +117,26 @@ const Empty = ({ children }: { children: React.ReactNode }) => (
   <p className="rounded-sm border border-dashed border-white/15 p-5 text-sm text-text-muted">{children}</p>
 );
 
-export default async function AdminPage() {
+export default async function AdminPage({ searchParams }: PageProps<"/admin">) {
   // The proxy only checks that a session exists; the role is checked here, against the database.
   const user = await getUser();
   if (user?.role !== "admin") notFound();
+
+  // ?location=sacramento narrows both lead tables to one city's signups.
+  const asked = (await searchParams).location;
+  const filter = isLocationSlug(asked) ? asked : undefined;
 
   const db = await getDatabaseStatus();
   const env = getEnvChecks();
   const gaps = getContentGaps();
 
-  const [trialLeads, otherLeads, leadCounts, enrollments, orders, tests, subscribers, users] = db.error
-    ? [[], [], {} as Record<string, number>, [], [], [], 0, 0]
+  const [trialLeads, otherLeads, leadCounts, locationCounts, enrollments, orders, tests, subscribers, users] = db.error
+    ? [[], [], {} as Record<string, number>, {} as Awaited<ReturnType<typeof countLeadsByLocation>>, [], [], [], 0, 0]
     : await Promise.all([
-        listLeads({ kinds: ["trial", "trial-class"] }),
-        listLeads({ kinds: ["contact", "booking", "affiliate", "instructor", "host-seminar", "seminar"] }),
+        listLeads({ kinds: ["trial", "trial-class"], location: filter }),
+        listLeads({ kinds: ["contact", "booking", "affiliate", "instructor", "host-seminar", "seminar"], location: filter }),
         countLeadsByKind(),
+        countLeadsByLocation(),
         listRecentEnrollments(),
         listRecentOrders(),
         listRankTests(),
@@ -245,6 +255,36 @@ export default async function AdminPage() {
           </div>
         )}
       </Section>
+
+      <nav aria-label="Filter leads by location" className="mt-14 flex flex-wrap items-center gap-2 text-sm">
+        <span className="mr-2 text-xs uppercase tracking-[0.2em] text-text-muted">Leads for</span>
+        {[
+          { href: "/admin#trials", label: "Everyone", active: !filter, count: undefined as number | undefined },
+          ...getAllLocations().map((location) => ({
+            href: `/admin?location=${location.slug}#trials`,
+            label: location.city,
+            active: filter === location.slug,
+            count: locationCounts[location.slug] ?? 0,
+          })),
+        ].map((chip) => (
+          <Link
+            key={chip.label}
+            href={chip.href}
+            aria-current={chip.active ? "true" : undefined}
+            className={`rounded-full border px-4 py-1.5 ${
+              chip.active ? "border-gold-core bg-gold-core/15 text-white" : "border-white/15 text-text-body hover:border-white/40 hover:text-white"
+            }`}
+          >
+            {chip.label}
+            {chip.count !== undefined && <span className="ml-2 tabular-nums text-text-muted">{chip.count}</span>}
+          </Link>
+        ))}
+      </nav>
+      {filter && (
+        <p className="mt-3 text-sm text-text-muted">
+          Showing only {getLocation(filter).city} signups. Free online lessons and other leads not tied to a city are hidden.
+        </p>
+      )}
 
       <Section id="trials" title="Trial signups" count={trialLeads.length}>
         {trialLeads.length === 0 ? (

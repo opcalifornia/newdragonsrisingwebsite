@@ -1,15 +1,10 @@
+import { getAllLocations, getLocation, type LocationSlug, type TrainingLocation } from "./locations";
+
 /**
- * The Stockton class schedule and the kids program.
- *
- * Both are EMPTY on purpose: the old site said only "contact us for the
- * current class schedule", and nothing here will guess at days, times or
- * ages. While they are empty, /train hides the timetable and the kids
- * block and offers "tell us when you're free" instead of a slot picker.
- *
- * TODO(client): one line per class —
- *   day · start–end · class name · who it's for · instructor
- * and three answers about kids: do you teach under-18s, from what age,
- * and are kids in their own classes or mixed in with adults?
+ * Class schedules and kids programs live on each location in
+ * ./locations.ts; this file holds their shapes and the helpers that read
+ * them. Slot ids must be unique across every location, because a
+ * calendar link carries only the id.
  */
 
 export type Weekday =
@@ -34,17 +29,12 @@ export type ClassSlot = {
   openToTrial: boolean;
 };
 
-export const classSchedule: ClassSlot[] = [];
-
 export type KidsProgram = {
   minAge: number;
   maxAge?: number;
   format: "own-classes" | "mixed-with-adults";
   notes?: string;
 };
-
-/** null = not confirmed. Do not set this without the client's answer. */
-export const kidsProgram: KidsProgram | null = null;
 
 export const WEEKDAYS: Weekday[] = [
   "Monday",
@@ -56,10 +46,28 @@ export const WEEKDAYS: Weekday[] = [
   "Sunday",
 ];
 
-export function getTrialSlots() {
-  return classSchedule.filter((slot) => slot.openToTrial);
+/** A location's week, grouped by day in order, with empty days left out. */
+export function getWeek(location: LocationSlug) {
+  const { schedule } = getLocation(location);
+  return WEEKDAYS.map((day) => ({
+    day,
+    slots: schedule.filter((s) => s.day === day).sort((a, b) => a.start.localeCompare(b.start)),
+  })).filter((d) => d.slots.length > 0);
 }
 
-export function getSlotById(id: string) {
-  return classSchedule.find((slot) => slot.id === id);
+export function getTrialSlots(location: LocationSlug) {
+  return getLocation(location).schedule.filter((slot) => slot.openToTrial);
 }
+
+export function getSlotById(id: string): { slot: ClassSlot; location: TrainingLocation } | undefined {
+  for (const location of getAllLocations()) {
+    const slot = location.schedule.find((s) => s.id === id);
+    if (slot) return { slot, location };
+  }
+  return undefined;
+}
+
+export const time12 = (t: string) => {
+  const [h, m] = t.split(":").map(Number);
+  return `${h % 12 || 12}:${String(m).padStart(2, "0")} ${h < 12 ? "am" : "pm"}`;
+};

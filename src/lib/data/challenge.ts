@@ -76,7 +76,7 @@ export function getChallengeDays(): ChallengeDay[] {
       heading: "Keep going",
       body: [
         "Five days in. You've done both free lessons, you know the vocabulary, and you know whose art this is.",
-        `From here there are two ways forward: carry on through the rest of ${moduleTitle} online, or come and train with us in Stockton.`,
+        `From here there are two ways forward: carry on through the rest of ${moduleTitle} online, or come and train with us in Stockton or Sacramento.`,
       ],
       cta: { label: "See the Academy", path: "/academy" },
     },

@@ -18,6 +18,7 @@ const staticRoutes = [
   "/academy",
   "/academy/testing",
   "/train",
+  "/sacramento",
   "/classes/escrima-stockton",
   "/classes/arnis-stockton",
   "/classes/kali-stockton",

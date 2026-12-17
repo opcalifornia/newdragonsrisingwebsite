@@ -8,6 +8,7 @@ import { CartProvider } from "@/lib/cart-context";
 import { CookieConsent } from "@/components/cookie-consent";
 import { AnalyticsGate } from "@/components/analytics-gate";
 import { JsonLd } from "@/components/json-ld";
+import { organizationJsonLd } from "@/lib/structured-data";
 
 const cinzel = Cinzel({
   variable: "--font-cinzel",
@@ -22,7 +23,7 @@ const inter = Inter({
 
 export const metadata: Metadata = {
   title: {
-    default: `${siteConfig.name} | Filipino Martial Arts — Stockton, CA`,
+    default: `${siteConfig.name} | Filipino Martial Arts — Stockton & Sacramento, CA`,
     template: `%s | ${siteConfig.name}`,
   },
   description: siteConfig.description,
@@ -50,26 +51,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         >
           Skip to content
         </a>
-        <JsonLd
-          data={{
-            "@context": "https://schema.org",
-            "@type": "SportsActivityLocation",
-            name: siteConfig.name,
-            description: siteConfig.description,
-            url: siteConfig.url,
-            telephone: siteConfig.contact.phone,
-            email: siteConfig.contact.email,
-            address: {
-              "@type": "PostalAddress",
-              streetAddress: siteConfig.contact.address.line1,
-              addressLocality: siteConfig.contact.address.city,
-              addressRegion: siteConfig.contact.address.state,
-              postalCode: siteConfig.contact.address.zip,
-              addressCountry: "US",
-            },
-            sameAs: [],
-          }}
-        />
+        <JsonLd data={organizationJsonLd()} />
         <CartProvider>
           <SiteHeader />
           <main id="main" className="flex-1">{children}</main>

@@ -7,7 +7,7 @@ import { Reveal } from "@/components/motion/reveal";
 export const metadata: Metadata = {
   title: "Join",
   description:
-    "Three ways to join New Dragons Rising: train in Stockton, learn online through the Academy, or affiliate your school.",
+    "Three ways to join New Dragons Rising: train in person in Stockton or Sacramento, learn online through the Academy, or affiliate your school.",
 };
 
 /**
@@ -16,15 +16,15 @@ export const metadata: Metadata = {
  * so this page routes people to the right place instead of listing
  * features nobody has confirmed.
  *
- * TODO(client): Stockton membership options and prices — they belong on
- * /train once known.
+ * TODO(client): membership options and prices for Stockton and for
+ * Sacramento — they belong on /train and /sacramento once known.
  */
 const WAYS = [
   {
     href: "/train",
     kicker: "In person",
-    title: "Train in Stockton",
-    body: "Join the classes at the dojo on East Poplar Street. Start with a trial class.",
+    title: "Train in Stockton or Sacramento",
+    body: "Join the classes at the home school on East Poplar Street in Stockton, or at the new Sacramento location. Start with a trial class.",
     cta: "Book a trial class",
     image: "/images/dojo/partner-drill-02.jpg",
     alt: "Two people drilling with sticks on the red mat at the dojo.",

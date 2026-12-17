@@ -44,7 +44,9 @@ export function SiteHeader() {
     };
   }, [open]);
 
-  const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
+  const under = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
+  const isActive = (item: { href: string; also?: readonly string[] }) =>
+    under(item.href) || (item.also ?? []).some(under);
 
   return (
     <header className="sticky top-0 z-50 border-b border-white/10 bg-black/80 backdrop-blur-md">
@@ -68,14 +70,14 @@ export function SiteHeader() {
             <Link
               key={item.href}
               href={item.href}
-              aria-current={isActive(item.href) ? "page" : undefined}
+              aria-current={pathname === item.href ? "page" : undefined}
               className={cn(
                 "relative py-2 text-sm transition-colors hover:text-white",
-                isActive(item.href) ? "text-white" : "text-text-body",
+                isActive(item) ? "text-white" : "text-text-body",
               )}
             >
               {item.label}
-              {isActive(item.href) && (
+              {isActive(item) && (
                 <span aria-hidden="true" className="gold-rule absolute inset-x-0 -bottom-0.5" />
               )}
             </Link>

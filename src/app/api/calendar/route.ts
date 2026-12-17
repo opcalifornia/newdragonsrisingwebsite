@@ -3,8 +3,12 @@ import { buildIcs, pacificTime } from "@/lib/ics";
 import { getEventBySlug } from "@/lib/data/events";
 import { getSlotById } from "@/lib/data/schedule";
 import { siteConfig } from "@/lib/site-config";
+import { cityLine, formatAddress, getLocation, type TrainingLocation } from "@/lib/data/locations";
 
-const address = `${siteConfig.contact.address.line1}, ${siteConfig.contact.address.city}, ${siteConfig.contact.address.state} ${siteConfig.contact.address.zip}`;
+/** The street address when it is known, otherwise just the city, so nothing is invented. */
+const where = (location: TrainingLocation) => formatAddress(location) ?? cityLine(location);
+// Seminars are held at the home school until an event names its own venue.
+const homeSchool = getLocation("stockton");
 
 function ics(body: string, filename: string) {
   return new NextResponse(body, {
@@ -33,7 +37,7 @@ export async function GET(request: Request) {
         uid: `${event.slug}@newdragonsrising.com`,
         title: `${event.title} — ${siteConfig.name}`,
         description: event.description,
-        location: address,
+        location: where(homeSchool),
         start: new Date(event.startsAt),
         end: new Date(event.endsAt),
         url: `${origin}/seminars/${event.slug}`,
@@ -42,18 +46,19 @@ export async function GET(request: Request) {
     );
   }
 
-  const slot = getSlotById(params.get("slot") ?? "");
+  const found = getSlotById(params.get("slot") ?? "");
   const date = params.get("date") ?? "";
-  if (slot && /^\d{4}-\d{2}-\d{2}$/.test(date)) {
+  if (found && /^\d{4}-\d{2}-\d{2}$/.test(date)) {
+    const { slot, location } = found;
     return ics(
       buildIcs({
         uid: `trial-${slot.id}-${date}@newdragonsrising.com`,
-        title: `Trial class: ${slot.name} — ${siteConfig.name}`,
+        title: `Trial class: ${slot.name} — ${siteConfig.name} ${location.city}`,
         description: "Your first class. Wear something you can move in and bring water.",
-        location: address,
+        location: where(location),
         start: pacificTime(date, slot.start),
         end: pacificTime(date, slot.end),
-        url: `${origin}/train`,
+        url: `${origin}${location.href}`,
       }),
       `ndr-trial-${date}`,
     );

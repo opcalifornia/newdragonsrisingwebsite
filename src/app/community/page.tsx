@@ -47,7 +47,7 @@ export default function CommunityPage() {
               Start free
             </Link>
             <Link href="/train" className="rounded-sm border border-white/25 px-6 py-3 text-sm text-white hover:border-white">
-              Train in Stockton
+              Train in person
             </Link>
           </div>
         </div>

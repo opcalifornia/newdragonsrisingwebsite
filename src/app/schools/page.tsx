@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { getSchoolsByRegion } from "@/lib/data/affiliates";
 import { siteConfig } from "@/lib/site-config";
+import { cityLine, formatAddress, getLocation } from "@/lib/data/locations";
+import { TodoBadge } from "@/components/ui/todo-badge";
 
 export const metadata: Metadata = {
   title: "School Directory",
@@ -11,6 +13,7 @@ export const metadata: Metadata = {
 export default function SchoolsPage() {
   const groups = getSchoolsByRegion();
   const { contact } = siteConfig;
+  const sacramento = getLocation("sacramento");
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-20 sm:px-6 lg:px-8">
@@ -33,6 +36,20 @@ export default function SchoolsPage() {
           </p>
           <p className="mt-1 text-sm text-text-muted">Grandmaster Rudy Torres · Escrima, Arnis, Kali</p>
           <Link href="/train" className="mt-4 inline-block border-b border-gold-core pb-1 text-sm text-white hover:text-gold-highlight">
+            Train here →
+          </Link>
+        </div>
+        <div className="mt-4 rounded-sm border border-white/10 p-6">
+          <p className="text-xs uppercase tracking-wider text-gold-core">{sacramento.descriptor}</p>
+          <p className="mt-2 font-display text-xl text-white">
+            {siteConfig.name} · {sacramento.city}
+          </p>
+          <p className="mt-1 flex flex-wrap items-center gap-3 text-text-body">
+            {formatAddress(sacramento) ?? `${cityLine(sacramento)}. Training address to be announced.`}
+            {!sacramento.address && <TodoBadge what="Sacramento address" />}
+          </p>
+          <p className="mt-1 text-sm text-text-muted">The same dojo in a second city · Escrima, Arnis, Kali</p>
+          <Link href={sacramento.href} className="mt-4 inline-block border-b border-gold-core pb-1 text-sm text-white hover:text-gold-highlight">
             Train here →
           </Link>
         </div>

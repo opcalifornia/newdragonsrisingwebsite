@@ -127,7 +127,7 @@ export default function TrialPage() {
                 </li>
                 <li className="flex gap-4">
                   <span className="font-display text-lg text-gold-core">03</span>
-                  <span>If it lands, carry on into the full course — or come put it to work on the floor with us in Stockton.</span>
+                  <span>If it lands, carry on into the full course — or come put it to work on the floor with us in Stockton or Sacramento.</span>
                 </li>
               </ol>
             </section>
@@ -163,6 +163,10 @@ export default function TrialPage() {
               Rather start in person?{" "}
               <Link href="/train" className="text-white underline hover:text-gold-highlight">
                 Book a trial class in Stockton
+              </Link>{" "}
+              or{" "}
+              <Link href="/sacramento" className="text-white underline hover:text-gold-highlight">
+                request an intro class in Sacramento
               </Link>
             </p>
           </aside>

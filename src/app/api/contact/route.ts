@@ -4,6 +4,8 @@ import { sendEmail } from "@/lib/email";
 import { recordLead, type LeadKind } from "@/lib/db/leads";
 import { subscribeToChallenge } from "@/lib/db/challenge";
 import { sendChallengeDay } from "@/lib/challenge-mailer";
+import { DEFAULT_LOCATION, LOCATION_SLUGS, getLocation, type LocationSlug } from "@/lib/data/locations";
+import { getLeadInbox } from "@/lib/lead-routing";
 
 function escapeHtml(value: string): string {
   return value
@@ -26,6 +28,8 @@ function renderFields(fields: Record<string, string>): string {
 
 const text = (max = 2000) => z.string().trim().max(max);
 const optional = (max = 2000) => text(max).optional();
+/** Which training location the visitor chose. Only the contact and class-request forms carry one. */
+const location = z.enum(LOCATION_SLUGS).optional();
 
 const RequestSchema = z.discriminatedUnion("formType", [
   z.object({
@@ -33,6 +37,7 @@ const RequestSchema = z.discriminatedUnion("formType", [
     name: text(200).min(1),
     email: z.email(),
     message: text().min(1),
+    location,
   }),
   z.object({
     formType: z.literal("booking"),
@@ -72,6 +77,7 @@ const RequestSchema = z.discriminatedUnion("formType", [
     preferred: optional(400),
     forWhom: optional(40),
     notes: optional(),
+    location,
   }),
   z.object({
     formType: z.literal("host-seminar"),
@@ -116,16 +122,29 @@ export async function POST(request: Request) {
   }
 
   const { formType, ...rest } = parsed.data;
+  // An in-person class request always belongs to a city; a contact message
+  // only when the visitor picked one. Everything else is association-wide.
+  // (Other forms have a free-text `location` of their own, such as where an
+  // affiliate school is; that one is theirs and stays in the payload.)
+  const picksCity = parsed.data.formType === "contact" || parsed.data.formType === "trial-class";
+  const chosen =
+    parsed.data.formType === "contact" || parsed.data.formType === "trial-class"
+      ? parsed.data.location
+      : undefined;
+  const leadLocation: LocationSlug | null =
+    chosen ?? (formType === "trial-class" ? DEFAULT_LOCATION : null);
+  const city = leadLocation ? getLocation(leadLocation).city : null;
+
   const fields = Object.fromEntries(
     Object.entries(rest)
-      .filter(([, v]) => v !== undefined && v !== "")
+      .filter(([key, v]) => !(picksCity && key === "location") && v !== undefined && v !== "")
       .map(([k, v]) => [k, String(v)]),
   );
   const { name, email, phone, ...payload } = fields;
 
   let stored = false;
   try {
-    await recordLead({ kind: formType, name, email, phone, payload });
+    await recordLead({ kind: formType, name, email, phone, payload, location: leadLocation });
     stored = true;
   } catch (error) {
     console.error("[contact] could not store lead", error);
@@ -140,11 +159,19 @@ export async function POST(request: Request) {
     }
   }
 
-  const result = await sendEmail({
-    subject: subjects[formType],
-    html: renderFields(fields),
-    replyTo: email,
-  });
+  // Each city's signups go to that city's contact and nowhere else.
+  const inbox = getLeadInbox(leadLocation);
+  if (!inbox) {
+    console.warn(`[contact] no inbox is set for ${city} leads; saved to the dashboard only`);
+  }
+  const result = inbox
+    ? await sendEmail({
+        to: inbox,
+        subject: city ? `[${city}] ${subjects[formType]}` : subjects[formType],
+        html: renderFields(city ? { location: city, ...fields } : fields),
+        replyTo: email,
+      })
+    : ({ ok: false, error: "not_configured" } as const);
   const notified = result.ok;
 
   if (!stored && !notified) {
@@ -155,5 +182,5 @@ export async function POST(request: Request) {
     );
   }
 
-  return NextResponse.json({ ok: true, stored, notified });
+  return NextResponse.json({ ok: true, stored, notified, location: leadLocation });
 }

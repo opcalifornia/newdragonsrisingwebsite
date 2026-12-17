@@ -1,6 +1,23 @@
+"use client";
+
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { Photo } from "@/components/ui/photo";
+import { getLocation } from "@/lib/data/locations";
+import { useLocationChoice } from "@/lib/location-choice";
+import { LocationSwitcher } from "@/components/location/location-switcher";
+
+/** The card for training in person. Its place and link follow the location switcher above the cards. */
+const IN_PERSON = {
+  stockton: {
+    title: "Train on the mat",
+    body: "The home school: where we are, what a first class is like, and how to book one.",
+  },
+  sacramento: {
+    title: "Train in Sacramento",
+    body: "Our new location. See who it's for and request an intro class.",
+  },
+} as const;
 
 const INTENTS = [
   {
@@ -14,6 +31,7 @@ const INTENTS = [
   },
   {
     href: "/train",
+    inPerson: true,
     kicker: "I'm near Stockton",
     title: "Train on the mat",
     body: "Where we are, what a first class is like, and how to book one.",
@@ -61,16 +79,24 @@ const INTENTS = [
 
 /** The homepage asks one question and sends each kind of visitor to their own front door. */
 export function IntentRouter() {
+  const location = getLocation(useLocationChoice());
+  const intents = INTENTS.map((intent) =>
+    "inPerson" in intent
+      ? { ...intent, ...IN_PERSON[location.slug], href: location.href, kicker: `I'm near ${location.city}` }
+      : intent,
+  );
+
   return (
     <section aria-labelledby="intent-heading" className="mx-auto max-w-7xl px-4 py-24 sm:px-6 lg:px-8">
       <p className="text-sm uppercase tracking-[0.2em] text-red-highlight">Start here</p>
       <h2 id="intent-heading" className="mt-3 font-display text-3xl text-white sm:text-5xl">
         What would you like to do?
       </h2>
+      <LocationSwitcher className="mt-8" label="Nearest to you" />
 
       <ul className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {INTENTS.map((intent) => (
-          <li key={intent.href}>
+        {intents.map((intent) => (
+          <li key={intent.kicker}>
             <Link
               href={intent.href}
               className="group relative block overflow-hidden rounded-sm border border-white/10 transition-colors hover:border-gold-core/70"
