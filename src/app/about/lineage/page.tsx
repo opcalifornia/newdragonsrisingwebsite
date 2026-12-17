@@ -79,7 +79,7 @@ export default function LineagePage() {
         </p>
         <Link
           href="/contact"
-          className="mt-6 inline-block rounded-sm bg-red-core px-6 py-3 text-sm font-medium text-white hover:bg-red-press"
+          className="mt-6 inline-block rounded-sm bg-red-fill px-6 py-3 text-sm font-medium text-white hover:bg-red-press"
         >
           Add to the archive
         </Link>

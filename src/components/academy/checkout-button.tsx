@@ -54,7 +54,7 @@ export function CheckoutButton({
         className={cn(
           "w-full rounded-sm px-6 py-3 text-sm font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-60",
           variant === "primary"
-            ? "bg-red-core text-white hover:bg-red-press"
+            ? "bg-red-fill text-white hover:bg-red-press"
             : "border border-gold-core/60 text-white hover:border-gold-highlight hover:text-gold-highlight",
         )}
       >

@@ -1,12 +1,18 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { useEffect, useRef } from "react";
+import { motion, useAnimationControls, useReducedMotion } from "framer-motion";
 import type { ReactNode } from "react";
 
 /**
- * Section entrance treatment: a clip-path wipe (like a blade strike)
- * rather than the generic fade-and-slide-up used everywhere. Disabled
- * entirely under prefers-reduced-motion — content simply appears.
+ * Section entrance: a clip-path wipe, like a blade strike.
+ *
+ * The content is fully visible in the server HTML and stays that way
+ * unless this script runs AND finds the element below the fold — only
+ * then is it hidden and wiped in as it scrolls into view. So whatever is
+ * on screen at load is never hidden (it can be the page's largest paint
+ * without waiting on JavaScript), and with scripts off or slow, nothing
+ * is ever missing.
  */
 export function Reveal({
   children,
@@ -17,36 +23,33 @@ export function Reveal({
   delay?: number;
   className?: string;
 }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const controls = useAnimationControls();
   const reduceMotion = useReducedMotion();
 
-  if (reduceMotion) {
-    return <div className={className}>{children}</div>;
-  }
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || reduceMotion) return;
+    if (el.getBoundingClientRect().top < window.innerHeight) return;
+
+    controls.set({ clipPath: "inset(0 100% 0 0)" });
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      observer.disconnect();
+      controls
+        .start({
+          clipPath: "inset(0 0% 0 0)",
+          transition: { duration: 0.7, delay, ease: [0.22, 1, 0.36, 1] },
+        })
+        // Drop the clip once open so hover effects inside can overflow.
+        .then(() => controls.set({ clipPath: "none" }));
+    });
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [controls, delay, reduceMotion]);
 
   return (
-    <motion.div
-      className={className}
-      // No opacity dimming: the clip-path collapses the element to zero
-      // visible width, which is already fully hidden. Adding opacity < 1
-      // on top of that gets baked into the server-rendered HTML (Framer
-      // Motion computes `initial` synchronously for SSR) so on a slow
-      // connection real users briefly see genuine low-contrast text before
-      // hydration — this is what Lighthouse's color-contrast audit caught.
-      initial={{ clipPath: "inset(0 100% 0 0)" }}
-      whileInView={{ clipPath: "inset(0 0% 0 0)" }}
-      // No negative margin: shrinking the intersection root (e.g. "-10%")
-      // requires an element to scroll further into the viewport before it
-      // registers as "seen" — for a tall section positioned near the end
-      // of a page's scroll range, that shrunk zone can end up entirely
-      // past the page's max scroll position, so `whileInView` never
-      // fires and the content stays permanently clipped. Reproduced on
-      // /join's affiliate form (confirmed via computed style: clip-path
-      // stuck at inset(0 100% 0 0) even after scrolling it into view and
-      // waiting). Default margin (0) fires as soon as any pixel is
-      // visible, which is always reachable by scrolling to page bottom.
-      viewport={{ once: true }}
-      transition={{ duration: 0.7, delay, ease: [0.22, 1, 0.36, 1] as const }}
-    >
+    <motion.div ref={ref} className={className} animate={controls}>
       {children}
     </motion.div>
   );

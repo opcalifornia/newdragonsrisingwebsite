@@ -102,7 +102,7 @@ export function RankTestForm({
       <div>
         <label htmlFor="test-notes" className="text-sm text-text-muted">
           {mode === "video" ? "Anything the reviewer should know" : "When could you come to Stockton?"}
-          <span className="text-text-muted/60"> (optional)</span>
+          <span className="text-text-muted"> (optional)</span>
         </label>
         <textarea id="test-notes" name="notes" rows={3} className={inputClass} />
       </div>
@@ -116,7 +116,7 @@ export function RankTestForm({
       <button
         type="submit"
         disabled={pending}
-        className="w-full rounded-sm bg-red-core px-6 py-3.5 text-sm font-medium text-white transition-colors hover:bg-red-press disabled:opacity-60"
+        className="w-full rounded-sm bg-red-fill px-6 py-3.5 text-sm font-medium text-white transition-colors hover:bg-red-press disabled:opacity-60"
       >
         {pending ? "Submitting…" : mode === "video" ? "Submit My Test" : "Request an In-Person Test"}
       </button>

@@ -1,59 +1,82 @@
 {
-  "note": "Original photography could not be scraped automatically because this session's network egress is blocked. Every entry below is a PLACEHOLDER pending the real file from the client. Do not treat 'placeholder' status images as final.",
+  "note": "Every file here was downloaded from the old site (newdragonsrising.com / static.wixstatic.com) in December 2026; the owner holds the rights. Photographs were resized from the originals with EXIF rotation applied. Only two people are matched to portraits, because the old site named them; nobody else is identified by guesswork.",
   "images": [
     {
-      "filename": "Untitled design_edited_edited.jpg",
-      "subject": "Grandmaster Rudy Torres — hero portrait",
-      "usedOn": ["home:hero"],
-      "status": "placeholder"
+      "file": "/brand/crest.png",
+      "original": "cfd1d8_937efa6a\u2026jpg",
+      "subject": "The NDR crest, cut out from its black ground"
     },
     {
-      "filename": "Menehune Karate-Do.png",
-      "subject": "Our Vision section image",
-      "usedOn": ["home:vision"],
-      "status": "placeholder"
+      "file": "/images/people/rudy-torres.jpg",
+      "original": "Untitled design_edited_edited.jpg",
+      "subject": "Grandmaster Rudy Torres (named by the old site's hero)"
     },
     {
-      "filename": "8T0A1630.JPG",
-      "subject": "Mestizo Method — intro action/portrait shot",
-      "usedOn": ["home:mestizo-method", "about:mestizo-method"],
-      "status": "placeholder"
+      "file": "/images/people/elsa-torres.jpg",
+      "original": "elsa.png",
+      "subject": "Datu Elsa Torres (named by filename and placement)"
     },
     {
-      "filename": "8T0A1663.JPG",
-      "subject": "Mestizo Method — invitation section",
-      "usedOn": ["home:mestizo-method", "about:mestizo-method"],
-      "status": "placeholder"
+      "file": "/images/heritage/torres-dojo-tek-patch.png",
+      "original": "Menehune Karate-Do.png",
+      "subject": "Torres Dojo T.E.K. patch"
     },
     {
-      "filename": "8T0A2005.JPG",
-      "subject": "Mestizo Method — conclusion",
-      "usedOn": ["home:mestizo-method", "about:mestizo-method"],
-      "status": "placeholder"
+      "file": "/images/dojo/student-crossed-sticks.jpg",
+      "original": "8T0A1630.JPG",
+      "subject": "Student with crossed rattan sticks and medals"
     },
     {
-      "filename": "Untitled design (4).png",
-      "subject": "David A. Aviles — instructor portrait",
-      "usedOn": ["home:family", "instructors:david-aviles"],
-      "status": "placeholder"
+      "file": "/images/dojo/partner-drill-01.jpg",
+      "original": "8T0A1663.JPG",
+      "subject": "Two students drilling"
     },
     {
-      "filename": "Untitled design (5).png",
-      "subject": "Tony Ulep — instructor portrait",
-      "usedOn": ["home:family", "instructors:tony-ulep"],
-      "status": "placeholder"
+      "file": "/images/dojo/sparring-overhead.jpg",
+      "original": "8T0A2005.JPG",
+      "subject": "Two men sparring"
     },
     {
-      "filename": "elsa.png",
-      "subject": "Datu Elsa Torres — instructor portrait",
-      "usedOn": ["home:family", "instructors:elsa-torres"],
-      "status": "placeholder"
+      "file": "/images/dojo/champion-belt.jpg",
+      "subject": "Student with championship belt and padded stick"
     },
     {
-      "filename": "8485314.webp",
-      "subject": "Wix filler divider graphic — repeated throughout old site",
-      "usedOn": [],
-      "status": "excluded — do not carry forward per build brief"
+      "file": "/images/dojo/partner-drill-02.jpg",
+      "subject": "Two people drilling with crossed sticks"
+    },
+    {
+      "file": "/images/dojo/champions-belts.jpg",
+      "subject": "Two men with championship belts"
+    },
+    {
+      "file": "/images/dojo/instructor-rattan.jpg",
+      "subject": "Instructor in black uniform with rattan sticks"
+    },
+    {
+      "file": "/images/dojo/group-blades.jpg",
+      "original": "Untitled design (4).png",
+      "subject": "Five members with training blades"
+    },
+    {
+      "file": "/images/dojo/group-selfie.jpg",
+      "original": "Untitled design (5).png",
+      "subject": "Group selfie at the dojo"
+    },
+    {
+      "file": "/images/dojo/group-medals.jpg",
+      "subject": "Five members with medals (Arnis course page)"
+    },
+    {
+      "file": "/images/dojo/group-outdoor-sticks.jpg",
+      "subject": "Group outdoors with sticks (Esgrima course page)"
+    },
+    {
+      "file": "/images/dojo/group-uniforms-mat.jpg",
+      "subject": "Eight members on the mat (Kali course page)"
+    },
+    {
+      "file": "/images/blog/*.jpg",
+      "subject": "The three blog covers"
     }
   ]
 }

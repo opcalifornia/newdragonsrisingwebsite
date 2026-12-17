@@ -6,7 +6,6 @@ import { getFirstClassGuide } from "@/lib/data/first-class";
 import { getInstructorBySlug } from "@/lib/content/instructors";
 import { Photo } from "@/components/ui/photo";
 import { SampleBadge } from "@/components/ui/sample-badge";
-import { Reveal } from "@/components/motion/reveal";
 import { TrialClassForm } from "@/components/train/trial-class-form";
 
 export const metadata: Metadata = {
@@ -39,6 +38,7 @@ export default function TrainPage() {
           priority
           className="absolute inset-0 -z-10 rounded-none opacity-45"
         />
+        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-r from-black via-black/75 to-black/10" />
         <div className="mx-auto max-w-7xl px-4 py-24 sm:px-6 sm:py-36 lg:px-8">
           <p className="text-sm uppercase tracking-[0.3em] text-gold-core">
             {contact.address.line1} · {contact.address.city}, {contact.address.state}
@@ -52,7 +52,7 @@ export default function TrainPage() {
           </p>
           <a
             href="#book"
-            className="mt-9 inline-block rounded-sm bg-red-core px-8 py-3.5 text-sm font-medium text-white shadow-[0_0_40px_-8px_rgb(228_18_9/0.8)] transition-colors hover:bg-red-press"
+            className="mt-9 inline-block rounded-sm bg-red-fill px-8 py-3.5 text-sm font-medium text-white shadow-[0_0_40px_-8px_rgb(228_18_9/0.8)] transition-colors hover:bg-red-press"
           >
             Book a trial class
           </a>
@@ -116,12 +116,10 @@ export default function TrainPage() {
                 <p className="mt-3 text-text-muted">Everyone on the mat had a first day. Here&rsquo;s what yours looks like.</p>
                 <dl className="mt-8 space-y-6">
                   {guide.map((item) => (
-                    <Reveal key={item.question}>
-                      <div className="border-l-2 border-red-core pl-5">
-                        <dt className="font-display text-lg text-white">{item.question}</dt>
-                        <dd className="mt-1.5 text-text-body">{item.answer}</dd>
-                      </div>
-                    </Reveal>
+                    <div key={item.question} className="border-l-2 border-red-core pl-5">
+                      <dt className="font-display text-lg text-white">{item.question}</dt>
+                      <dd className="mt-1.5 text-text-body">{item.answer}</dd>
+                    </div>
                   ))}
                 </dl>
               </section>

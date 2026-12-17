@@ -150,7 +150,7 @@ export default function Home() {
               </blockquote>
               <figcaption className="mt-4 text-sm text-text-muted">
                 —{" "}
-                <Link href="/instructors/jordan-corralejo" className="text-gold-core hover:text-gold-highlight">
+                <Link href="/instructors/jordan-corralejo" className="text-gold-core underline underline-offset-4 hover:text-gold-highlight">
                   Jordan Corralejo
                 </Link>
                 , from his own account of training under Grandmaster Torres
@@ -288,7 +288,7 @@ export default function Home() {
           <div className="mt-9 flex flex-col gap-4 sm:flex-row">
             <Link
               href="/trial"
-              className="rounded-sm bg-red-core px-8 py-3.5 text-sm font-medium text-white transition-colors hover:bg-red-press"
+              className="rounded-sm bg-red-fill px-8 py-3.5 text-sm font-medium text-white transition-colors hover:bg-red-press"
             >
               Start Free
             </Link>

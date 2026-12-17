@@ -47,6 +47,16 @@ attorney time before launch.
 | No way to try anything before paying | Competitors in this market (e.g. Robinson's Taekwondo in Sacramento, 1975, running on a martial-arts-specific marketing platform) lead with a free or low-cost intro offer and capture the lead with a 3-field form. The old NDR site had no trial, no offer, and no lead capture of any kind — a visitor's only options were to pay full price or leave | New `/trial` funnel gives away one real unit of one module (currently Module 1 of Esgrima Basics) for name + email + optional phone. Wired into the header, the homepage hero, the `/join` Student tier, and "Free" badges in the module catalog. **Which module and how much of it is the client's call** |
 | Membership "Get Started" buttons | The three tier buttons on the membership page were rendered as `<button>` with no handler — the site's highest-intent clicks did nothing at all. Same for the "Book Now" pill on Book Online, which was a `<span>` | All four now navigate: Student → the free trial, Association Member → contact, Affiliate School → the application form, Book Now → the booking form |
 
+## Found while pulling the real assets (December 2026)
+
+| Found on old site | Problem | Fix in rebuild |
+|---|---|---|
+| Every course page (`/service-page/*`) | "Contact Details" still show Wix's template company: *500 Terry Francine Street, San Francisco · 123-456-7890 · info@mysite.com* — live, on pages that take bookings | Course pages carry NDR's real Stockton address and phone from one config file |
+| Course pages | Each says "This service is not available, please contact for more information" — the three courses can't actually be booked | Courses are purchasable (once Stripe is connected) with a free first unit |
+| Course photos | Three group photos exist only on the booking pages, nowhere else | Used as the course images |
+| Photography | The seven dojo photos are uploaded at 8192×5464 (23–24 MB each); three are stored sideways and rely on the browser to rotate them | Resized to 2000 px, rotation applied, served as AVIF/WebP at the size each screen needs |
+| Blog | Three full posts, findable only from the blog index | Carried over in full with their covers, each ending in a way forward |
+
 ## Trust / moderation
 
 | Found | Problem | Fix |

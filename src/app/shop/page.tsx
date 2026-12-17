@@ -6,6 +6,7 @@ import { ProductCard } from "@/components/shop/product-card";
 import { SampleBadge } from "@/components/ui/sample-badge";
 import { PortraitPlaceholder } from "@/components/ui/portrait-placeholder";
 import { Reveal } from "@/components/motion/reveal";
+import { Photo } from "@/components/ui/photo";
 
 export const metadata: Metadata = {
   title: "Shop",
@@ -19,19 +20,31 @@ export default function ShopPage() {
   const kitItems = (kit?.kitOf ?? []).map((slug) => getProductBySlug(slug)).filter((p) => p !== undefined);
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
-      <Reveal>
-        <p className="text-sm uppercase tracking-[0.2em] text-red-highlight">The Shop</p>
-        <h1 className="mt-3 font-display text-4xl text-white sm:text-6xl">
-          Gear for <span className="text-gold-foil">the work</span>
-        </h1>
-        <p className="mt-5 max-w-2xl text-lg text-text-body">
-          Shop by what you&rsquo;re trying to do, not by what the thing is called.
-        </p>
-      </Reveal>
+    <div>
+      <section className="relative isolate overflow-hidden border-b border-white/10">
+        <Photo
+          src="/images/dojo/instructor-rattan.jpg"
+          alt=""
+          sizes="100vw"
+          priority
+          className="absolute inset-0 -z-10 rounded-none opacity-35"
+          imgClassName="object-[50%_62%]"
+        />
+        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-r from-black via-black/75 to-black/10" />
+        <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 sm:py-28 lg:px-8">
+          <p className="text-sm uppercase tracking-[0.3em] text-gold-core">The Shop</p>
+          <h1 className="mt-4 font-display text-5xl leading-[1.02] text-white sm:text-7xl">
+            Gear for <span className="text-gold-foil">the work</span>
+          </h1>
+          <p className="mt-5 max-w-2xl text-xl text-text-body">
+            Shop by what you&rsquo;re trying to do, not by what the thing is called.
+          </p>
+        </div>
+      </section>
 
+      <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
       {freeShippingThresholdUsd !== null && (
-        <p className="mt-8 inline-block rounded-full border border-gold-core/50 px-4 py-1.5 text-sm text-gold-highlight">
+        <p className="inline-block rounded-full border border-gold-core/50 px-4 py-1.5 text-sm text-gold-highlight">
           Free shipping on orders over ${freeShippingThresholdUsd}
         </p>
       )}
@@ -45,14 +58,14 @@ export default function ShopPage() {
           </p>
           <Link
             href="/contact"
-            className="mt-6 inline-block rounded-sm bg-red-core px-6 py-3 text-sm font-medium text-white hover:bg-red-press"
+            className="mt-6 inline-block rounded-sm bg-red-fill px-6 py-3 text-sm font-medium text-white hover:bg-red-press"
           >
             Ask about gear
           </Link>
         </div>
       ) : (
         <>
-          <nav aria-label="Shop by need" className="mt-10 flex flex-wrap gap-2">
+          <nav aria-label="Shop by need" className="mt-6 flex flex-wrap gap-2">
             {SHOP_NEEDS.filter((need) => getProductsByNeed(need.id).length > 0).map((need) => (
               <a
                 key={need.id}
@@ -87,7 +100,7 @@ export default function ShopPage() {
                   <ul className="mt-5 space-y-2 text-sm text-text-body">
                     {kitItems.map((item) => (
                       <li key={item.slug} className="flex gap-3">
-                        <span className="mt-2 h-1 w-1 shrink-0 rotate-45 bg-red-core" />
+                        <span className="mt-2 h-1 w-1 shrink-0 rotate-45 bg-red-fill" />
                         {item.name}
                       </li>
                     ))}
@@ -124,6 +137,7 @@ export default function ShopPage() {
           })}
         </>
       )}
+      </div>
     </div>
   );
 }

@@ -94,7 +94,7 @@ export default function GlossaryPage() {
       <div className="mt-16 rounded-sm border border-gold-core/40 bg-surface p-8 text-center">
         <p className="font-display text-2xl text-white">Words are the easy part</p>
         <p className="mt-2 text-text-body">The first lessons are free.</p>
-        <Link href="/trial" className="mt-5 inline-block rounded-sm bg-red-core px-6 py-3 text-sm font-medium text-white hover:bg-red-press">
+        <Link href="/trial" className="mt-5 inline-block rounded-sm bg-red-fill px-6 py-3 text-sm font-medium text-white hover:bg-red-press">
           Start free
         </Link>
       </div>

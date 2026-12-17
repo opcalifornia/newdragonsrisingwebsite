@@ -8,7 +8,6 @@ import { siteConfig } from "@/lib/site-config";
 import { Photo } from "@/components/ui/photo";
 import { SampleBadge } from "@/components/ui/sample-badge";
 import { Reveal } from "@/components/motion/reveal";
-import { ModuleCard } from "@/components/modules/module-card";
 import { CheckoutButton } from "@/components/academy/checkout-button";
 import { JsonLd } from "@/components/json-ld";
 
@@ -61,6 +60,7 @@ export default function AcademyPage() {
           className="absolute inset-0 -z-10 rounded-none opacity-40"
           imgClassName="object-[50%_35%]"
         />
+        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-r from-black via-black/75 to-black/10" />
         <div className="mx-auto max-w-7xl px-4 py-24 sm:px-6 sm:py-36 lg:px-8">
           <p className="text-sm uppercase tracking-[0.3em] text-gold-core">The Mestizo Method</p>
           <h1 className="mt-4 max-w-4xl font-display text-5xl leading-[1.02] text-white sm:text-7xl">
@@ -74,7 +74,7 @@ export default function AcademyPage() {
           <div className="mt-9 flex flex-col gap-4 sm:flex-row">
             <Link
               href="/trial"
-              className="rounded-sm bg-red-core px-8 py-3.5 text-center text-sm font-medium text-white shadow-[0_0_40px_-8px_rgb(228_18_9/0.8)] transition-colors hover:bg-red-press"
+              className="rounded-sm bg-red-fill px-8 py-3.5 text-center text-sm font-medium text-white shadow-[0_0_40px_-8px_rgb(228_18_9/0.8)] transition-colors hover:bg-red-press"
             >
               Take step one, free
             </Link>
@@ -119,7 +119,7 @@ export default function AcademyPage() {
               <li>
                 <Link
                   href="/trial"
-                  className="mt-2 inline-block rounded-sm bg-red-core px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-red-press"
+                  className="mt-2 inline-block rounded-sm bg-red-fill px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-red-press"
                 >
                   Unlock the free lessons
                 </Link>
@@ -145,13 +145,43 @@ export default function AcademyPage() {
                   <h3 className="mt-2 font-display text-2xl text-white">{step.level}</h3>
                   <p className="mt-2 text-sm text-text-muted">{LEVEL_NOTES[step.level]}</p>
                 </div>
-                <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-3">
+                <ul className="space-y-6">
                   {step.modules.map((m) => (
-                    <Reveal key={m.slug}>
-                      <ModuleCard module={m} />
-                    </Reveal>
+                    <li key={m.slug}>
+                      <Reveal>
+                        <Link
+                          href={`/modules/${m.slug}`}
+                          className="group grid grid-cols-1 overflow-hidden rounded-sm border border-white/10 bg-black transition-colors hover:border-gold-core/70 md:grid-cols-[20rem_1fr]"
+                        >
+                          <div className="relative">
+                            <Photo
+                              src={m.image.src}
+                              alt={m.image.alt}
+                              sizes="(min-width: 768px) 20rem, 100vw"
+                              className="aspect-[16/10] rounded-none md:aspect-auto md:h-full"
+                              imgClassName="transition-transform duration-700 group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+                            />
+                            {m.sample && <SampleBadge className="absolute left-3 top-3" label="Sample course" />}
+                          </div>
+                          <div className="p-6 sm:p-8">
+                            <p className="text-xs uppercase tracking-[0.2em] text-gold-core">{m.discipline}</p>
+                            <h4 className="mt-2 font-display text-2xl text-white">{m.title}</h4>
+                            <p className="mt-1 text-text-muted">{m.tagline}</p>
+                            {m.description && (
+                              <p className="mt-4 leading-relaxed text-text-body">{m.description}</p>
+                            )}
+                            <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
+                              <p className="font-display text-2xl text-red-highlight">${m.priceUsd}</p>
+                              <span className="border-b border-gold-core pb-1 text-sm text-white group-hover:text-gold-highlight">
+                                See the course →
+                              </span>
+                            </div>
+                          </div>
+                        </Link>
+                      </Reveal>
+                    </li>
                   ))}
-                </div>
+                </ul>
               </li>
             ))}
           </ol>
@@ -184,7 +214,7 @@ export default function AcademyPage() {
           <h2 id="bundles-heading" className="mt-3 font-display text-3xl text-white sm:text-5xl">
             Take more, pay less
           </h2>
-          <div className="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-2">
+          <div className={`mt-12 grid grid-cols-1 gap-6 ${bundles.length > 1 ? "lg:grid-cols-2" : "max-w-3xl"}`}>
             {bundles.map((bundle) => {
               const list = bundleListPrice(bundle);
               return (

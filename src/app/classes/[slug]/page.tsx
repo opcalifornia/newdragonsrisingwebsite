@@ -81,6 +81,7 @@ export default async function LocalClassPage({ params }: { params: Promise<{ slu
 
       <section className="relative isolate overflow-hidden border-b border-white/10">
         <Photo src={page.image} alt="" sizes="100vw" priority className="absolute inset-0 -z-10 rounded-none opacity-40" />
+        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-r from-black via-black/75 to-black/10" />
         <div className="mx-auto max-w-6xl px-4 py-24 sm:px-6 sm:py-32 lg:px-8">
           <p className="text-sm uppercase tracking-[0.3em] text-gold-core">Stockton, California</p>
           <h1 className="mt-4 max-w-4xl font-display text-4xl leading-[1.05] text-white sm:text-6xl">
@@ -93,7 +94,7 @@ export default async function LocalClassPage({ params }: { params: Promise<{ slu
           <div className="mt-9 flex flex-col gap-4 sm:flex-row">
             <Link
               href="/train#book"
-              className="rounded-sm bg-red-core px-8 py-3.5 text-center text-sm font-medium text-white transition-colors hover:bg-red-press"
+              className="rounded-sm bg-red-fill px-8 py-3.5 text-center text-sm font-medium text-white transition-colors hover:bg-red-press"
             >
               Book a trial class
             </Link>

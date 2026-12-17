@@ -51,7 +51,7 @@ export function CookieConsent() {
           <button
             type="button"
             onClick={() => save({ necessary: true, analytics: true })}
-            className="rounded-sm bg-red-core px-4 py-2 text-sm font-medium text-white hover:bg-red-press"
+            className="rounded-sm bg-red-fill px-4 py-2 text-sm font-medium text-white hover:bg-red-press"
           >
             Accept All
           </button>
@@ -71,7 +71,7 @@ export function CookieConsent() {
               role="switch"
               aria-checked={analytics}
               onClick={() => setAnalytics((v) => !v)}
-              className={`h-6 w-11 rounded-full transition-colors ${analytics ? "bg-red-core" : "bg-surface-border"}`}
+              className={`h-6 w-11 rounded-full transition-colors ${analytics ? "bg-red-fill" : "bg-surface-border"}`}
             >
               <span
                 className={`block h-5 w-5 rounded-full bg-white transition-transform ${analytics ? "translate-x-5" : "translate-x-0.5"}`}
@@ -81,7 +81,7 @@ export function CookieConsent() {
           <button
             type="button"
             onClick={() => save({ necessary: true, analytics })}
-            className="mt-5 rounded-sm bg-red-core px-4 py-2 text-sm font-medium text-white hover:bg-red-press"
+            className="mt-5 rounded-sm bg-red-fill px-4 py-2 text-sm font-medium text-white hover:bg-red-press"
           >
             Save Preferences
           </button>

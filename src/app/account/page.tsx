@@ -84,7 +84,7 @@ export default async function AccountPage() {
                   <p className="text-sm text-text-muted">{progress}%</p>
                 </div>
                 <div className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-surface-border">
-                  <div className="h-full rounded-full bg-red-core" style={{ width: `${progress}%` }} />
+                  <div className="h-full rounded-full bg-red-fill" style={{ width: `${progress}%` }} />
                 </div>
                 <div className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm">
                   <Link href={`/modules/${m.slug}`} className="text-text-body underline hover:text-white">

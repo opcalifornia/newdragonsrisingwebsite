@@ -29,7 +29,7 @@ export default function VideosPage() {
             is finished. The Academy&rsquo;s opening lessons will be first.
           </p>
           <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-            <Link href="/trial" className="rounded-sm bg-red-core px-6 py-3 text-center text-sm font-medium text-white hover:bg-red-press">
+            <Link href="/trial" className="rounded-sm bg-red-fill px-6 py-3 text-center text-sm font-medium text-white hover:bg-red-press">
               Get the free lessons
             </Link>
             <Link href="/blog" className="rounded-sm border border-white/25 px-6 py-3 text-center text-sm text-white hover:border-white">

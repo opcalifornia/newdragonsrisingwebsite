@@ -98,7 +98,7 @@ export function SiteHeader() {
           >
             <ShoppingBag size={21} />
             {count > 0 && (
-              <span className="absolute -right-2 -top-2 flex h-4 min-w-4 items-center justify-center rounded-full bg-red-core px-1 text-[10px] text-white">
+              <span className="absolute -right-2 -top-2 flex h-4 min-w-4 items-center justify-center rounded-full bg-red-fill px-1 text-[10px] text-white">
                 {count}
               </span>
             )}
@@ -106,7 +106,7 @@ export function SiteHeader() {
 
           <Link
             href="/trial"
-            className="hidden rounded-sm bg-red-core px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-red-press sm:block"
+            className="hidden rounded-sm bg-red-fill px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-red-press sm:block"
           >
             Start Free
           </Link>
@@ -170,7 +170,7 @@ export function SiteHeader() {
           <div className="mt-10 flex flex-col gap-3">
             <Link
               href="/trial"
-              className="rounded-sm bg-red-core px-4 py-3 text-center font-medium text-white"
+              className="rounded-sm bg-red-fill px-4 py-3 text-center font-medium text-white"
               onClick={() => setOpen(false)}
             >
               Start Free

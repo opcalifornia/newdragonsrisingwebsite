@@ -68,7 +68,7 @@ export function SiteFooter() {
 
             <Link
               href="/trial"
-              className="mt-8 inline-block rounded-sm bg-red-core px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-red-press"
+              className="mt-8 inline-block rounded-sm bg-red-fill px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-red-press"
             >
               Start Free — First Lessons On Us
             </Link>

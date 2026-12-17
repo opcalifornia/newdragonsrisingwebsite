@@ -146,7 +146,7 @@ export default async function TestingPage({
                 <p className="text-sm text-text-body">Log in to submit a test for a course you&rsquo;re enrolled in.</p>
                 <Link
                   href="/login?from=/academy/testing"
-                  className="mt-4 block rounded-sm bg-red-core px-6 py-3 text-center text-sm font-medium text-white hover:bg-red-press"
+                  className="mt-4 block rounded-sm bg-red-fill px-6 py-3 text-center text-sm font-medium text-white hover:bg-red-press"
                 >
                   Log In
                 </Link>
@@ -159,7 +159,7 @@ export default async function TestingPage({
                 </p>
                 <Link
                   href="/academy#path"
-                  className="mt-4 block rounded-sm bg-red-core px-6 py-3 text-center text-sm font-medium text-white hover:bg-red-press"
+                  className="mt-4 block rounded-sm bg-red-fill px-6 py-3 text-center text-sm font-medium text-white hover:bg-red-press"
                 >
                   See the courses
                 </Link>

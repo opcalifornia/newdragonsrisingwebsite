@@ -31,7 +31,7 @@ export default function CommunityPage() {
         <a
           href={community.url}
           rel="noopener"
-          className="mt-9 rounded-sm bg-red-core px-8 py-3.5 text-sm font-medium text-white hover:bg-red-press"
+          className="mt-9 rounded-sm bg-red-fill px-8 py-3.5 text-sm font-medium text-white hover:bg-red-press"
         >
           Join us on {community.name}
         </a>
@@ -43,7 +43,7 @@ export default function CommunityPage() {
             through the door or the first lessons.
           </p>
           <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
-            <Link href="/trial" className="rounded-sm bg-red-core px-6 py-3 text-sm font-medium text-white hover:bg-red-press">
+            <Link href="/trial" className="rounded-sm bg-red-fill px-6 py-3 text-sm font-medium text-white hover:bg-red-press">
               Start free
             </Link>
             <Link href="/train" className="rounded-sm border border-white/25 px-6 py-3 text-sm text-white hover:border-white">

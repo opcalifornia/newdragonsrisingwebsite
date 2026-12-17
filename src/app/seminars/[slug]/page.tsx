@@ -108,7 +108,7 @@ export default async function EventDetailPage({
           {recording && (
             <Link
               href={`/shop/${recording.slug}`}
-              className="mt-4 inline-block rounded-sm bg-red-core px-6 py-3 text-sm font-medium text-white hover:bg-red-press"
+              className="mt-4 inline-block rounded-sm bg-red-fill px-6 py-3 text-sm font-medium text-white hover:bg-red-press"
             >
               Watch the recording — ${recording.priceUsd}
             </Link>

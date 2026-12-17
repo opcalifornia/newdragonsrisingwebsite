@@ -65,7 +65,7 @@ export function TrialForm({
         <div className="mt-6 flex flex-col gap-3">
           <Link
             href={`/modules/${moduleSlug}`}
-            className="rounded-sm bg-red-core px-6 py-3 text-center text-sm font-medium text-white transition-colors hover:bg-red-press"
+            className="rounded-sm bg-red-fill px-6 py-3 text-center text-sm font-medium text-white transition-colors hover:bg-red-press"
           >
             Open {moduleTitle}
           </Link>
@@ -99,7 +99,7 @@ export function TrialForm({
       </div>
       <div>
         <label htmlFor="trial-phone" className="text-sm text-text-muted">
-          Phone <span className="text-text-muted/60">(optional)</span>
+          Phone <span className="text-text-muted">(optional)</span>
         </label>
         <input id="trial-phone" name="phone" type="tel" autoComplete="tel" className={inputClass} />
       </div>
@@ -114,7 +114,7 @@ export function TrialForm({
       <button
         type="submit"
         disabled={status === "loading"}
-        className="w-full rounded-sm bg-red-core px-6 py-3.5 text-sm font-medium text-white transition-colors hover:bg-red-press disabled:cursor-not-allowed disabled:opacity-60"
+        className="w-full rounded-sm bg-red-fill px-6 py-3.5 text-sm font-medium text-white transition-colors hover:bg-red-press disabled:cursor-not-allowed disabled:opacity-60"
       >
         {status === "loading" ? "Unlocking…" : "Unlock My Free Lessons"}
       </button>

@@ -102,7 +102,7 @@ export function Hero() {
           <div className="mt-9 flex flex-col items-center gap-4 sm:flex-row sm:justify-center lg:justify-start">
             <Link
               href="/trial"
-              className="w-full rounded-sm bg-red-core px-8 py-3.5 text-center text-sm font-medium text-white shadow-[0_0_40px_-8px_rgb(228_18_9/0.8)] transition-colors hover:bg-red-press sm:w-auto"
+              className="w-full rounded-sm bg-red-fill px-8 py-3.5 text-center text-sm font-medium text-white shadow-[0_0_40px_-8px_rgb(228_18_9/0.8)] transition-colors hover:bg-red-press sm:w-auto"
             >
               Start Free — First Lessons On Us
             </Link>
@@ -140,7 +140,7 @@ function Marquee() {
                 <span className="px-8 font-display text-xl uppercase tracking-[0.25em] text-white/70 sm:text-2xl">
                   {word}
                 </span>
-                <span className="h-1.5 w-1.5 rotate-45 bg-red-core" />
+                <span className="h-1.5 w-1.5 rotate-45 bg-red-fill" />
               </li>
             ))}
           </ul>

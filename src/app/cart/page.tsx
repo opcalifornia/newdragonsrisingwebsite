@@ -15,7 +15,7 @@ export default function CartPage() {
         <p className="mt-4 text-text-muted">Your cart is empty.</p>
         <Link
           href="/shop"
-          className="mt-8 inline-block rounded-sm bg-red-core px-8 py-3 text-sm font-medium text-white hover:bg-red-press"
+          className="mt-8 inline-block rounded-sm bg-red-fill px-8 py-3 text-sm font-medium text-white hover:bg-red-press"
         >
           Browse the Shop
         </Link>
@@ -82,7 +82,7 @@ export default function CartPage() {
 
       <Link
         href="/checkout"
-        className="mt-8 block w-full rounded-sm bg-red-core px-6 py-3 text-center text-sm font-medium text-white transition-colors hover:bg-red-press"
+        className="mt-8 block w-full rounded-sm bg-red-fill px-6 py-3 text-center text-sm font-medium text-white transition-colors hover:bg-red-press"
       >
         Proceed to Checkout
       </Link>

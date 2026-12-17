@@ -8,9 +8,9 @@
   brightness; shadow and highlight are the 30th and 95th.
 
   Contrast on black: red-core 4.4:1 (large text, borders, fills only),
-  red-highlight 6.4:1 (small red text), gold-core 9:1. White on
-  red-core is 4.8:1; red-press is the hover fill and keeps white text
-  above 6:1 — hovering to the *lighter* red would drop it under AA.
+  red-highlight 6.4:1 (small red text), gold-core 9:1. The site's
+  off-white on red-core is only 4.3:1, so button fills use red-fill
+  (4.7:1); red-press is the hover fill and keeps that text above 6:1 — hovering to the *lighter* red would drop it under AA.
 */
 :root {
   --black: #000000;
@@ -26,6 +26,8 @@
   --red-shadow: #4a0603;
   --red-press: #c00f07;
   --red-core: #e41209;
+  /* Fills behind small off-white text: red-core nudged just dark enough to clear 4.5:1 (4.7:1). */
+  --red-fill: #d91108;
   --red-highlight: #ff4a3d;
 
   --gold-shadow: #85712d;
@@ -51,6 +53,7 @@
   --color-red-core: var(--red-core);
   --color-red-highlight: var(--red-highlight);
   --color-red-press: var(--red-press);
+  --color-red-fill: var(--red-fill);
 
   --color-gold-shadow: var(--gold-shadow);
   --color-gold-core: var(--gold-core);
@@ -124,8 +127,8 @@ body::before {
 }
 
 /* A photograph treated as part of the black: crushed shadows, a red floor, a soft vignette. */
+/* Position comes from the element's own utility class (relative by default, absolute for hero grounds). */
 .photo-cinematic {
-  position: relative;
   isolation: isolate;
   overflow: hidden;
   background: var(--surface);

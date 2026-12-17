@@ -67,7 +67,7 @@ export function TrialClassForm({ slots, askForWhom }: { slots: ClassSlot[]; askF
             </p>
             <a
               href={`/api/calendar?slot=${slot.id}&date=${date}`}
-              className="mt-5 block rounded-sm bg-red-core px-6 py-3 text-center text-sm font-medium text-white hover:bg-red-press"
+              className="mt-5 block rounded-sm bg-red-fill px-6 py-3 text-center text-sm font-medium text-white hover:bg-red-press"
             >
               Add to calendar
             </a>
@@ -96,7 +96,7 @@ export function TrialClassForm({ slots, askForWhom }: { slots: ClassSlot[]; askF
       </div>
       <div>
         <label htmlFor="tc-phone" className="text-sm text-text-muted">
-          Phone <span className="text-text-muted/60">(optional)</span>
+          Phone <span className="text-text-muted">(optional)</span>
         </label>
         <input id="tc-phone" name="phone" type="tel" autoComplete="tel" className={inputClass} />
       </div>
@@ -138,7 +138,7 @@ export function TrialClassForm({ slots, askForWhom }: { slots: ClassSlot[]; askF
 
       <div>
         <label htmlFor="tc-notes" className="text-sm text-text-muted">
-          Anything we should know <span className="text-text-muted/60">(optional)</span>
+          Anything we should know <span className="text-text-muted">(optional)</span>
         </label>
         <textarea id="tc-notes" name="notes" rows={3} className={inputClass} />
       </div>
@@ -148,7 +148,7 @@ export function TrialClassForm({ slots, askForWhom }: { slots: ClassSlot[]; askF
       <button
         type="submit"
         disabled={status === "loading"}
-        className="w-full rounded-sm bg-red-core px-6 py-3.5 text-sm font-medium text-white transition-colors hover:bg-red-press disabled:opacity-60"
+        className="w-full rounded-sm bg-red-fill px-6 py-3.5 text-sm font-medium text-white transition-colors hover:bg-red-press disabled:opacity-60"
       >
         {status === "loading" ? "Sending…" : "Book My Trial Class"}
       </button>

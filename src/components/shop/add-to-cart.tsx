@@ -27,7 +27,7 @@ export function AddToCart({ product }: { product: Product }) {
                 className={cn(
                   "rounded-sm border px-3 py-1.5 text-sm transition-colors",
                   variant === opt
-                    ? "border-red-core bg-red-core text-white"
+                    ? "border-red-core bg-red-fill text-white"
                     : "border-surface-border text-text-muted hover:border-white/40 hover:text-white",
                 )}
               >
@@ -50,7 +50,7 @@ export function AddToCart({ product }: { product: Product }) {
           setAdded(true);
           setTimeout(() => setAdded(false), 1800);
         }}
-        className="w-full rounded-sm bg-red-core px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-red-press"
+        className="w-full rounded-sm bg-red-fill px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-red-press"
       >
         {added ? "Added to Cart" : "Add to Cart"}
       </button>

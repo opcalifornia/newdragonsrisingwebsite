@@ -1,42 +1,35 @@
 import { cn } from "@/lib/utils";
-import type { ModuleLevel } from "@/lib/data/modules";
+import { LEVEL_ORDER, type ModuleLevel } from "@/lib/data/modules";
 
-const levels: ModuleLevel[] = ["Beginner", "Intermediate", "Advanced", "Instructor"];
-
+/** Where a course sits on the path from beginner to instructor. Wraps rather than scrolls on narrow screens. */
 export function CurriculumPath({ current }: { current: ModuleLevel }) {
-  const currentIndex = levels.indexOf(current);
+  const currentIndex = LEVEL_ORDER.indexOf(current);
 
   return (
-    <div
-      className="flex items-center gap-2 overflow-x-auto py-4"
-      style={{ perspective: "800px" }}
-    >
-      {levels.map((level, i) => {
-        const isPast = i < currentIndex;
+    <ol className="flex flex-wrap items-center gap-2 py-4">
+      {LEVEL_ORDER.map((level, i) => {
         const isCurrent = i === currentIndex;
         return (
-          <div key={level} className="flex items-center gap-2">
-            <div
+          <li key={level} className="flex items-center gap-2">
+            <span
+              aria-current={isCurrent ? "step" : undefined}
               className={cn(
-                "flex h-16 min-w-28 items-center justify-center rounded-sm border px-4 text-center text-xs transition-transform",
+                "flex h-12 min-w-24 items-center justify-center rounded-sm border px-4 text-center text-xs sm:h-14 sm:min-w-28",
                 isCurrent
-                  ? "border-red-core bg-red-core/10 text-white"
-                  : isPast
+                  ? "border-gold-core bg-gold-core/10 text-white"
+                  : i < currentIndex
                     ? "border-surface-border text-text-muted"
-                    : "border-dashed border-surface-border text-text-muted/60",
+                    : "border-dashed border-surface-border text-text-muted",
               )}
-              style={{
-                transform: `translateZ(${isCurrent ? 20 : 0}px) scale(${isCurrent ? 1.05 : 0.96})`,
-              }}
             >
               {level}
-            </div>
-            {i < levels.length - 1 && (
-              <div className="h-px w-6 shrink-0 bg-surface-border" />
+            </span>
+            {i < LEVEL_ORDER.length - 1 && (
+              <span aria-hidden="true" className="hidden h-px w-5 shrink-0 bg-surface-border sm:block" />
             )}
-          </div>
+          </li>
         );
       })}
-    </div>
+    </ol>
   );
 }

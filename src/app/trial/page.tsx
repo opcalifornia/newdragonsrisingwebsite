@@ -36,6 +36,7 @@ export default function TrialPage() {
           className="absolute inset-0 -z-10 rounded-none opacity-30"
           imgClassName="object-[50%_20%]"
         />
+        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-r from-black via-black/75 to-black/10" />
         <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28 lg:px-8">
           <p className="text-sm uppercase tracking-[0.3em] text-gold-core">Start free</p>
           <h1 className="mt-4 max-w-3xl font-display text-4xl leading-[1.05] text-white sm:text-6xl">

@@ -24,6 +24,7 @@ export default function AffiliatesPage() {
           className="absolute inset-0 -z-10 rounded-none opacity-40"
           imgClassName="object-[50%_25%]"
         />
+        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-r from-black via-black/75 to-black/10" />
         <div className="mx-auto max-w-7xl px-4 py-24 sm:px-6 sm:py-36 lg:px-8">
           <p className="text-sm uppercase tracking-[0.3em] text-gold-core">American Filipino Martial Arts Assoc.</p>
           <h1 className="mt-4 max-w-4xl font-display text-5xl leading-[1.02] text-white sm:text-7xl">
@@ -45,7 +46,7 @@ export default function AffiliatesPage() {
             </blockquote>
             <figcaption className="mt-5 text-sm text-text-muted">
               From the association&rsquo;s{" "}
-              <Link href="/about/mestizo-method" className="text-gold-core hover:text-gold-highlight">
+              <Link href="/about/mestizo-method" className="text-gold-core underline underline-offset-4 hover:text-gold-highlight">
                 account of the Mestizo Method
               </Link>
             </figcaption>

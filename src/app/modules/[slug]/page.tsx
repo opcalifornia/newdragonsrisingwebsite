@@ -101,6 +101,7 @@ export default async function ModuleDetailPage({
           priority
           className="absolute inset-0 -z-10 rounded-none opacity-35"
         />
+        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-r from-black via-black/75 to-black/10" />
         <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28 lg:px-8">
           <div className="flex flex-wrap items-center gap-3">
             <p className="text-sm uppercase tracking-[0.2em] text-red-highlight">
@@ -138,7 +139,7 @@ export default async function ModuleDetailPage({
                 <ul className="mt-5 space-y-3 text-text-body">
                   {m.whatYouLearn.map((item) => (
                     <li key={item} className="flex gap-3">
-                      <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rotate-45 bg-red-core" />
+                      <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rotate-45 bg-red-fill" />
                       <span>{item}</span>
                     </li>
                   ))}
@@ -243,7 +244,7 @@ export default async function ModuleDetailPage({
                   aria-valuemax={100}
                   aria-label="Course progress"
                 >
-                  <div className="h-full rounded-full bg-red-core" style={{ width: `${progress}%` }} />
+                  <div className="h-full rounded-full bg-red-fill" style={{ width: `${progress}%` }} />
                 </div>
                 {enrollment?.completedAt && (
                   <Link
@@ -274,7 +275,7 @@ export default async function ModuleDetailPage({
                     <form action={enrollAction}>
                       <button
                         type="submit"
-                        className="mt-6 w-full rounded-sm bg-red-core px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-red-press"
+                        className="mt-6 w-full rounded-sm bg-red-fill px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-red-press"
                       >
                         Enroll Now
                       </button>
@@ -287,7 +288,7 @@ export default async function ModuleDetailPage({
                 ) : (
                   <Link
                     href={`/login?from=/modules/${slug}`}
-                    className="mt-6 block w-full rounded-sm bg-red-core px-6 py-3 text-center text-sm font-medium text-white transition-colors hover:bg-red-press"
+                    className="mt-6 block w-full rounded-sm bg-red-fill px-6 py-3 text-center text-sm font-medium text-white transition-colors hover:bg-red-press"
                   >
                     Log In to Enroll
                   </Link>
