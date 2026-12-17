@@ -89,6 +89,9 @@ export const footerNav = [
     title: "Train",
     links: [
       { label: "Train in Stockton", href: "/train" },
+      { label: "Escrima classes", href: "/classes/escrima-stockton" },
+      { label: "Arnis classes", href: "/classes/arnis-stockton" },
+      { label: "Kali classes", href: "/classes/kali-stockton" },
       { label: "Seminars & events", href: "/seminars" },
       { label: "Instructors", href: "/instructors" },
       { label: "Shop", href: "/shop" },
