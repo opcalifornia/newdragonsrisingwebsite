@@ -3,7 +3,7 @@
   "images": [
     {
       "file": "/brand/crest.png",
-      "original": "cfd1d8_937efa6a\u2026jpg",
+      "original": "cfd1d8_937efa6a…jpg",
       "subject": "The NDR crest, cut out from its black ground"
     },
     {
@@ -77,6 +77,10 @@
     {
       "file": "/images/blog/*.jpg",
       "subject": "The three blog covers"
+    },
+    {
+      "file": "/images/3d/weapons-poster.webp",
+      "subject": "Still frame of the homepage's 3D sticks, rendered from the site's own code (not a photograph, not from the old site). Shown before the 3D scene loads and to visitors who turn motion off."
     }
   ]
 }

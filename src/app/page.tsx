@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Hero } from "@/components/home/hero";
 import { IntentRouter } from "@/components/home/intent-router";
 import { MestizoDepth } from "@/components/home/mestizo-depth";
+import { WeaponsShowcase } from "@/components/home/weapons-showcase";
 import { CrestMedallion } from "@/components/brand/crest-medallion";
 import { Reveal } from "@/components/motion/reveal";
 import { CardTilt } from "@/components/motion/card-tilt";
@@ -94,6 +95,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <WeaponsShowcase />
 
       {/* On the floor */}
       <section aria-labelledby="floor-heading" className="border-y border-white/10 bg-surface py-24">
