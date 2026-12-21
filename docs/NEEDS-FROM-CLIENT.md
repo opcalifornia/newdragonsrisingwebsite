@@ -48,6 +48,7 @@ in previews only, a dashed **TODO** marker beside it.
 | 12 | **Social links** (the real Facebook and Instagram — the old site linked to Wix's own) and the **community** invite link | `src/lib/site-config.ts` | Icons and link hidden |
 | 13 | **Who is in each photo.** Only GM Torres and Datu Elsa Torres are matched to portraits (the old site named them). For the dojo photos, tell me who's who and I'll put faces on the other six instructor pages | `content/instructors/*.mdx` | Initials panels |
 | 14 | **Lineage**: dates, who GM Torres trained under, the story of the Torres Dojo and Menehune system, old photographs with names and years | `src/lib/data/lineage.ts` | Archive holds only what's already written down |
+| 14a | **3D models of the real gear.** The homepage's turning sticks and blade are illustrations shaped in code, not your products. To put a turn-it-yourself view on shop product pages I need a model of each actual item: either a `.glb` file, or 20–30 photos of each item taken all the way round on a plain background | `src/components/three/weapons-scene.tsx` | Homepage only, as an illustration; product pages keep their photos |
 | 15 | **A vector logo** (SVG/AI/EPS) from Jordan Corralejo. The crest on the site is cut from the 1080 px JPEG on the old site; it's clean at screen sizes but won't hold up on a banner or embroidery, and auto-tracing artwork this detailed isn't clean | `public/brand/` | Raster crest |
 
 ## To film

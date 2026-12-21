@@ -147,6 +147,15 @@ Cron hits `/api/cron/challenge` daily (`vercel.json`, needs `CRON_SECRET`).
 - The crest medallion (`src/components/brand/crest-medallion.tsx`) is a
   CSS 3D coin in the server HTML; desktops with a fine pointer upgrade to
   a lit WebGL coin after the page is idle. Phones keep the CSS coin.
+- The homepage's "tools of the art" section
+  (`src/components/home/weapons-showcase.tsx`) pins a stage while four
+  short chapters scroll over it. The words and a still picture are in the
+  server HTML. The WebGL scene (`src/components/three/weapons-scene.tsx`:
+  two rattan sticks and a training blade, shaped and painted in code,
+  nothing fetched) loads on phones and desktops alike, but only once the
+  section is near the screen, and never with reduced motion or Save-Data.
+  It stops drawing when scrolled away. The objects are illustrations, not
+  models of the shop's products.
 - Hero film: drop `public/media/hero-loop.mp4` and the hero plays it.
 - `Reveal` never hides content that is on screen at load, and nothing is
   hidden without JavaScript.
