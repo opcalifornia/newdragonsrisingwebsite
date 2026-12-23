@@ -22,6 +22,7 @@ export type CatalogLesson = {
   thumb: string;
   courseSlug: string;
   courseTitle: string;
+  discipline: string;
 };
 
 export type CatalogCourse = {
@@ -63,6 +64,7 @@ export function toCatalogCourse(m: TrainingModule, order: number): CatalogCourse
           thumb: (u + l) % 2 === 0 ? m.backdrop.src : m.image.src,
           courseSlug: m.slug,
           courseTitle: m.title,
+          discipline: m.discipline,
         })),
       )
     : [];

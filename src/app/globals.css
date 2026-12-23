@@ -63,8 +63,17 @@
   --font-body: var(--font-body);
 }
 
-* {
-  border-color: var(--surface-border);
+/*
+  The default border colour. It must sit in the base layer: left
+  unlayered it outranks every Tailwind utility, and each gold, white or
+  red border on the site silently renders in this grey instead.
+*/
+@layer base {
+  *,
+  ::before,
+  ::after {
+    border-color: var(--surface-border);
+  }
 }
 
 body {

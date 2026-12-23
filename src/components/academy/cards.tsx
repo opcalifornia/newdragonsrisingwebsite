@@ -34,7 +34,7 @@ export function CoursePoster({
   numbered?: boolean;
 }) {
   return (
-    <li className="flex items-end">
+    <li data-discipline={course.discipline} className="flex items-end">
       {numbered && (
         <span
           aria-hidden="true"
@@ -86,7 +86,7 @@ export function LessonCard({
   progressLabel?: string;
 }) {
   return (
-    <li>
+    <li data-discipline={lesson.discipline}>
       <Link
         href={lesson.href}
         className={cn(

@@ -141,7 +141,10 @@ export function AcademyHome({ courses }: { courses: CatalogCourse[] }) {
           {freeLessons.map((lesson) => (
             <LessonCard key={`${lesson.courseSlug}:${lesson.id}`} lesson={lesson} playable />
           ))}
-          <li className="flex w-[72vw] max-w-[300px] flex-col justify-between gap-4 rounded-md border border-gold-core bg-gradient-to-br from-gold-core/15 to-transparent to-60% p-4 lg:w-[318px] lg:max-w-none">
+          <li
+            data-discipline={freeCourse.discipline}
+            className="flex w-[72vw] max-w-[300px] flex-col justify-between gap-4 rounded-md border border-gold-core bg-gradient-to-br from-gold-core/15 to-transparent to-60% p-4 lg:w-[318px] lg:max-w-none"
+          >
             <div>
               <p className="font-display text-lg leading-tight text-white">
                 The opening lessons of {freeCourse.title} are free
