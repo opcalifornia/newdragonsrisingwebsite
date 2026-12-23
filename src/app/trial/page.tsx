@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
+import { getFaq } from "@/lib/data/faq";
+import { getAllLocations } from "@/lib/data/locations";
 import { getTrialOffer } from "@/lib/data/trial-offer";
 import { getInstructorBySlug } from "@/lib/content/instructors";
 import { showSampleData } from "@/lib/sample-data";
@@ -8,6 +10,7 @@ import { Photo } from "@/components/ui/photo";
 import { SampleBadge } from "@/components/ui/sample-badge";
 import { RattanDivider } from "@/components/ui/rattan-divider";
 import { TrialForm } from "@/components/trial/trial-form";
+import { FaqList } from "@/components/faq-list";
 
 export const metadata: Metadata = {
   title: "Start Free",
@@ -24,6 +27,17 @@ export default function TrialPage() {
   // Lesson names belong to the sample outline until the real curriculum is supplied.
   const named = showSampleData || !m.outlineIsSample;
   const unitName = named ? freeUnit.title : "the opening unit";
+  const places = [
+    { value: "online", label: "Online, from anywhere", city: null },
+    ...getAllLocations().map((l) => ({ value: l.slug, label: `In person in ${l.city}`, city: l.city })),
+  ];
+  const questions = getFaq().find((g) => g.id === "starting")?.items ?? [];
+  // Each of these is true of how the offer works; none is a promise about a class.
+  const reassurances = [
+    "Free. No card, and it does not expire.",
+    ...(m.level === "Beginner" ? ["Starts from zero: it is the opening unit of the beginners course."] : []),
+    "Opens on this page the moment you sign up.",
+  ];
 
   return (
     <div>
@@ -131,6 +145,21 @@ export default function TrialPage() {
                 </li>
               </ol>
             </section>
+
+            {questions.length > 0 && (
+              <section aria-labelledby="trial-questions" className="mt-14">
+                <h2 id="trial-questions" className="mb-4 font-display text-2xl text-white">
+                  Questions people ask first
+                </h2>
+                <FaqList items={questions} />
+                <Link
+                  href="/faq"
+                  className="mt-5 inline-block border-b border-gold-core pb-0.5 text-sm text-white hover:text-gold-highlight"
+                >
+                  All questions →
+                </Link>
+              </section>
+            )}
           </div>
 
           <aside className="h-fit lg:sticky lg:top-24">
@@ -140,12 +169,22 @@ export default function TrialPage() {
                 {freeLessons.length} {freeLessons.length === 1 ? "lesson" : "lessons"} from {m.title} · {m.level}
               </p>
 
-              <div className="mt-6">
+              <ul className="mt-5 space-y-2 text-sm text-text-body">
+                {reassurances.map((line) => (
+                  <li key={line} className="flex gap-3">
+                    <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 shrink-0 rotate-45 bg-gold-core" />
+                    <span>{line}</span>
+                  </li>
+                ))}
+              </ul>
+
+              <div className="mt-6 border-t border-surface-border pt-6">
                 <TrialForm
                   moduleSlug={m.slug}
                   moduleTitle={m.title}
                   unitTitle={named ? freeUnit.title : "the opening unit"}
                   lessons={named ? freeLessons : []}
+                  places={places}
                 />
               </div>
 

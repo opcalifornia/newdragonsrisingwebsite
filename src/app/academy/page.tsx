@@ -58,6 +58,9 @@ export default function AcademyPage() {
             <Link href="/academy/testing" className="hover:text-gold-highlight">
               Rank testing
             </Link>
+            <Link href="/faq" className="hover:text-gold-highlight">
+              Questions
+            </Link>
             <Link href="/account" className="hover:text-gold-highlight">
               My courses
             </Link>

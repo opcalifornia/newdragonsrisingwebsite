@@ -25,6 +25,7 @@ const staticRoutes = [
   "/affiliates",
   "/schools",
   "/glossary",
+  "/faq",
   "/videos",
   "/community",
   "/shop",

@@ -38,6 +38,7 @@ in previews only, a dashed **TODO** marker beside it.
 | # | Send me | Where it goes | Until then |
 |---|---|---|---|
 | 4 | **Real lesson outlines** for each course (unit and lesson titles), who teaches each, the Arnis course's level | `src/lib/data/modules.ts` | Sample outlines, hidden on the live site |
+| 4a | **The questions students really ask** (age limits, kids, what gear to buy, how often to train) with your answers; and a yes or a correction on each first-class answer | `src/lib/data/faq.ts`, `src/lib/data/first-class.ts` | `/faq` answers only what the site already knows; the first-class answers are samples, hidden on the live site |
 | 5 | **Rank names** in order, colours if any, what each requires, which can be tested by video, test fees | `src/lib/data/ranks.ts` | Path shown by level only; testing unpriced |
 | 6 | **Products**: name, price, variants, photos, what's in the starter kit; a size chart; the free-shipping threshold and flat shipping rate | `src/lib/data/products.ts`, `src/lib/site-config.ts` | Sample products, hidden on the live site |
 | 7 | **Seminars**: title, start/end time, place, price, who teaches | `src/lib/data/events.ts` | Sample events, hidden on the live site |

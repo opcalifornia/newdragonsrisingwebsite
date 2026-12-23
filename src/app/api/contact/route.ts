@@ -67,6 +67,7 @@ const RequestSchema = z.discriminatedUnion("formType", [
     email: z.email(),
     phone: optional(40),
     challenge: z.boolean().optional(),
+    interest: optional(40),
   }),
   z.object({
     formType: z.literal("trial-class"),
@@ -78,6 +79,9 @@ const RequestSchema = z.discriminatedUnion("formType", [
     forWhom: optional(40),
     notes: optional(),
     location,
+    // Set by the two-step start form, which offers the free lessons to in-person signups too.
+    interest: optional(40),
+    challenge: z.boolean().optional(),
   }),
   z.object({
     formType: z.literal("host-seminar"),
@@ -150,7 +154,9 @@ export async function POST(request: Request) {
     console.error("[contact] could not store lead", error);
   }
 
-  if (formType === "trial" && parsed.data.challenge && email) {
+  const wantsChallenge =
+    (parsed.data.formType === "trial" || parsed.data.formType === "trial-class") && parsed.data.challenge;
+  if (wantsChallenge && email) {
     try {
       const subscriber = await subscribeToChallenge(email, name);
       if (subscriber.lastDaySent === 0) await sendChallengeDay(subscriber, 1);

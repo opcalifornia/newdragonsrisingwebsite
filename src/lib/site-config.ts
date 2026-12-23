@@ -86,6 +86,7 @@ export const footerNav = [
       { label: "Start free", href: "/trial" },
       { label: "Rank testing", href: "/academy/testing" },
       { label: "Video library", href: "/videos" },
+      { label: "Questions", href: "/faq" },
       { label: "Glossary", href: "/glossary" },
       { label: "Blog", href: "/blog" },
     ],

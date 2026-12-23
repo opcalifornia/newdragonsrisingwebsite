@@ -64,7 +64,8 @@ Mestizo Method history, the contact details.
 | `/academy` | The catalogue, laid out like a streaming service: a featured billboard, then sideways rows (continue training, my list, the path in order, free to watch, lessons, reads, instructors), then bundles, all-access, testing |
 | `/modules/[slug]` | Course page: what it is, where it comes from, enrollment, the lesson list |
 | `/modules/[slug]/[lesson]` | Lesson player: the video (or why there isn't one yet), mark as finished, next lesson, the rest of the course |
-| `/trial` | Free first unit + the five-day email challenge |
+| `/trial` | Free first unit + the five-day email challenge. The form is two steps: where you'll train and which art, then name and email. Picking a city files the signup as that city's class request |
+| `/faq` | Questions and answers, assembled from the site's own data (`src/lib/data/faq.ts`) |
 | `/academy/testing` | Rank test by video link or in person; instructor reviews in `/admin` |
 | `/account`, `/account/certificates/[slug]` | Progress, orders, printable certificates |
 | `/train`, `/classes/[slug]` | Stockton, the home school: schedule, first-class guide, trial booking, map; local pages per art |
