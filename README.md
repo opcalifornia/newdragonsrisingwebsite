@@ -61,7 +61,9 @@ Mestizo Method history, the contact details.
 | Route | What it is |
 |---|---|
 | `/` | Hero with the crest medallion, intent router, vision, the Method, the floor, courses, family |
-| `/academy`, `/modules/[slug]` | The path by level, course pages, bundles, all-access |
+| `/academy` | The catalogue, laid out like a streaming service: a featured billboard, then sideways rows (continue training, my list, the path in order, free to watch, lessons, reads, instructors), then bundles, all-access, testing |
+| `/modules/[slug]` | Course page: what it is, where it comes from, enrollment, the lesson list |
+| `/modules/[slug]/[lesson]` | Lesson player: the video (or why there isn't one yet), mark as finished, next lesson, the rest of the course |
 | `/trial` | Free first unit + the five-day email challenge |
 | `/academy/testing` | Rank test by video link or in person; instructor reviews in `/admin` |
 | `/account`, `/account/certificates/[slug]` | Progress, orders, printable certificates |
@@ -117,6 +119,21 @@ SEED_ADMIN_EMAIL=… SEED_ADMIN_PASSWORD=… npm run db:seed   # the owner accou
 Admin is granted only by the seed, never by public sign-up, so knowing the
 owner's email is not enough to reach `/admin`. Every admin page and action
 re-checks the role against the database.
+
+## The Academy screen
+
+`/academy` is prerendered for everyone. What a signed-in student owns and
+has finished is fetched afterwards from `/api/academy/progress`, which
+adds the "Continue training" row, the "Yours" tags and "Resume" on the
+billboard without making the page render per request. "My list" is kept
+in the visitor's own browser (localStorage), so it works signed out and
+does not follow a student to another device. The billboard changes course
+every eight seconds, has a pause button, and stays still under reduced
+motion. Lesson rows and lesson pages only exist for a course whose
+outline is public: while an outline is a stand-in they show (badged) in
+previews and are withheld on the live site, where lesson URLs return 404.
+Progress is counted in finished lessons; where a student stopped inside a
+video is not stored.
 
 ## Money
 

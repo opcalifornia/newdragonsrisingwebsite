@@ -194,3 +194,64 @@ body::before {
   }
   @page { size: landscape; margin: 12mm; }
 }
+
+/*
+  Academy rows scroll sideways out to the screen edge, but their first
+  card starts on the same column as the rest of the site's content
+  (max-w-7xl with the usual gutters). Percentages are of the row's own
+  full-width box, so no viewport units and no sideways page scroll.
+*/
+.shelf-pad {
+  padding-inline: 1rem;
+  scroll-padding-inline: 1rem;
+}
+@media (min-width: 640px) {
+  .shelf-pad {
+    padding-inline: 1.5rem;
+    scroll-padding-inline: 1.5rem;
+  }
+}
+@media (min-width: 1024px) {
+  .shelf-pad {
+    padding-inline: max(2rem, calc(50% - 38rem));
+    scroll-padding-inline: max(2rem, calc(50% - 38rem));
+  }
+}
+.shelf-scroll {
+  scrollbar-width: none;
+}
+.shelf-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+/* The Academy billboard: the photo fades into the black it sits on. */
+.billboard-shade {
+  background: linear-gradient(
+    180deg,
+    rgb(0 0 0 / 0.35) 0%,
+    transparent 22%,
+    transparent 46%,
+    rgb(0 0 0 / 0.86) 80%,
+    #000 100%
+  );
+}
+@media (min-width: 1024px) {
+  .billboard-shade {
+    background:
+      linear-gradient(90deg, #000 0%, rgb(0 0 0 / 0.72) 22%, transparent 58%),
+      linear-gradient(180deg, transparent 62%, #000 100%);
+  }
+}
+@keyframes billboard-in {
+  from {
+    opacity: 0;
+  }
+}
+.billboard-in {
+  animation: billboard-in 0.45s ease-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  .billboard-in {
+    animation: none;
+  }
+}

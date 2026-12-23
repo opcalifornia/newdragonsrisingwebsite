@@ -1,14 +1,19 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
-import { allAccess, bundleListPrice, getAcademyPath, getAllBundles } from "@/lib/data/academy";
+import { getCatalog } from "@/lib/academy-catalog";
+import { getAllInstructors } from "@/lib/content/instructors";
+import { allAccess, bundleListPrice, getAllBundles } from "@/lib/data/academy";
+import { getAllBlogPosts } from "@/lib/data/blog-posts";
 import { getModuleBySlug } from "@/lib/data/modules";
-import { getTrialOffer } from "@/lib/data/trial-offer";
 import { ranks } from "@/lib/data/ranks";
+import { libraryVideos } from "@/lib/data/videos";
 import { siteConfig } from "@/lib/site-config";
-import { Photo } from "@/components/ui/photo";
+import { InstructorPortrait } from "@/components/ui/instructor-portrait";
 import { SampleBadge } from "@/components/ui/sample-badge";
-import { Reveal } from "@/components/motion/reveal";
+import { AcademyHome } from "@/components/academy/academy-home";
 import { CheckoutButton } from "@/components/academy/checkout-button";
+import { Shelf } from "@/components/academy/shelf";
 import { JsonLd } from "@/components/json-ld";
 
 export const metadata: Metadata = {
@@ -17,18 +22,11 @@ export const metadata: Metadata = {
     "Learn Escrima, Arnis and Kali through the Mestizo Method from anywhere: free first lessons, a course-by-course path, rank testing by video or in person, and certificates.",
 };
 
-const LEVEL_NOTES: Record<string, string> = {
-  Beginner: "No experience needed. This is where everyone starts.",
-  Intermediate: "For students who have the foundations and want range.",
-  Advanced: "For experienced students ready for finer weapon work.",
-  Instructor: "For those preparing to teach the Method.",
-};
-
 export default function AcademyPage() {
-  const path = getAcademyPath();
+  const courses = getCatalog();
   const bundles = getAllBundles();
-  const offer = getTrialOffer();
-  const courses = path.flatMap((step) => step.modules);
+  const posts = getAllBlogPosts();
+  const instructors = getAllInstructors();
 
   return (
     <div>
@@ -43,7 +41,7 @@ export default function AcademyPage() {
             item: {
               "@type": "Course",
               name: m.title,
-              description: m.description ?? m.tagline,
+              description: m.description,
               url: `${siteConfig.url}/modules/${m.slug}`,
               provider: { "@type": "Organization", name: siteConfig.name, sameAs: siteConfig.url },
             },
@@ -51,165 +49,115 @@ export default function AcademyPage() {
         }}
       />
 
-      <section className="relative isolate overflow-hidden border-b border-white/10">
-        <Photo
-          src="/images/dojo/partner-drill-02.jpg"
-          alt=""
-          sizes="100vw"
-          priority
-          className="absolute inset-0 -z-10 rounded-none opacity-40"
-          imgClassName="object-[50%_35%]"
-        />
-        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-r from-black via-black/75 to-black/10" />
-        <div className="mx-auto max-w-7xl px-4 py-24 sm:px-6 sm:py-36 lg:px-8">
-          <p className="text-sm uppercase tracking-[0.3em] text-gold-core">The Mestizo Method</p>
-          <h1 className="mt-4 max-w-4xl font-display text-5xl leading-[1.02] text-white sm:text-7xl">
+      <div className="border-b border-white/10">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-6 gap-y-1 px-4 py-3 sm:px-6 lg:px-8">
+          <h1 className="font-display text-lg tracking-[0.06em] text-white">
             The <span className="text-gold-foil">Academy</span>
           </h1>
-          <p className="mt-6 max-w-2xl text-xl leading-relaxed text-text-body">
-            Escrima, Arnis and Kali, taught the way Grandmaster Rudy Torres put them
-            together — one course at a time, from wherever you are, with a rank to test for at
-            the end of it.
-          </p>
-          <div className="mt-9 flex flex-col gap-4 sm:flex-row">
-            <Link
-              href="/trial"
-              className="rounded-sm bg-red-fill px-8 py-3.5 text-center text-sm font-medium text-white shadow-[0_0_40px_-8px_rgb(228_18_9/0.8)] transition-colors hover:bg-red-press"
-            >
-              Take step one, free
+          <nav aria-label="Academy" className="flex gap-5 text-sm text-text-body">
+            <Link href="/academy/testing" className="hover:text-gold-highlight">
+              Rank testing
             </Link>
-            <a
-              href="#path"
-              className="rounded-sm border border-gold-core/60 px-8 py-3.5 text-center text-sm font-medium text-white transition-colors hover:border-gold-highlight hover:text-gold-highlight"
-            >
-              See the whole path
-            </a>
-          </div>
+            <Link href="/account" className="hover:text-gold-highlight">
+              My courses
+            </Link>
+          </nav>
         </div>
-      </section>
+      </div>
 
-      {/* Step one */}
-      {offer && (
-        <section className="mx-auto max-w-7xl px-4 py-24 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 gap-10 rounded-sm border border-gold-core/40 bg-surface p-8 sm:p-12 lg:grid-cols-[1.2fr_1fr] lg:items-center">
-            <div>
-              <p className="text-sm uppercase tracking-[0.2em] text-red-highlight">Where do I begin?</p>
-              <h2 className="mt-3 font-display text-3xl text-white sm:text-5xl">Step one costs nothing</h2>
-              <p className="mt-5 max-w-xl text-lg leading-relaxed text-text-body">
-                The opening unit of <span className="text-white">{offer.module.title}</span> is
-                free, in full — the same lessons every student starts with. Then five short
-                emails over five days walk you through them, the vocabulary of the art, and
-                where it comes from.
-              </p>
-            </div>
-            <ol className="space-y-4">
-              {[
-                ["Free lessons", `${offer.freeLessons.length} lessons from ${offer.module.title}`],
-                ["Five-day challenge", "One short email a day. Unsubscribe any time."],
-                ["Then decide", "Carry on online, or come and train in Stockton or Sacramento."],
-              ].map(([title, body], i) => (
-                <li key={title} className="flex gap-4">
-                  <span className="font-display text-2xl text-gold-core">0{i + 1}</span>
-                  <span>
-                    <span className="block text-white">{title}</span>
-                    <span className="block text-sm text-text-muted">{body}</span>
-                  </span>
-                </li>
-              ))}
-              <li>
-                <Link
-                  href="/trial"
-                  className="mt-2 inline-block rounded-sm bg-red-fill px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-red-press"
-                >
-                  Unlock the free lessons
-                </Link>
-              </li>
-            </ol>
-          </div>
-        </section>
+      <AcademyHome courses={courses} />
+
+      <Shelf id="reads" title="Read the lineage">
+        {posts.map((post) => (
+          <li key={post.slug}>
+            <Link
+              href={`/blog/${post.slug}`}
+              className="block w-[72vw] max-w-[300px] overflow-hidden rounded-md border border-white/10 bg-surface transition duration-200 hover:border-gold-core focus-visible:border-gold-core motion-reduce:transition-none lg:w-[318px] lg:max-w-none lg:hover:scale-[1.035] motion-reduce:lg:hover:scale-100"
+            >
+              <span className="relative block aspect-video overflow-hidden bg-black">
+                <Image
+                  src={post.cover.src}
+                  alt=""
+                  fill
+                  sizes="(min-width: 1024px) 318px, 72vw"
+                  className="object-cover"
+                />
+                <span className="absolute left-2 top-2 rounded-sm bg-white px-1.5 py-0.5 text-[10.5px] font-semibold uppercase leading-snug tracking-[0.12em] text-black">
+                  Read
+                </span>
+              </span>
+              <span className="block px-3 pb-3 pt-2.5">
+                <span className="block text-[15px] font-semibold leading-snug text-white">{post.title}</span>
+                <span className="mt-0.5 block text-[12.5px] text-text-muted">By {post.author}</span>
+              </span>
+            </Link>
+          </li>
+        ))}
+      </Shelf>
+
+      <Shelf id="instructors" title="The instructors">
+        {instructors.map((person) => (
+          <li key={person.slug}>
+            <Link href={`/instructors/${person.slug}`} className="group block w-28 text-center">
+              <InstructorPortrait
+                name={person.name}
+                image={person.image}
+                aspect="aspect-square"
+                sizes="96px"
+                className="mx-auto w-24 rounded-full border border-white/10 transition-colors group-hover:border-gold-core motion-reduce:transition-none [&>span]:text-2xl"
+              />
+              <span className="mt-2 block text-[13px] font-medium leading-snug text-white group-hover:text-gold-highlight">
+                {person.name}
+              </span>
+            </Link>
+          </li>
+        ))}
+      </Shelf>
+
+      {/* Rows that are waiting on footage. They disappear as the video library fills. */}
+      {libraryVideos.length === 0 && (
+        <Shelf
+          id="being-filmed"
+          title="Being filmed"
+          focusable
+          note={<p className="text-[13px] text-text-muted">These rows fill in as footage is finished.</p>}
+        >
+          {["Technique breakdowns", "The history of the Mestizo Method", "Footage from the floor"].map((slot) => (
+            <li
+              key={slot}
+              className="flex aspect-[16/11] w-[72vw] max-w-[300px] flex-col justify-end gap-1 rounded-md border border-dashed border-white/20 p-4 lg:w-[318px] lg:max-w-none"
+            >
+              <span className="font-display text-base text-white">{slot}</span>
+              <span className="text-[12.5px] text-text-muted">Empty until it is filmed</span>
+            </li>
+          ))}
+        </Shelf>
       )}
 
-      {/* The path */}
-      <section id="path" aria-labelledby="path-heading" className="scroll-mt-24 border-y border-white/10 bg-surface py-24">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <p className="text-sm uppercase tracking-[0.2em] text-red-highlight">The path</p>
-          <h2 id="path-heading" className="mt-3 font-display text-3xl text-white sm:text-5xl">
-            From first lesson to rank
+      {ranks.length > 0 && (
+        <section aria-labelledby="ranks-heading" className="mx-auto mt-16 max-w-7xl px-4 sm:px-6 lg:px-8">
+          <h2 id="ranks-heading" className="font-display text-2xl text-white">
+            The ranks
           </h2>
-
-          <ol className="mt-14 space-y-16">
-            {path.map((step, i) => (
-              <li key={step.level} className="grid grid-cols-1 gap-8 lg:grid-cols-[16rem_1fr]">
-                <div className="lg:sticky lg:top-24 lg:h-fit">
-                  <p className="font-display text-6xl text-gold-foil">0{i + 1}</p>
-                  <h3 className="mt-2 font-display text-2xl text-white">{step.level}</h3>
-                  <p className="mt-2 text-sm text-text-muted">{LEVEL_NOTES[step.level]}</p>
-                </div>
-                <ul className="space-y-6">
-                  {step.modules.map((m) => (
-                    <li key={m.slug}>
-                      <Reveal>
-                        <Link
-                          href={`/modules/${m.slug}`}
-                          className="group grid grid-cols-1 overflow-hidden rounded-sm border border-white/10 bg-black transition-colors hover:border-gold-core/70 md:grid-cols-[20rem_1fr]"
-                        >
-                          <div className="relative">
-                            <Photo
-                              src={m.image.src}
-                              alt={m.image.alt}
-                              sizes="(min-width: 768px) 20rem, 100vw"
-                              className="aspect-[16/10] rounded-none md:aspect-auto md:h-full"
-                              imgClassName="transition-transform duration-700 group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
-                            />
-                            {m.sample && <SampleBadge className="absolute left-3 top-3" label="Sample course" />}
-                          </div>
-                          <div className="p-6 sm:p-8">
-                            <p className="text-xs uppercase tracking-[0.2em] text-gold-core">{m.discipline}</p>
-                            <h4 className="mt-2 font-display text-2xl text-white">{m.title}</h4>
-                            <p className="mt-1 text-text-muted">{m.tagline}</p>
-                            {m.description && (
-                              <p className="mt-4 leading-relaxed text-text-body">{m.description}</p>
-                            )}
-                            <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
-                              <p className="font-display text-2xl text-red-highlight">${m.priceUsd}</p>
-                              <span className="border-b border-gold-core pb-1 text-sm text-white group-hover:text-gold-highlight">
-                                See the course →
-                              </span>
-                            </div>
-                          </div>
-                        </Link>
-                      </Reveal>
-                    </li>
-                  ))}
-                </ul>
+          <ol className="mt-6 flex flex-wrap gap-3">
+            {ranks.map((rank) => (
+              <li
+                key={rank.id}
+                className="flex items-center gap-3 rounded-sm border border-white/10 px-4 py-2.5 text-sm text-white"
+              >
+                {rank.color && (
+                  <span aria-hidden="true" className="h-3 w-6 rounded-sm" style={{ background: rank.color }} />
+                )}
+                {rank.name}
               </li>
             ))}
           </ol>
-
-          {ranks.length > 0 && (
-            <div className="mt-20">
-              <h3 className="font-display text-2xl text-white">The ranks</h3>
-              <ol className="mt-6 flex flex-wrap gap-3">
-                {ranks.map((rank) => (
-                  <li
-                    key={rank.id}
-                    className="flex items-center gap-3 rounded-sm border border-white/10 px-4 py-2.5 text-sm text-white"
-                  >
-                    {rank.color && (
-                      <span aria-hidden="true" className="h-3 w-6 rounded-sm" style={{ background: rank.color }} />
-                    )}
-                    {rank.name}
-                  </li>
-                ))}
-              </ol>
-            </div>
-          )}
-        </div>
-      </section>
+        </section>
+      )}
 
       {/* Bundles */}
       {bundles.length > 0 && (
-        <section aria-labelledby="bundles-heading" className="mx-auto max-w-7xl px-4 py-24 sm:px-6 lg:px-8">
+        <section aria-labelledby="bundles-heading" className="mx-auto max-w-7xl px-4 pt-24 sm:px-6 lg:px-8">
           <p className="text-sm uppercase tracking-[0.2em] text-red-highlight">Bundles</p>
           <h2 id="bundles-heading" className="mt-3 font-display text-3xl text-white sm:text-5xl">
             Take more, pay less
@@ -257,7 +205,7 @@ export default function AcademyPage() {
 
       {/* All-access — appears once it has a price. */}
       {(allAccess.monthlyUsd !== null || allAccess.paidInFullUsd !== null) && (
-        <section aria-labelledby="all-access-heading" className="border-y border-white/10 bg-surface py-24">
+        <section aria-labelledby="all-access-heading" className="mt-24 border-y border-white/10 bg-surface py-24">
           <div className="mx-auto max-w-5xl px-4 text-center sm:px-6 lg:px-8">
             <p className="text-sm uppercase tracking-[0.2em] text-red-highlight">All-access</p>
             <h2 id="all-access-heading" className="mt-3 font-display text-3xl text-white sm:text-5xl">

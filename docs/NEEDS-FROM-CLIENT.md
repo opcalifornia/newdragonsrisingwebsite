@@ -58,6 +58,7 @@ in previews only, a dashed **TODO** marker beside it.
 | 16 | **Hero loop** | ~10 s, landscape, no sound needed, slow movement, under 4 MB → `public/media/hero-loop.mp4` |
 | 17 | **The free unit** of Esgrima Basics | These are the lessons a stranger sees first |
 | 18 | The rest of each course; one lineage interview with GM Torres | Upload to Mux; put each playback id on its lesson |
+| 18a | **A still per course and per lesson** for the Academy's posters and lesson cards | One upright (2:3) and one wide (16:9) per course; one wide per lesson. Until then the Academy uses dojo photos (`poster` / `backdrop` in `src/lib/data/modules.ts`) and repeats them across a course's lessons |
 
 ## Accounts (I can't create these for you)
 

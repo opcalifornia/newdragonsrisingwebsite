@@ -1,25 +1,24 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import { getAllModules, getModuleBySlug } from "@/lib/data/modules";
-import { isFreePreviewLesson } from "@/lib/data/trial-offer";
+import { ChevronLeft, Play } from "lucide-react";
+import { getCatalog, lessonHref } from "@/lib/academy-catalog";
+import { getAllModules, getModuleBySlug, isOutlineVisible } from "@/lib/data/modules";
+import { isFreePreviewLesson, TRIAL_MODULE_SLUG } from "@/lib/data/trial-offer";
 import { getInstructorBySlug } from "@/lib/content/instructors";
-import { showSampleData } from "@/lib/sample-data";
 import { siteConfig } from "@/lib/site-config";
 import { getOptionalSession } from "@/lib/auth/dal";
-import { getEnrollment, computeProgress } from "@/lib/db/enrollments";
+import { getEnrollment } from "@/lib/db/enrollments";
 import { hasAllAccess } from "@/lib/db/subscriptions";
 import { enrollInModule } from "@/app/actions/enrollment";
 import { isStripeConfigured } from "@/lib/stripe";
-import { grantPlayback, isVideoConfigured, type VideoGrant } from "@/lib/video";
-import { Photo } from "@/components/ui/photo";
 import { SampleBadge } from "@/components/ui/sample-badge";
 import { InstructorPortrait } from "@/components/ui/instructor-portrait";
-import { RattanDivider } from "@/components/ui/rattan-divider";
 import { CurriculumPath } from "@/components/modules/curriculum-path";
-import { CurriculumChecklist } from "@/components/modules/curriculum-checklist";
-import { LessonPlayer } from "@/components/modules/lesson-player";
 import { EnrollButton } from "@/components/modules/enroll-button";
+import { LessonList } from "@/components/academy/lesson-list";
+import { ListButton } from "@/components/academy/my-list";
 import { JsonLd } from "@/components/json-ld";
 
 export function generateStaticParams() {
@@ -43,6 +42,12 @@ const formatLabels: Record<string, string> = {
   "in-person": "In-Person",
 };
 
+const primary =
+  "inline-flex h-[46px] items-center justify-center gap-2 rounded-sm bg-red-fill px-4 text-[15px] font-semibold text-white transition-colors hover:bg-red-press motion-reduce:transition-none";
+const secondary =
+  "inline-flex h-[46px] items-center justify-center gap-2 rounded-sm border border-white/25 bg-white/10 px-4 text-[15px] font-semibold text-white transition-colors hover:bg-white/20 motion-reduce:transition-none";
+const label = "text-xs font-semibold uppercase tracking-[0.16em] text-text-muted";
+
 export default async function ModuleDetailPage({
   params,
 }: {
@@ -58,22 +63,14 @@ export default async function ModuleDetailPage({
   const allAccess = session ? await hasAllAccess(session.userId) : false;
   const entitled = Boolean(enrollment) || allAccess;
 
-  const lessons = m.curriculum.flatMap((u) => u.lessons);
-  const progress = enrollment ? computeProgress(enrollment, lessons.length) : 0;
-  // A stand-in outline is shown in previews (badged) and withheld on the live site.
-  const showOutline = !m.outlineIsSample || showSampleData;
-
-  // Mint playback only for what this viewer may watch: everything if
-  // entitled, otherwise just the free-preview lessons.
-  const grants: Record<string, VideoGrant> = {};
-  for (const lesson of lessons) {
-    if (!lesson.playbackId) continue;
-    if (!entitled && !isFreePreviewLesson(slug, lesson.id)) continue;
-    const grant = await grantPlayback(lesson.playbackId);
-    if (grant) grants[lesson.id] = grant;
-  }
-  const videoConnected = isVideoConfigured();
-  const freeLessons = lessons.filter((l) => isFreePreviewLesson(slug, l.id));
+  const showOutline = isOutlineVisible(m);
+  const lessons = showOutline ? m.curriculum.flatMap((u) => u.lessons) : [];
+  const completedIds = enrollment?.completedLessonIds ?? [];
+  const doneCount = lessons.filter((l) => completedIds.includes(l.id)).length;
+  const progress = lessons.length ? Math.round((doneCount / lessons.length) * 100) : 0;
+  const upNext = lessons.find((l) => !completedIds.includes(l.id));
+  const firstFree = lessons.find((l) => isFreePreviewLesson(slug, l.id));
+  const others = getCatalog().filter((c) => c.slug !== slug);
 
   async function enrollAction() {
     "use server";
@@ -81,7 +78,7 @@ export default async function ModuleDetailPage({
   }
 
   return (
-    <div>
+    <div className="pb-24">
       <JsonLd
         data={{
           "@context": "https://schema.org",
@@ -93,247 +90,301 @@ export default async function ModuleDetailPage({
         }}
       />
 
-      <section className="relative isolate overflow-hidden border-b border-white/10">
-        <Photo
-          src={m.image.src}
-          alt=""
-          sizes="100vw"
-          priority
-          className="absolute inset-0 -z-10 rounded-none opacity-35"
-        />
-        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-r from-black via-black/75 to-black/10" />
-        <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28 lg:px-8">
+      <section>
+        <div className="relative aspect-[16/10] max-h-[460px] w-full overflow-hidden sm:aspect-[21/9]">
+          <Image
+            src={m.backdrop.src}
+            alt={m.backdrop.alt}
+            fill
+            preload
+            sizes="100vw"
+            className="object-cover object-[50%_30%] [filter:contrast(1.08)_saturate(0.82)_brightness(0.92)]"
+          />
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 bg-gradient-to-b from-black/55 via-transparent via-35% to-black"
+          />
+          <div className="absolute inset-x-0 top-0 mx-auto max-w-6xl px-4 pt-4 sm:px-6 lg:px-8">
+            <Link
+              href="/academy"
+              className="inline-flex h-10 items-center gap-1.5 rounded-full border border-white/30 bg-black/60 pl-2.5 pr-4 text-sm text-white hover:border-white"
+            >
+              <ChevronLeft size={16} aria-hidden="true" />
+              The Academy
+            </Link>
+          </div>
+        </div>
+
+        <div className="relative mx-auto -mt-20 max-w-6xl px-4 sm:-mt-28 sm:px-6 lg:px-8">
           <div className="flex flex-wrap items-center gap-3">
-            <p className="text-sm uppercase tracking-[0.2em] text-red-highlight">
-              {m.discipline} · <span className="text-gold-core">{m.level}</span>
-            </p>
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-red-highlight">{m.discipline}</p>
             {m.sample && <SampleBadge label="Sample course" />}
           </div>
-          <h1 className="mt-3 max-w-3xl font-display text-4xl text-white sm:text-6xl">{m.title}</h1>
-          <p className="mt-4 text-xl text-text-body">{m.tagline}</p>
-        </div>
-      </section>
+          <h1 className="mt-2 max-w-3xl font-display text-[clamp(1.9rem,7.4vw,3.5rem)] font-bold leading-[1.05] text-white">
+            {m.title}
+          </h1>
+          <p className="mt-2 font-display tracking-wide text-gold-highlight">{m.tagline}</p>
 
-      <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 gap-14 lg:grid-cols-[1fr_380px]">
-          <div>
-            {m.description && (
-              <p className="text-lg leading-relaxed text-text-body">{m.description}</p>
-            )}
+          <ul className="mt-4 flex flex-wrap gap-2 text-[13px] text-text-body">
+            {[
+              m.level,
+              m.format.map((f) => formatLabels[f]).join(" · "),
+              entitled ? (enrollment ? "Enrolled" : "Included in your all-access") : `$${m.priceUsd} one time`,
+              ...(firstFree && !entitled ? ["First unit free"] : []),
+            ].map((fact) => (
+              <li key={fact} className="rounded-sm border border-white/20 px-2 py-0.5">
+                {fact}
+              </li>
+            ))}
+          </ul>
 
-            <div className="mt-10">
-              <RattanDivider className="ml-0 max-w-[6rem]" />
-              <p className="mt-6 max-w-xl font-display text-lg italic leading-relaxed text-white/90 sm:text-xl">
-                &ldquo;{m.heritage}&rdquo;
-              </p>
-            </div>
-
-            <div className="mt-12">
-              <p className="text-xs uppercase tracking-wider text-text-muted">Where this sits on the path</p>
-              <CurriculumPath current={m.level} />
-            </div>
-
-            {m.whatYouLearn.length > 0 && (
-              <section className="mt-10">
-                <h2 className="font-display text-2xl text-white">What you&rsquo;ll learn</h2>
-                <ul className="mt-5 space-y-3 text-text-body">
-                  {m.whatYouLearn.map((item) => (
-                    <li key={item} className="flex gap-3">
-                      <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rotate-45 bg-red-fill" />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </section>
-            )}
-
-            <section className="mt-12">
-              <div className="flex flex-wrap items-center gap-3">
-                <h2 className="font-display text-2xl text-white">
-                  {entitled ? "Your lessons" : "Course outline"}
-                </h2>
-                {m.outlineIsSample && showOutline && <SampleBadge label="Sample outline" />}
-              </div>
-
-              {!showOutline ? (
-                <p className="mt-5 rounded-sm border border-dashed border-white/15 p-5 text-text-body">
-                  The full lesson list is being finalised with the instructors and will be
-                  published here.
-                </p>
-              ) : entitled ? (
-                <div className="mt-5">
-                  <CurriculumChecklist
-                    moduleSlug={slug}
-                    curriculum={m.curriculum}
-                    initialCompletedLessonIds={enrollment?.completedLessonIds ?? []}
-                    grants={grants}
-                    videoConnected={videoConnected}
-                  />
-                </div>
-              ) : (
-                <>
-                  {freeLessons[0] && (
-                    <div className="mt-5">
-                      <p className="mb-3 text-sm text-gold-core">Free preview</p>
-                      <LessonPlayer
-                        lessonTitle={freeLessons[0].title}
-                        grant={grants[freeLessons[0].id]}
-                        state={
-                          grants[freeLessons[0].id]
-                            ? "ready"
-                            : videoConnected
-                              ? "not-filmed"
-                              : "not-connected"
-                        }
-                      />
-                    </div>
-                  )}
-                  <div className="mt-5 space-y-4">
-                    {m.curriculum.map((unit) => (
-                      <div key={unit.title} className="rounded-sm border border-surface-border p-5">
-                        <p className="font-medium text-white">{unit.title}</p>
-                        <ul className="mt-2 space-y-1.5 text-sm text-text-muted">
-                          {unit.lessons.map((lesson) => (
-                            <li key={lesson.id} className="flex items-center gap-3">
-                              <span>{lesson.title}</span>
-                              {isFreePreviewLesson(slug, lesson.id) && (
-                                <Link
-                                  href="/trial"
-                                  className="rounded-full border border-gold-core px-2 py-0.5 text-xs text-gold-highlight transition-colors hover:bg-gold-core hover:text-black"
-                                >
-                                  Free
-                                </Link>
-                              )}
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                    ))}
-                  </div>
-                </>
-              )}
-            </section>
-
-            {m.prerequisites.length > 0 && (
-              <section className="mt-12">
-                <h2 className="font-display text-2xl text-white">Prerequisites</h2>
-                <ul className="mt-4 space-y-2 text-text-body">
-                  {m.prerequisites.map((p) => (
-                    <li key={p}>{p}</li>
-                  ))}
-                </ul>
-              </section>
-            )}
-          </div>
-
-          <aside className="h-fit rounded-sm border border-white/10 bg-surface p-6 lg:sticky lg:top-24">
+          <div className="mt-5 flex flex-wrap gap-2.5">
             {entitled ? (
-              <div>
-                <p className="text-xs uppercase tracking-wider text-gold-core">
-                  {enrollment ? "Enrolled" : "Included in your all-access"}
-                </p>
-                <div className="mt-4 flex items-center justify-between text-sm">
-                  <span className="text-white">Your progress</span>
-                  <span className="text-text-muted">{progress}%</span>
-                </div>
-                <div
-                  className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-surface-border"
-                  role="progressbar"
-                  aria-valuenow={progress}
-                  aria-valuemin={0}
-                  aria-valuemax={100}
-                  aria-label="Course progress"
-                >
-                  <div className="h-full rounded-full bg-red-fill" style={{ width: `${progress}%` }} />
-                </div>
+              <>
+                {(upNext ?? lessons[0]) && (
+                  <Link href={lessonHref(slug, (upNext ?? lessons[0]).id)} className={primary}>
+                    <Play size={16} fill="currentColor" aria-hidden="true" />
+                    {doneCount === 0 ? "Start the course" : upNext ? "Resume" : "Watch again"}
+                  </Link>
+                )}
                 {enrollment?.completedAt && (
                   <Link
                     href={`/account/certificates/${slug}`}
-                    className="mt-5 block rounded-sm border border-gold-core px-4 py-2.5 text-center text-sm text-gold-highlight transition-colors hover:bg-gold-core hover:text-black"
+                    className="inline-flex h-[46px] items-center justify-center rounded-sm border border-gold-core px-4 text-[15px] font-semibold text-gold-highlight transition-colors hover:bg-gold-core hover:text-black motion-reduce:transition-none"
                   >
                     View your certificate
                   </Link>
                 )}
-                <Link
-                  href={`/academy/testing?course=${slug}`}
-                  className="mt-3 block rounded-sm border border-white/20 px-4 py-2.5 text-center text-sm text-white transition-colors hover:border-white"
-                >
+                <Link href={`/academy/testing?course=${slug}`} className={secondary}>
                   Test for this course
                 </Link>
-              </div>
+              </>
             ) : (
               <>
-                <p className="font-display text-3xl text-red-highlight">${m.priceUsd}</p>
-                <p className="mt-1 text-sm text-text-muted">One-time enrollment</p>
-
-                {session ? (
-                  isStripeConfigured() ? (
-                    <div className="mt-6">
-                      <EnrollButton moduleSlug={slug} />
-                    </div>
-                  ) : (
-                    <form action={enrollAction}>
-                      <button
-                        type="submit"
-                        className="mt-6 w-full rounded-sm bg-red-fill px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-red-press"
-                      >
-                        Enroll Now
-                      </button>
-                      <p className="mt-3 text-center text-xs text-text-muted">
-                        Preview mode: payments aren&rsquo;t connected, so this opens the course
-                        without charging. With STRIPE_SECRET_KEY set it becomes real checkout.
-                      </p>
-                    </form>
-                  )
+                {firstFree ? (
+                  <Link href={lessonHref(slug, firstFree.id)} className={primary}>
+                    <Play size={16} fill="currentColor" aria-hidden="true" />
+                    Watch the free unit
+                  </Link>
                 ) : (
-                  <Link
-                    href={`/login?from=/modules/${slug}`}
-                    className="mt-6 block w-full rounded-sm bg-red-fill px-6 py-3 text-center text-sm font-medium text-white transition-colors hover:bg-red-press"
-                  >
-                    Log In to Enroll
-                  </Link>
+                  slug === TRIAL_MODULE_SLUG && (
+                    <Link href="/trial" className={primary}>
+                      Start with free lessons
+                    </Link>
+                  )
                 )}
-
-                {freeLessons.length > 0 && (
-                  <Link
-                    href="/trial"
-                    className="mt-3 block w-full rounded-sm border border-gold-core/60 px-6 py-3 text-center text-sm text-white transition-colors hover:border-gold-highlight hover:text-gold-highlight"
-                  >
-                    Try the first unit free
-                  </Link>
-                )}
+                <a href="#enroll" className={firstFree || slug === TRIAL_MODULE_SLUG ? secondary : primary}>
+                  Enroll · ${m.priceUsd}
+                </a>
               </>
             )}
+            <ListButton slug={slug} title={m.title} />
+          </div>
 
-            <dl className="mt-6 space-y-5 border-t border-white/10 pt-6 text-sm">
-              <div>
-                <dt className="text-text-muted">Format</dt>
-                <dd className="mt-1 text-white">{m.format.map((f) => formatLabels[f]).join(" · ")}</dd>
+          {entitled && lessons.length > 0 && (
+            <div className="mt-5 max-w-md">
+              <p className="text-[13px] text-text-muted">
+                {doneCount} of {lessons.length} lessons finished
+              </p>
+              <div
+                className="mt-1.5 h-1 w-full overflow-hidden rounded-full bg-white/15"
+                role="progressbar"
+                aria-valuenow={progress}
+                aria-valuemin={0}
+                aria-valuemax={100}
+                aria-label="Course progress"
+              >
+                <div className="h-full rounded-full bg-red-core" style={{ width: `${progress}%` }} />
               </div>
-              {instructor && (
-                <div>
-                  <dt className="text-text-muted">Instructor</dt>
-                  <dd>
-                    <Link
-                      href={`/instructors/${instructor.slug}`}
-                      className="mt-3 flex items-center gap-3 hover:opacity-80"
+            </div>
+          )}
+        </div>
+      </section>
+
+      <div className="mx-auto mt-12 grid max-w-6xl grid-cols-1 gap-12 px-4 sm:px-6 lg:grid-cols-[1fr_1.05fr] lg:gap-14 lg:px-8">
+        <div>
+          {m.description && (
+            <section aria-labelledby="about-heading">
+              <h2 id="about-heading" className={label}>
+                About this course
+              </h2>
+              <p className="mt-2 max-w-prose text-lg leading-relaxed text-text-body">{m.description}</p>
+            </section>
+          )}
+
+          {m.whatYouLearn.length > 0 && (
+            <section aria-labelledby="learn-heading" className="mt-8">
+              <h2 id="learn-heading" className={label}>
+                What you will learn
+              </h2>
+              <ul className="mt-3 space-y-2 text-text-body">
+                {m.whatYouLearn.map((item) => (
+                  <li key={item} className="flex gap-3">
+                    <span aria-hidden="true" className="mt-2.5 h-1.5 w-1.5 shrink-0 rotate-45 bg-gold-core" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+
+          <section aria-labelledby="heritage-heading" className="mt-8">
+            <h2 id="heritage-heading" className={label}>
+              Where this comes from
+            </h2>
+            <p className="mt-3 max-w-prose border-l-2 border-gold-core py-0.5 pl-4 text-[17px] leading-relaxed text-white">
+              {m.heritage}
+            </p>
+          </section>
+
+          <section aria-labelledby="path-heading" className="mt-8">
+            <h2 id="path-heading" className={label}>
+              Where this sits on the path
+            </h2>
+            <CurriculumPath current={m.level} />
+          </section>
+
+          {m.prerequisites.length > 0 && (
+            <section aria-labelledby="prereq-heading" className="mt-6">
+              <h2 id="prereq-heading" className={label}>
+                Before you start
+              </h2>
+              <ul className="mt-3 space-y-2 text-text-body">
+                {m.prerequisites.map((p) => (
+                  <li key={p}>{p}</li>
+                ))}
+              </ul>
+            </section>
+          )}
+
+          {instructor && (
+            <section aria-labelledby="instructor-heading" className="mt-6">
+              <h2 id="instructor-heading" className={label}>
+                Instructor
+              </h2>
+              <Link href={`/instructors/${instructor.slug}`} className="mt-3 inline-flex items-center gap-3 hover:opacity-80">
+                <InstructorPortrait
+                  name={instructor.name}
+                  image={instructor.image}
+                  aspect="aspect-square"
+                  sizes="48px"
+                  className="w-12 rounded-full [&>span]:text-base"
+                />
+                <span className="text-white">{instructor.name}</span>
+              </Link>
+            </section>
+          )}
+        </div>
+
+        <div>
+          {!entitled && (
+            <section
+              id="enroll"
+              aria-labelledby="enroll-heading"
+              className="mb-10 scroll-mt-24 rounded-md border border-white/10 bg-surface p-6"
+            >
+              <h2 id="enroll-heading" className={label}>
+                Enroll
+              </h2>
+              <p className="mt-2 font-display text-3xl text-red-highlight">${m.priceUsd}</p>
+              <p className="mt-1 text-sm text-text-muted">One-time enrollment</p>
+
+              {session ? (
+                isStripeConfigured() ? (
+                  <div className="mt-5">
+                    <EnrollButton moduleSlug={slug} />
+                  </div>
+                ) : (
+                  <form action={enrollAction}>
+                    <button
+                      type="submit"
+                      className="mt-5 w-full rounded-sm bg-red-fill px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-red-press"
                     >
-                      <InstructorPortrait
-                        name={instructor.name}
-                        image={instructor.image}
-                        aspect="aspect-square"
-                        sizes="48px"
-                        className="w-12"
-                      />
-                      <span className="text-white">{instructor.name}</span>
-                    </Link>
-                  </dd>
-                </div>
+                      Enroll Now
+                    </button>
+                    <p className="mt-3 text-center text-xs text-text-muted">
+                      Preview mode: payments aren&rsquo;t connected, so this opens the course
+                      without charging. With STRIPE_SECRET_KEY set it becomes real checkout.
+                    </p>
+                  </form>
+                )
+              ) : (
+                <Link
+                  href={`/login?from=/modules/${slug}`}
+                  className="mt-5 block w-full rounded-sm bg-red-fill px-6 py-3 text-center text-sm font-medium text-white transition-colors hover:bg-red-press"
+                >
+                  Log In to Enroll
+                </Link>
               )}
-            </dl>
-          </aside>
+
+              {slug === TRIAL_MODULE_SLUG && (
+                <Link
+                  href="/trial"
+                  className="mt-3 block w-full rounded-sm border border-gold-core/60 px-6 py-3 text-center text-sm text-white transition-colors hover:border-gold-highlight hover:text-gold-highlight"
+                >
+                  Try the first unit free
+                </Link>
+              )}
+            </section>
+          )}
+
+          <section aria-labelledby="lessons-heading">
+            <div className="mb-4 flex flex-wrap items-center gap-2">
+              <h2 id="lessons-heading" className={label}>
+                {entitled ? "Your lessons" : "Lessons"}
+              </h2>
+              {m.outlineIsSample && showOutline && <SampleBadge label="Sample outline" />}
+            </div>
+
+            {showOutline ? (
+              <LessonList
+                course={m}
+                entitled={entitled}
+                completedIds={completedIds}
+                upNextId={entitled && doneCount > 0 ? upNext?.id : undefined}
+              />
+            ) : (
+              <p className="rounded-md border border-dashed border-white/15 p-5 text-text-body">
+                The full lesson list is being finalised with the instructors and will be
+                published here.
+              </p>
+            )}
+          </section>
         </div>
       </div>
+
+      {others.length > 0 && (
+        <section aria-labelledby="more-heading" className="mx-auto mt-16 max-w-6xl px-4 sm:px-6 lg:px-8">
+          <h2 id="more-heading" className={label}>
+            More on the path
+          </h2>
+          <ul className="mt-4 grid grid-cols-2 gap-3 lg:grid-cols-3">
+            {others.map((c) => (
+              <li key={c.slug}>
+                <Link
+                  href={`/modules/${c.slug}`}
+                  className="relative block aspect-[16/10] overflow-hidden rounded-md border border-white/10 bg-surface transition-colors hover:border-gold-core focus-visible:border-gold-core motion-reduce:transition-none"
+                >
+                  <Image
+                    src={c.backdrop.src}
+                    alt=""
+                    fill
+                    sizes="(min-width: 1024px) 360px, 50vw"
+                    className="object-cover"
+                  />
+                  <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-b from-black/10 from-20% to-black/95 to-85%" />
+                  <span className="absolute inset-x-0 bottom-0 p-3">
+                    <span className="block font-display text-[15px] font-semibold leading-tight text-white">{c.title}</span>
+                    <span className="mt-0.5 block text-xs text-text-body">
+                      {c.level} · ${c.priceUsd}
+                    </span>
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
     </div>
   );
 }

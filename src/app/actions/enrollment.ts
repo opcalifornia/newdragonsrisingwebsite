@@ -48,5 +48,6 @@ export async function toggleLessonComplete(
     await markCompleted(session.userId, moduleSlug);
   }
   revalidatePath(`/modules/${moduleSlug}`);
+  revalidatePath(`/modules/${moduleSlug}/${lessonId}`);
   revalidatePath("/account");
 }
