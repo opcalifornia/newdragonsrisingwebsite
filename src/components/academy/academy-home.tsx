@@ -50,8 +50,10 @@ export function AcademyHome({ courses }: { courses: CatalogCourse[] }) {
 
   function resumeFor(course: CatalogCourse): BillboardResume | null {
     if (!owns(course.slug)) return null;
-    const next = nextLesson(course) ?? course.lessons[0];
-    if (!next) return { href: `/modules/${course.slug}`, label: "Open the course" };
+    const first = course.lessons[0];
+    if (!first) return { href: `/modules/${course.slug}`, label: "Open the course" };
+    const next = nextLesson(course);
+    if (!next) return { href: first.href, label: "Watch again" };
     return { href: next.href, label: finished(course).length > 0 ? "Resume" : "Start the course" };
   }
 
