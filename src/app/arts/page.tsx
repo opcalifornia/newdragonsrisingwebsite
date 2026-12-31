@@ -3,6 +3,7 @@ import Link from "next/link";
 import { artNames, getArts } from "@/lib/data/arts";
 import { getAllModules } from "@/lib/data/modules";
 import { siteConfig } from "@/lib/site-config";
+import { LivingInheritance } from "@/components/living-inheritance";
 import { Photo } from "@/components/ui/photo";
 
 export const metadata: Metadata = {
@@ -20,7 +21,10 @@ export default function ArtsPage() {
       <h1 className="mt-3 font-display text-4xl text-white sm:text-6xl">
         The <span className="text-gold-foil">arts</span>
       </h1>
-      <p className="mt-5 max-w-2xl text-lg leading-relaxed text-text-body">
+
+      <LivingInheritance lead className="mt-10" />
+
+      <p className="mt-12 max-w-2xl text-lg leading-relaxed text-text-body">
         {siteConfig.name} teaches {artNames()}.
         {arts.map(
           (art) =>
@@ -29,7 +33,7 @@ export default function ArtsPage() {
         )}
       </p>
 
-      <ul className="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-3">
+      <ul className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-3">
         {arts.map((art) => {
           const courses = modules.filter((m) => m.art === art.slug).length;
           return (
