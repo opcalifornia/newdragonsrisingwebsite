@@ -12,9 +12,10 @@ import { CardTilt } from "@/components/motion/card-tilt";
 import { ModuleCard } from "@/components/modules/module-card";
 import { ProductCard } from "@/components/shop/product-card";
 import { Photo } from "@/components/ui/photo";
+import { RattanDivider } from "@/components/ui/rattan-divider";
 import { InstructorPortrait } from "@/components/ui/instructor-portrait";
 import { getAllInstructors } from "@/lib/content/instructors";
-import { getAllModules } from "@/lib/data/modules";
+import { getAllModules, livingInheritance } from "@/lib/data/modules";
 import { getAllProducts } from "@/lib/data/products";
 import { testimonials } from "@/lib/data/testimonials";
 
@@ -29,6 +30,26 @@ export default function Home() {
     <>
       <Hero />
       <IntentRouter />
+
+      {/* The hook: the client's chosen passage on where the art comes from. */}
+      <section aria-label="A living inheritance" className="mx-auto max-w-5xl px-4 pb-28 text-center sm:px-6 lg:px-8">
+        <Reveal>
+          <RattanDivider className="max-w-[6rem]" />
+          <p className="mt-10 font-display text-2xl leading-snug text-white sm:text-4xl sm:leading-[1.25]">
+            {livingInheritance[0]}
+          </p>
+          <p className="mx-auto mt-8 max-w-3xl text-lg leading-relaxed text-text-body sm:text-xl">
+            {livingInheritance[1]}
+          </p>
+          <Link
+            href="/trial"
+            className="mt-10 inline-block border-b border-gold-core pb-1 text-sm text-white hover:text-gold-highlight"
+          >
+            Begin with the free lessons →
+          </Link>
+        </Reveal>
+      </section>
+
       <ArtsStrip />
 
       {/* Vision — the old site's own words, beside the patch it showed with them. */}

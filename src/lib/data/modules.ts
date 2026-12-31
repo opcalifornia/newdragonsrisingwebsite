@@ -71,6 +71,16 @@ export type TrainingModule = {
   sample?: boolean;
 };
 
+/**
+ * The passage the client chose as the site's hook: it stands on the
+ * homepage and is the heritage passage of the Kali course. Two sentences,
+ * kept apart so the homepage can set the first one large.
+ */
+export const livingInheritance = [
+  "Martial arts are older than any dojo they've ever been taught in — refined hand to hand, blade to blade, by generations who needed them to work before they ever needed to be written down.",
+  "Nothing here is a technique lifted from a book; it's a living inheritance, and every practitioner who has carried it before you trusted it to you the same way it was trusted to them.",
+] as const;
+
 export const trainingModules: TrainingModule[] = [
   {
     slug: "esgrima-basics",
@@ -188,8 +198,7 @@ export const trainingModules: TrainingModule[] = [
       src: "/images/dojo/partner-drill-02.jpg",
       alt: "Two students drilling, their sticks crossed high.",
     },
-    heritage:
-      "Martial arts are older than any dojo they've ever been taught in — refined hand to hand, blade to blade, by generations who needed them to work before they ever needed to be written down. Nothing here is a technique lifted from a book; it's a living inheritance, and every practitioner who has carried it before you trusted it to you the same way it was trusted to them.",
+    heritage: livingInheritance.join(" "),
     prerequisites: [],
     whatYouLearn: ["Intricate weapon handling", "Defensive strategies"],
     curriculum: [
