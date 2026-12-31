@@ -189,7 +189,7 @@ export const trainingModules: TrainingModule[] = [
       alt: "Two students drilling, their sticks crossed high.",
     },
     heritage:
-      "Kali is older than any dojo it's ever been taught in — refined hand to hand, blade to blade, by generations who needed it to work before it ever needed to be written down. Nothing here is a technique lifted from a book; it's a living inheritance, and every practitioner who has carried it before you trusted it to you the same way it was trusted to them.",
+      "Martial arts are older than any dojo they've ever been taught in — refined hand to hand, blade to blade, by generations who needed them to work before they ever needed to be written down. Nothing here is a technique lifted from a book; it's a living inheritance, and every practitioner who has carried it before you trusted it to you the same way it was trusted to them.",
     prerequisites: [],
     whatYouLearn: ["Intricate weapon handling", "Defensive strategies"],
     curriculum: [
