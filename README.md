@@ -73,7 +73,7 @@ Mestizo Method history, the contact details.
 | `/sacramento` | The second location's recruiting page: who it's for, first class, lineage, intro-class request |
 | `/affiliates`, `/schools` | School affiliation, instructor certification, directory by state |
 | `/seminars` | Events with `Event` data, `.ics`, recordings, host-a-seminar |
-| `/shop` | By need, starter kit, size guide, digital products |
+| `/shop` | By need, starter kit, size guide, digital products. Every card has its own Add to cart button (with a size or length picker where one is needed); the picture and name still open the product page |
 | `/blog`, `/glossary`, `/videos`, `/about/lineage` | The content engine |
 | `/community` | Door to a moderated outside space (no public posting here) |
 | `/admin` | Leads, trial signups, tests, enrollments, orders, setup checklist |

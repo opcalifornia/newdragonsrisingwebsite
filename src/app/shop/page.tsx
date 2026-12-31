@@ -3,6 +3,7 @@ import Link from "next/link";
 import { freeShippingThresholdUsd } from "@/lib/site-config";
 import { getAllProducts, getProductBySlug, getProductsByNeed, SHOP_NEEDS } from "@/lib/data/products";
 import { ProductCard } from "@/components/shop/product-card";
+import { QuickAdd } from "@/components/shop/quick-add";
 import { SampleBadge } from "@/components/ui/sample-badge";
 import { PortraitPlaceholder } from "@/components/ui/portrait-placeholder";
 import { Reveal } from "@/components/motion/reveal";
@@ -85,17 +86,18 @@ export default function ShopPage() {
 
           {kit && (
             <Reveal>
-              <Link
-                href={`/shop/${kit.slug}`}
-                className="group mt-14 grid grid-cols-1 overflow-hidden rounded-sm border border-gold-core/40 bg-surface md:grid-cols-[1fr_1.2fr]"
-              >
-                <div className="relative">
+              <div className="mt-14 grid grid-cols-1 overflow-hidden rounded-sm border border-gold-core/40 bg-surface md:grid-cols-[1fr_1.2fr]">
+                <Link href={`/shop/${kit.slug}`} tabIndex={-1} aria-hidden="true" className="relative block">
                   <PortraitPlaceholder name={kit.name} aspect="aspect-[4/3] md:aspect-auto md:h-full" />
                   {kit.sample && <SampleBadge className="absolute left-3 top-3" />}
-                </div>
+                </Link>
                 <div className="p-8 sm:p-10">
                   <p className="text-xs uppercase tracking-[0.2em] text-gold-core">New here? Start with this</p>
-                  <h2 className="mt-3 font-display text-3xl text-white">{kit.name}</h2>
+                  <h2 className="mt-3 font-display text-3xl text-white">
+                    <Link href={`/shop/${kit.slug}`} className="hover:text-gold-highlight">
+                      {kit.name}
+                    </Link>
+                  </h2>
                   <p className="mt-3 text-text-body">{kit.description}</p>
                   <ul className="mt-5 space-y-2 text-sm text-text-body">
                     {kitItems.map((item) => (
@@ -106,11 +108,17 @@ export default function ShopPage() {
                     ))}
                   </ul>
                   <p className="mt-6 font-display text-2xl text-red-highlight">${kit.priceUsd}</p>
-                  <span className="mt-4 inline-block border-b border-gold-core pb-1 text-sm text-white group-hover:text-gold-highlight">
-                    See the kit →
-                  </span>
+                  <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-4">
+                    <QuickAdd product={kit} className="w-full sm:w-56" />
+                    <Link
+                      href={`/shop/${kit.slug}`}
+                      className="border-b border-gold-core pb-1 text-sm text-white hover:text-gold-highlight"
+                    >
+                      See the kit →
+                    </Link>
+                  </div>
                 </div>
-              </Link>
+              </div>
             </Reveal>
           )}
 

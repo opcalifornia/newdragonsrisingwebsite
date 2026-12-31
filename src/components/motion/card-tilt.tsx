@@ -15,9 +15,12 @@ const MAX_TILT_DEG = 7;
 export function CardTilt({
   children,
   className,
+  innerClassName,
 }: {
   children: ReactNode;
   className?: string;
+  /** For a card whose contents need to fill its height, e.g. a button pinned to the bottom. */
+  innerClassName?: string;
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const reduceMotion = useReducedMotion();
@@ -66,7 +69,7 @@ export function CardTilt({
           background: `radial-gradient(240px circle at ${glow.x}% ${glow.y}%, var(--red-highlight), transparent 70%)`,
         }}
       />
-      <div className="relative">{children}</div>
+      <div className={cn("relative", innerClassName)}>{children}</div>
     </div>
   );
 }
