@@ -25,11 +25,7 @@ export default function AboutPage() {
         </h1>
         <p className="mt-8 text-xl leading-relaxed text-text-body">
           We envision a world where the essence of Filipino martial arts
-          is celebrated and practiced worldwide. Through our
-          collaboration with the American Filipino Martial Arts
-          Association, we aim to empower individuals with self-defense
-          skills, foster a sense of community, and honor the ancestral
-          lineage of these ancient practices.
+          is celebrated and practiced worldwide.
         </p>
       </Reveal>
 

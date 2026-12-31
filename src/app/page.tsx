@@ -61,11 +61,6 @@ export default function Home() {
               We envision a world where the essence of Filipino martial arts is{" "}
               <span className="text-gold-foil">celebrated and practiced worldwide.</span>
             </p>
-            <p className="mt-6 max-w-2xl text-lg leading-relaxed text-text-body">
-              Through our collaboration with the American Filipino Martial Arts Association, we
-              aim to empower individuals with self-defense skills, foster a sense of community,
-              and honor the ancestral lineage of these ancient practices.
-            </p>
           </Reveal>
           <Reveal delay={0.1} className="flex justify-center">
             <Image

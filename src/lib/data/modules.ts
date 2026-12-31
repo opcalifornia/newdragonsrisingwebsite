@@ -77,7 +77,7 @@ export type TrainingModule = {
  * kept apart so the homepage can set the first one large.
  */
 export const livingInheritance = [
-  "Martial arts are older than any dojo they've ever been taught in — refined hand to hand, blade to blade, by generations who needed them to work before they ever needed to be written down.",
+  "Martial arts is older than any dojo it's ever been taught in — refined hand to hand, blade to blade, by generations who needed it to work before it ever needed to be written down.",
   "Nothing here is a technique lifted from a book; it's a living inheritance, and every practitioner who has carried it before you trusted it to you the same way it was trusted to them.",
 ] as const;
 
