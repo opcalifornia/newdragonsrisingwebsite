@@ -4,15 +4,14 @@ import type { LocationSlug } from "./locations";
 /**
  * The first-class guide: the questions a nervous beginner actually has.
  *
- * "What do I bring?", "When should I arrive?" and "Will I have to spar?"
- * are in the dojo's own words, supplied by the client. The other two are
- * still SENSIBLE DEFAULTS, not something the dojo has told us — so each
- * is marked `sample` and is withheld from a production deploy until an
- * instructor confirms or rewrites it.
+ * Four of the five answers are in the dojo's own words, supplied by the
+ * client. "What do I wear?" is still a SENSIBLE DEFAULT, not something
+ * the dojo has told us — so it is marked `sample` and is withheld from a
+ * production deploy until an instructor confirms or rewrites it.
  *
  * TODO(client): confirm or correct "What do I wear?" (is a uniform
- * needed to try a class?) and "Do I need to be in shape first?", then
- * remove `sample: true`. Also: where to park.
+ * needed to try a class?), then remove `sample: true`. Also: where to
+ * park.
  *
  * The same answers are shown for every location until someone says a
  * city differs. To give one city its own answer, add `only: ["sacramento"]`
@@ -48,8 +47,7 @@ const items: FirstClassItem[] = [
   },
   {
     question: "Do I need to be in shape first?",
-    answer: "No. You get in shape by training, not before it. Go at your own pace and say so if you need a breather.",
-    sample: true,
+    answer: "No. All progress is based upon personal achievements and personal goals.",
   },
 ];
 
