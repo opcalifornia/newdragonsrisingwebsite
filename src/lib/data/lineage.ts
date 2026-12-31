@@ -55,7 +55,7 @@ export const lineageArchive: ArchiveEntry[] = [
     chapter: "The association",
     title: "The American Filipino Martial Arts Association",
     body: "New Dragons Rising works in collaboration with the American Filipino Martial Arts Association, whose name the crest carries around its ring.",
-    source: { label: "The association's mission statement", href: "/about" },
+    source: { label: "The association's vision statement", href: "/about" },
   },
   {
     id: "federation",

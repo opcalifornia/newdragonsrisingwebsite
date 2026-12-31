@@ -58,8 +58,9 @@ export default function Home() {
           <Reveal>
             <p className="text-sm uppercase tracking-[0.2em] text-red-highlight">Our Vision</p>
             <p className="mt-6 font-display text-2xl leading-snug text-white sm:text-[2rem] sm:leading-[1.25]">
-              We envision a world where the essence of Filipino martial arts is{" "}
-              <span className="text-gold-foil">celebrated and practiced worldwide.</span>
+              Through our collaboration with the American Filipino Martial Arts Association, we
+              aim to empower individuals with self-defense skills, cultivate community, and{" "}
+              <span className="text-gold-foil">honor the ancestral lineage of these ancient practices.</span>
             </p>
           </Reveal>
           <Reveal delay={0.1} className="flex justify-center">
