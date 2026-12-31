@@ -19,7 +19,7 @@ in previews only, a dashed **TODO** marker beside it.
 | S4 | **The inbox for Sacramento signups** (O.P.'s address) | `SACRAMENTO_LEADS_EMAIL` in Vercel | Sacramento signups are saved under Sacramento in `/admin` and emailed to nobody. They are never sent to the Stockton inbox |
 | S5 | **A public phone and email for Sacramento**, if there should be any | `sacramento.phone`, `sacramento.publicEmail` | "Use the message form for now" |
 | S6 | **Kids in Sacramento?** yes/no, minimum age, own classes or mixed | `sacramento.kidsProgram` | Kids block hidden |
-| S7 | **Anything different about a first class in Sacramento** (parking, which door, what to bring) | `src/lib/data/first-class.ts` | The five shared answers, unconfirmed, hidden on the live site |
+| S7 | **Anything different about a first class in Sacramento** (parking, which door, what to bring) | `src/lib/data/first-class.ts` | The same five answers as Stockton: three in the dojo's words, two unconfirmed and hidden on the live site |
 | S8 | **Sacramento photos** | `public/images/` | Home-school photos, captioned "Photographed at the home school in Stockton" |
 | S9 | **Map pin** (latitude, longitude) for both addresses | `geo` on each location | Left out of the search listing |
 | S10 | **Confirm the intro class is free** in Sacramento, and whether Stockton's is | `introClassFree` on each location | Sacramento says "free intro class" (as briefed); Stockton says "trial class" with no price |
@@ -38,7 +38,7 @@ in previews only, a dashed **TODO** marker beside it.
 | # | Send me | Where it goes | Until then |
 |---|---|---|---|
 | 4 | **Real lesson outlines** for each course (unit and lesson titles), who teaches each, the Arnis course's level | `src/lib/data/modules.ts` | Sample outlines, hidden on the live site |
-| 4a | **The questions students really ask** (age limits, kids, what gear to buy, how often to train) with your answers; and a yes or a correction on each first-class answer | `src/lib/data/faq.ts`, `src/lib/data/first-class.ts` | `/faq` answers only what the site already knows; the first-class answers are samples, hidden on the live site |
+| 4a | **The questions students really ask** (age limits, kids, what gear to buy, how often to train) with your answers; and a yes or a correction on the two first-class answers still unconfirmed ("What do I wear?" and "Do I need to be in shape first?"; the other three are now in your words) | `src/lib/data/faq.ts`, `src/lib/data/first-class.ts` | `/faq` answers only what the site already knows; the first-class answers are samples, hidden on the live site |
 | 4b | **Taekwondo and Kenpo, in your words**: a few sentences on each as you teach it, who teaches it, a photo of each being taught, and whether there will be an online course (title, level, price) | `src/lib/data/arts.ts`, `src/lib/data/modules.ts` | Each has a page, a Stockton class page and an Academy row that says "course being prepared". The text is one general sentence on the art plus the line about Grandmaster Torres's background; the photos are general dojo photos |
 | 4c | **Does Sacramento teach Taekwondo and Kenpo?** and confirm T.E.K. stands for Taekwondo, Esgrima, Kenpo | `src/lib/data/locations.ts`, `src/lib/data/arts.ts` | Sacramento names only Esgrima (with Kali and Arnis). The site says the dojo teaches the three arts and does not spell out the initials |
 | 5 | **Rank names** in order, colours if any, what each requires, which can be tested by video, test fees | `src/lib/data/ranks.ts` | Path shown by level only; testing unpriced |

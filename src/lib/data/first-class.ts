@@ -4,12 +4,15 @@ import type { LocationSlug } from "./locations";
 /**
  * The first-class guide: the questions a nervous beginner actually has.
  *
- * Every answer below is a SENSIBLE DEFAULT, not something the dojo has
- * told us — so each is marked `sample` and is withheld from a production
- * deploy until an instructor confirms or rewrites it.
+ * "What do I bring?", "When should I arrive?" and "Will I have to spar?"
+ * are in the dojo's own words, supplied by the client. The other two are
+ * still SENSIBLE DEFAULTS, not something the dojo has told us — so each
+ * is marked `sample` and is withheld from a production deploy until an
+ * instructor confirms or rewrites it.
  *
- * TODO(client): confirm or correct each answer (uniform? loaner sticks?
- * sparring on day one? where to park?), then remove `sample: true`.
+ * TODO(client): confirm or correct "What do I wear?" (is a uniform
+ * needed to try a class?) and "Do I need to be in shape first?", then
+ * remove `sample: true`. Also: where to park.
  *
  * The same answers are shown for every location until someone says a
  * city differs. To give one city its own answer, add `only: ["sacramento"]`
@@ -33,18 +36,15 @@ const items: FirstClassItem[] = [
   },
   {
     question: "What do I bring?",
-    answer: "Water. If you have your own sticks, bring them; if you don't, we'll lend you a pair.",
-    sample: true,
+    answer: "Water, yourself and the willingness to be a better you.",
   },
   {
     question: "When should I arrive?",
-    answer: "Ten minutes early, so there's time to meet the instructor and tell them about any injuries.",
-    sample: true,
+    answer: "Fifteen minutes early, so there's time to meet the instructor and for a brief orientation.",
   },
   {
     question: "Will I have to spar?",
-    answer: "Not on your first day. A first class is basics — how to stand, how to hold the stick, how to move.",
-    sample: true,
+    answer: "Not on your first day. Your first class will consist of the basics and fundamentals of our system.",
   },
   {
     question: "Do I need to be in shape first?",
