@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { FederationPanel } from "@/components/federation-panel";
 import { AboutTabs } from "@/components/layout/about-tabs";
 import { Reveal } from "@/components/motion/reveal";
 import { Photo } from "@/components/ui/photo";
@@ -7,7 +8,7 @@ import { RattanDivider } from "@/components/ui/rattan-divider";
 export const metadata: Metadata = {
   title: "The Association",
   description:
-    "New Dragons Rising's vision and mission, and its collaboration with the American Filipino Martial Arts Association.",
+    "New Dragons Rising's vision and mission, its collaboration with the American Filipino Martial Arts Association, and its founder's presidency of the United States Eskrima Kali Arnis Federation.",
 };
 
 export default function AboutPage() {
@@ -63,6 +64,10 @@ export default function AboutPage() {
           artists and schools beyond Stockton to train, share and grow
           with us.
         </p>
+      </Reveal>
+
+      <Reveal>
+        <FederationPanel className="mt-14" link={{ href: "/instructors/rudy-torres", label: "About Grandmaster Torres →" }} />
       </Reveal>
     </div>
   );

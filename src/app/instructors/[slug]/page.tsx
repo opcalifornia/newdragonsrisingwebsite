@@ -1,3 +1,5 @@
+import Image from "next/image";
+import { federation } from "@/lib/data/federation";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getAllInstructors, getInstructorBySlug } from "@/lib/content/instructors";
@@ -57,6 +59,23 @@ export default async function InstructorDetailPage({
               </div>
             )}
           </dl>
+
+          {instructor.slug === "rudy-torres" && (
+            <div className="mt-6 flex items-center gap-4 border-t border-surface-border pt-6">
+              <Image
+                src={federation.seal.src}
+                alt={federation.seal.alt}
+                width={80}
+                height={80}
+                sizes="80px"
+                className="h-20 w-20 shrink-0 rounded-full"
+              />
+              <p className="text-sm text-white">
+                President
+                <span className="mt-1 block text-text-muted">{federation.name}</span>
+              </p>
+            </div>
+          )}
         </div>
 
         <div>

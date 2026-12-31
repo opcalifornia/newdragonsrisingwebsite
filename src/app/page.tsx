@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Hero } from "@/components/home/hero";
+import { FederationPanel } from "@/components/federation-panel";
 import { ArtsStrip } from "@/components/home/arts-strip";
 import { IntentRouter } from "@/components/home/intent-router";
 import { MestizoDepth } from "@/components/home/mestizo-depth";
@@ -96,6 +97,12 @@ export default function Home() {
             </Reveal>
           </div>
         </div>
+      </section>
+
+      <section aria-label="The federation" className="mx-auto max-w-5xl px-4 pb-28 sm:px-6 lg:px-8">
+        <Reveal>
+          <FederationPanel link={{ href: "/about/lineage", label: "Read the lineage →" }} />
+        </Reveal>
       </section>
 
       <WeaponsShowcase />

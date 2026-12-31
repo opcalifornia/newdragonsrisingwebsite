@@ -1,5 +1,6 @@
 import { siteConfig, socialLinks } from "@/lib/site-config";
 import { artsLine } from "@/lib/data/arts";
+import { federation } from "@/lib/data/federation";
 import { formatAddress, getAllLocations, type TrainingLocation } from "@/lib/data/locations";
 
 /**
@@ -56,7 +57,12 @@ export function organizationJsonLd(): Record<string, unknown> {
         url: siteConfig.url,
         logo: `${siteConfig.url}/brand/crest-512.png`,
         sport: "Filipino martial arts",
-        founder: { "@type": "Person", name: "Rudy Torres", honorificPrefix: "Grandmaster" },
+        founder: {
+          "@type": "Person",
+          name: "Rudy Torres",
+          honorificPrefix: "Grandmaster",
+          affiliation: { "@type": "Organization", name: federation.name, alternateName: federation.short },
+        },
         telephone: siteConfig.contact.phone,
         email: siteConfig.contact.email,
         areaServed: locations.map((location) => ({

@@ -58,6 +58,14 @@ export const lineageArchive: ArchiveEntry[] = [
     source: { label: "The association's vision statement", href: "/about" },
   },
   {
+    id: "federation",
+    chapter: "The association",
+    title: "President of the United States Eskrima Kali Arnis Federation",
+    body: "Grandmaster Rudy Torres is president of the United States Eskrima Kali Arnis Federation (USEKAF). The federation's seal gives its founding year as 2024.",
+    source: { label: "The association, and the federation's seal", href: "/instructors/rudy-torres" },
+    image: { src: "/brand/usekaf-seal.png", alt: "The seal of the United States Eskrima Kali Arnis Federation: two crossed rattan sticks over a shield in the stars and stripes, marked “Est. 2024”.", contain: true },
+  },
+  {
     id: "crest",
     chapter: "The association",
     title: "The crest",
