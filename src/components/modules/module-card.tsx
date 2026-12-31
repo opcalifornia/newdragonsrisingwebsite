@@ -2,7 +2,8 @@ import Link from "next/link";
 import { CardTilt } from "@/components/motion/card-tilt";
 import { Photo } from "@/components/ui/photo";
 import { SampleBadge } from "@/components/ui/sample-badge";
-import type { TrainingModule } from "@/lib/data/modules";
+import { getArt } from "@/lib/data/arts";
+import { disciplineLabel, type TrainingModule } from "@/lib/data/modules";
 
 export function ModuleCard({ module: m }: { module: TrainingModule }) {
   return (
@@ -19,7 +20,7 @@ export function ModuleCard({ module: m }: { module: TrainingModule }) {
         </div>
         <div className="p-5">
           <div className="flex items-center justify-between text-xs uppercase tracking-wider text-text-muted">
-            <span>{m.discipline}</span>
+            <span>{disciplineLabel(m, getArt(m.art)?.name)}</span>
             <span className="text-gold-core">{m.level}</span>
           </div>
           <h3 className="mt-2 font-display text-lg text-white">{m.title}</h3>

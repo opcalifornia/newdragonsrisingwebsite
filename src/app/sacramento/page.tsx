@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { siteConfig } from "@/lib/site-config";
+import { artsLine } from "@/lib/data/arts";
 import { getLocation } from "@/lib/data/locations";
 import { getTrialSlots } from "@/lib/data/schedule";
 import { locationBreadcrumb } from "@/lib/structured-data";
@@ -16,11 +17,11 @@ const intro = sacramento.introClassFree ? "free intro class" : "intro class";
 
 export const metadata: Metadata = {
   title: "Filipino Martial Arts in Sacramento, CA",
-  description: `${siteConfig.name} is expanding from its home school in Stockton to Sacramento: Escrima, Arnis and Kali taught through the Mestizo Method founded by Grandmaster Rudy Torres. Request a ${intro}.`,
+  description: `${siteConfig.name} is expanding from its home school in Stockton to Sacramento: ${artsLine(sacramento.arts)} taught through the Mestizo Method founded by Grandmaster Rudy Torres. Request a ${intro}.`,
   alternates: { canonical: "/sacramento" },
   openGraph: {
     title: `${siteConfig.name} in Sacramento`,
-    description: `Escrima, Arnis and Kali in Sacramento, through the Mestizo Method. Request a ${intro}.`,
+    description: `${artsLine(sacramento.arts)} in Sacramento, through the Mestizo Method. Request a ${intro}.`,
     url: "/sacramento",
   },
 };
@@ -78,7 +79,7 @@ export default function SacramentoPage() {
           </h1>
           <p className="mt-6 max-w-2xl text-xl leading-relaxed text-text-body">
             {siteConfig.name} is expanding from its home school in Stockton to Sacramento.
-            Escrima, Arnis and Kali, taught through the Mestizo Method founded by
+            {artsLine(sacramento.arts)}, taught through the Mestizo Method founded by
             Grandmaster Rudy Torres.
           </p>
           <div className="mt-9 flex flex-col gap-4 sm:flex-row">

@@ -24,7 +24,7 @@ export const lineageArchive: ArchiveEntry[] = [
     id: "founder",
     chapter: "The founder",
     title: "Grandmaster Rudy Torres",
-    body: "New Dragons Rising was created by Grand Master Rudy Torres. Alongside Escrima, Arnis and Kali, his background includes mastery in Tae Kwon Do and Kenpo Karate.",
+    body: "New Dragons Rising was created by Grand Master Rudy Torres. Alongside Esgrima, Kali and Arnis, his background includes mastery in Tae Kwon Do and Kenpo Karate.",
     source: { label: "David Aviles, “Discovering the Legacy of Grand Master Rudy Torres”", href: "/blog/discovering-the-legacy-of-grand-master-rudy-torres" },
     image: { src: "/images/people/rudy-torres.jpg", alt: "Grandmaster Rudy Torres standing in a black uniform with red trim." },
   },

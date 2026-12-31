@@ -10,7 +10,7 @@ const waiverReviewNote = (
       Do not use this page to collect signatures as-is.
     </strong>{" "}
     This did not exist on the old site at all, and it is the single highest-
-    stakes document on this entire site — Escrima, Arnis, and Kali training
+    stakes document on this entire site — Esgrima, Kali, and Arnis training
     involves real weapons and live sparring, and a real physical injury
     lawsuit is the scenario this document exists to withstand. The text
     below is a solid, standard-form starting draft, but it{" "}
@@ -35,8 +35,8 @@ export default function LiabilityWaiverPage() {
       </p>
 
       <p>
-        In consideration of being permitted to participate in any Escrima,
-        Arnis, Kali, or Mestizo Method training, classes, seminars, or
+        In consideration of being permitted to participate in any Esgrima,
+        Kali, Arnis, Taekwondo, Kenpo, or Mestizo Method training, classes, seminars, or
         related activities offered by {siteConfig.name} (&ldquo;NDR&rdquo;),
         I agree to the following on behalf of myself and, if applicable, my
         minor child or ward:

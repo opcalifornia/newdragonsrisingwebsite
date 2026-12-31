@@ -30,8 +30,8 @@ export const glossary: GlossaryTerm[] = [
     slug: "arnis",
     term: "Arnis",
     definition:
-      "One of the three names most often used for the Filipino martial arts, alongside Escrima and Kali. It is the name written into Philippine law: Republic Act 9850, signed in 2009, declared Arnis the national martial art and sport of the Philippines.",
-    related: ["escrima", "kali"],
+      "One of the three names most often used for the Filipino martial arts, alongside Esgrima and Kali. It is the name written into Philippine law: Republic Act 9850, signed in 2009, declared Arnis the national martial art and sport of the Philippines.",
+    related: ["esgrima", "kali"],
   },
   {
     slug: "baston",
@@ -81,11 +81,11 @@ export const glossary: GlossaryTerm[] = [
     related: ["corto"],
   },
   {
-    slug: "escrima",
-    term: "Escrima",
-    also: ["Eskrima", "Esgrima"],
+    slug: "esgrima",
+    term: "Esgrima",
+    also: ["Escrima", "Eskrima"],
     definition:
-      "From the Spanish esgrima, \"fencing\". One of the three names most often used for the Filipino martial arts. A practitioner is an escrimador, eskrimador or esgrimador.",
+      "Spanish for \"fencing\", and one of the three names most often used for the Filipino martial arts. New Dragons Rising uses this spelling, and teaches Kali and Arnis under it. A practitioner is an esgrimador, escrimador or eskrimador.",
     related: ["arnis", "kali"],
   },
   {
@@ -114,7 +114,7 @@ export const glossary: GlossaryTerm[] = [
     term: "Kali",
     definition:
       "One of the three names most often used for the Filipino martial arts, and the one heard most in the United States. It is often associated with blade-first systems. Where the word comes from is genuinely debated.",
-    related: ["arnis", "escrima"],
+    related: ["arnis", "esgrima"],
   },
   {
     slug: "largo-mano",
@@ -135,7 +135,7 @@ export const glossary: GlossaryTerm[] = [
     term: "Mestizo Method",
     definition:
       "New Dragons Rising's own method. In the association's words: a unique method \"which seamlessly integrates various martial arts disciplines, with a significant emphasis on Esgrima, Kali, and Arnis.\"",
-    related: ["escrima", "kali", "arnis"],
+    related: ["esgrima", "kali", "arnis"],
   },
   {
     slug: "padded-stick",

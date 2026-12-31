@@ -15,6 +15,7 @@ export function Shelf({
   title,
   note,
   anchorId,
+  art,
   focusable,
   children,
 }: {
@@ -25,6 +26,8 @@ export function Shelf({
   note?: ReactNode;
   /** An id for in-page links to land on (e.g. "path"). */
   anchorId?: string;
+  /** The art this row belongs to, when it belongs to one. */
+  art?: string;
   /** Set when the cards aren't links, so the row itself can take keyboard focus and be scrolled. */
   focusable?: boolean;
   children: ReactNode;
@@ -73,6 +76,7 @@ export function Shelf({
   return (
     <section
       id={anchorId}
+      data-art={art}
       aria-labelledby={`${id}-heading`}
       className="group/shelf relative mt-10 scroll-mt-24"
     >

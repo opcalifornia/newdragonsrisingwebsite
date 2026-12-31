@@ -5,7 +5,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { verifySession } from "@/lib/auth/dal";
 import { getEnrollment } from "@/lib/db/enrollments";
-import { getModuleBySlug } from "@/lib/data/modules";
+import { getArt } from "@/lib/data/arts";
+import { disciplineLabel, getModuleBySlug } from "@/lib/data/modules";
 import { PrintButton } from "@/components/academy/print-button";
 
 export const metadata: Metadata = { title: "Certificate", robots: { index: false } };
@@ -50,7 +51,7 @@ export default async function CertificatePage({ params }: { params: Promise<{ sl
           <p className="mt-8 text-sm uppercase tracking-[0.25em] text-[#5c5346]">has completed every lesson of</p>
           <p className="mt-4 font-display text-2xl sm:text-4xl">{m.title}</p>
           <p className="mt-2 text-[#5c5346]">
-            {m.discipline} · {m.level} · The Mestizo Method Academy
+            {disciplineLabel(m, getArt(m.art)?.name)} · {m.level} · The Mestizo Method Academy
           </p>
           <div className="mx-auto mt-10 h-px w-56 bg-[#85712d]" />
           <dl className="mx-auto mt-6 flex max-w-md justify-between text-sm">

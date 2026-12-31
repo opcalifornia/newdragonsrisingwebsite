@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { getCatalog } from "@/lib/academy-catalog";
+import { getCatalog, getCatalogArts } from "@/lib/academy-catalog";
 import { getAllInstructors } from "@/lib/content/instructors";
 import { allAccess, bundleListPrice, getAllBundles } from "@/lib/data/academy";
 import { getAllBlogPosts } from "@/lib/data/blog-posts";
@@ -19,7 +19,7 @@ import { JsonLd } from "@/components/json-ld";
 export const metadata: Metadata = {
   title: "The Mestizo Method Academy",
   description:
-    "Learn Escrima, Arnis and Kali through the Mestizo Method from anywhere: free first lessons, a course-by-course path, rank testing by video or in person, and certificates.",
+    "Learn Esgrima, with Kali and Arnis, through the Mestizo Method from anywhere: free first lessons, a course-by-course path, rank testing by video or in person, and certificates.",
 };
 
 export default function AcademyPage() {
@@ -68,7 +68,7 @@ export default function AcademyPage() {
         </div>
       </div>
 
-      <AcademyHome courses={courses} />
+      <AcademyHome courses={courses} arts={getCatalogArts()} />
 
       <Shelf id="reads" title="Read the lineage">
         {posts.map((post) => (

@@ -33,7 +33,7 @@ const WAYS = [
     href: "/academy",
     kicker: "From anywhere",
     title: "Join the Academy",
-    body: "Study Escrima, Arnis and Kali course by course online. The first unit is free.",
+    body: "Study Esgrima, with Kali and Arnis, course by course online. The first unit is free.",
     cta: "See the Academy",
     image: "/images/dojo/student-crossed-sticks.jpg",
     alt: "A student holding two rattan sticks crossed, medals around his neck.",

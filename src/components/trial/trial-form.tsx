@@ -4,12 +4,13 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useApiForm } from "@/hooks/use-api-form";
 import { FormStatusMessage } from "@/components/ui/form-status-message";
+import { arts } from "@/lib/data/arts";
 import { cn } from "@/lib/utils";
 
 type Lesson = { id: string; title: string };
 type Place = { value: string; label: string; city: string | null };
 
-const ARTS = ["Escrima", "Arnis", "Kali", "Not sure yet"] as const;
+const ARTS = [...arts.map((a) => a.name), "Not sure yet"];
 
 /**
  * Lead capture for the free-lessons funnel, in two short steps.

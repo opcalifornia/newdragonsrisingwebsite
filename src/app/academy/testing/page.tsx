@@ -158,7 +158,7 @@ export default async function TestingPage({
                   lessons, or pick a course.
                 </p>
                 <Link
-                  href="/academy#path"
+                  href="/academy#esgrima"
                   className="mt-4 block rounded-sm bg-red-fill px-6 py-3 text-center text-sm font-medium text-white hover:bg-red-press"
                 >
                   See the courses

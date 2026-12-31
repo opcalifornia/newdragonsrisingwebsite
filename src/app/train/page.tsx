@@ -14,7 +14,7 @@ const stockton = getLocation("stockton");
 export const metadata: Metadata = {
   title: "Train in Stockton",
   description:
-    "Train Escrima, Arnis and Kali in person at the New Dragons Rising home school, 2614 East Poplar Street, Stockton, CA, under Grandmaster Rudy Torres. Book a trial class and see what a first class is like.",
+    "Train Esgrima, Taekwondo and Kenpo in person at the New Dragons Rising home school, 2614 East Poplar Street, Stockton, CA, under Grandmaster Rudy Torres. Book a trial class and see what a first class is like.",
   alternates: { canonical: "/train" },
 };
 

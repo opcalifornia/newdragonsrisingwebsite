@@ -7,7 +7,7 @@ import { JsonLd } from "@/components/json-ld";
 export const metadata: Metadata = {
   title: "Glossary of Filipino Martial Arts",
   description:
-    "Plain-language definitions of Escrima, Arnis and Kali terms: baston, sinawali, largo mano, punyo, espada y daga and more.",
+    "Plain-language definitions of Esgrima, Kali and Arnis terms: baston, sinawali, largo mano, punyo, espada y daga and more.",
 };
 
 export default function GlossaryPage() {

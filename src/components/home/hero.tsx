@@ -3,6 +3,7 @@ import path from "node:path";
 import Image from "next/image";
 import Link from "next/link";
 import { CrestMedallion } from "@/components/brand/crest-medallion";
+import { arts, namesUnder } from "@/lib/data/arts";
 import { heroFilm } from "@/lib/site-config";
 
 // Fixed positions so the server and the browser draw the same embers.
@@ -78,7 +79,7 @@ export function Hero() {
       <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 px-4 pb-20 pt-12 sm:px-6 lg:min-h-[calc(100svh-4rem)] lg:grid-cols-[1.05fr_0.95fr] lg:gap-6 lg:px-8 lg:py-16">
         <div className="order-2 text-center lg:order-1 lg:text-left">
           <p className="text-xs uppercase tracking-[0.32em] text-gold-core sm:text-sm">
-            Escrima · Arnis · Kali
+            {arts.map((a) => a.name).join(" · ")}
             <span className="hidden sm:inline"> — </span>
             <br className="sm:hidden" />
             Stockton · Sacramento
@@ -125,7 +126,7 @@ export function Hero() {
   );
 }
 
-const WORDS = ["Escrima", "Arnis", "Kali", "Mestizo Method", "Fear None", "Respect All"];
+const WORDS = [...arts.flatMap(namesUnder), "Mestizo Method", "Fear None", "Respect All"];
 
 /** "Fear none, respect all" is the motto on the Torres Dojo T.E.K. patch. */
 function Marquee() {

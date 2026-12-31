@@ -3,7 +3,7 @@ export const siteConfig = {
   shortName: "NDR",
   tagline: "Unleash Your Potential",
   description:
-    "New Dragons Rising is a Filipino martial arts association founded by Grandmaster Rudy Torres, teaching Escrima, Arnis, and Kali through the Mestizo Method at its home school in Stockton, CA, and a new location in Sacramento.",
+    "New Dragons Rising is a Filipino martial arts association founded by Grandmaster Rudy Torres, teaching Esgrima, Taekwondo and Kenpo at its home school in Stockton, CA, with Kali and Arnis taught under Esgrima through the Mestizo Method, and a new location in Sacramento.",
   url: "https://www.newdragonsrising.com",
   // The association's own contact details, which are the Stockton home
   // school's. Per-city details (Sacramento included) live in
@@ -67,9 +67,11 @@ export const heroFilm = {
 
 export const primaryNav = [
   { label: "Academy", href: "/academy" },
+  // The three arts; the class pages for each live under /classes.
+  { label: "Arts", href: "/arts", also: ["/classes"] },
   // One entry for both cities: /train is the home school and carries the
   // Stockton / Sacramento switcher. `also` keeps it lit on /sacramento.
-  { label: "Train", href: "/train", also: ["/sacramento", "/classes"] },
+  { label: "Train", href: "/train", also: ["/sacramento"] },
   { label: "Seminars", href: "/seminars" },
   { label: "Shop", href: "/shop" },
   { label: "Lineage", href: "/about" },
@@ -83,6 +85,7 @@ export const footerNav = [
     title: "Learn",
     links: [
       { label: "The Academy", href: "/academy" },
+      { label: "The arts", href: "/arts" },
       { label: "Start free", href: "/trial" },
       { label: "Rank testing", href: "/academy/testing" },
       { label: "Video library", href: "/videos" },
@@ -96,9 +99,9 @@ export const footerNav = [
     links: [
       { label: "Train in Stockton", href: "/train" },
       { label: "Train in Sacramento", href: "/sacramento" },
-      { label: "Escrima classes", href: "/classes/escrima-stockton" },
-      { label: "Arnis classes", href: "/classes/arnis-stockton" },
-      { label: "Kali classes", href: "/classes/kali-stockton" },
+      { label: "Esgrima classes", href: "/classes/esgrima-stockton" },
+      { label: "Taekwondo classes", href: "/classes/taekwondo-stockton" },
+      { label: "Kenpo classes", href: "/classes/kenpo-stockton" },
       { label: "Seminars & events", href: "/seminars" },
       { label: "Instructors", href: "/instructors" },
       { label: "Shop", href: "/shop" },

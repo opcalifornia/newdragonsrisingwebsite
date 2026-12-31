@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Hero } from "@/components/home/hero";
+import { ArtsStrip } from "@/components/home/arts-strip";
 import { IntentRouter } from "@/components/home/intent-router";
 import { MestizoDepth } from "@/components/home/mestizo-depth";
 import { WeaponsShowcase } from "@/components/home/weapons-showcase";
@@ -27,6 +28,7 @@ export default function Home() {
     <>
       <Hero />
       <IntentRouter />
+      <ArtsStrip />
 
       {/* Vision — the old site's own words, beside the patch it showed with them. */}
       <section className="relative overflow-hidden border-y border-white/10 bg-surface py-24">
@@ -173,7 +175,7 @@ export default function Home() {
                 Learn the Method from anywhere
               </h2>
               <p className="mt-4 max-w-2xl text-lg text-text-body">
-                Three courses, three disciplines, one path. The first unit of the beginners
+                Three Esgrima courses, with Kali and Arnis among them, on one path. The first unit of the beginners
                 course is free.
               </p>
             </div>

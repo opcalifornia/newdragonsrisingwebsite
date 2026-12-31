@@ -15,6 +15,10 @@
  *  - the whole "Mestizo Method Foundations" course (`sample: true`), which
  *    the old site never listed.
  *
+ * Every course so far belongs to Esgrima, which is where Kali and Arnis
+ * are taught. Taekwondo and Kenpo have no online course yet: nothing is
+ * listed for them and the Academy says so.
+ *
  * TODO(client): real unit/lesson titles per course, who teaches each, the
  * level of the Arnis course, and which formats each is offered in.
  *
@@ -24,10 +28,12 @@
  */
 
 import { showSampleData, withoutHiddenSamples } from "@/lib/sample-data";
+import type { ArtSlug } from "./arts";
 
 export type ModuleLevel = "Beginner" | "Intermediate" | "Advanced" | "Instructor";
 export type ModuleFormat = "video" | "live-seminar" | "in-person";
-export type ModuleDiscipline = "Escrima" | "Arnis" | "Kali" | "Mestizo Method";
+/** The name the course is filed under within its art: Kali and Arnis sit under Esgrima. */
+export type ModuleDiscipline = "Esgrima" | "Arnis" | "Kali" | "Mestizo Method" | "Taekwondo" | "Kenpo";
 
 export type TrainingModule = {
   slug: string;
@@ -35,6 +41,8 @@ export type TrainingModule = {
   tagline: string;
   /** The old site's own description of the course. */
   description?: string;
+  /** Which of the dojo's arts this course belongs to (src/lib/data/arts.ts). */
+  art: ArtSlug;
   discipline: ModuleDiscipline;
   level: ModuleLevel;
   format: ModuleFormat[];
@@ -67,10 +75,11 @@ export const trainingModules: TrainingModule[] = [
   {
     slug: "esgrima-basics",
     title: "Esgrima Basics",
-    tagline: "Master the Art of Escrima",
+    tagline: "Master the Art of Esgrima",
     description:
-      "Dive into the fundamentals of Escrima with our comprehensive beginners course. Learn striking, blocking, and footwork techniques essential for self-defense and sports. Expertise grounded in the legacy of Grand Master Rudy Torres.",
-    discipline: "Escrima",
+      "Dive into the fundamentals of Esgrima with our comprehensive beginners course. Learn striking, blocking, and footwork techniques essential for self-defense and sports. Expertise grounded in the legacy of Grand Master Rudy Torres.",
+    art: "esgrima",
+    discipline: "Esgrima",
     level: "Beginner",
     format: ["video", "in-person"],
     priceUsd: 100,
@@ -115,6 +124,7 @@ export const trainingModules: TrainingModule[] = [
     tagline: "Comprehensive Foundation in Arnis",
     description:
       "Achieve mastery in Arnis through this extensive course, which covers a wide range of techniques and styles. Delve into the rich history and lineage under the guidance of Grand Master Rudy Torres.",
+    art: "esgrima",
     discipline: "Arnis",
     level: "Intermediate",
     format: ["video", "live-seminar"],
@@ -160,6 +170,7 @@ export const trainingModules: TrainingModule[] = [
     tagline: "Experience Kali Like Never Before",
     description:
       "Elevate your Kali skills in this advanced class, focusing on intricate weapon handling and defensive strategies. Gain insight into the global impact and cultural significance of Filipino Martial Arts.",
+    art: "esgrima",
     discipline: "Kali",
     level: "Advanced",
     format: ["live-seminar", "in-person"],
@@ -203,6 +214,7 @@ export const trainingModules: TrainingModule[] = [
     slug: "mestizo-method-foundations",
     title: "Mestizo Method Foundations",
     tagline: "Where Esgrima, Kali, and Arnis converge",
+    art: "esgrima",
     discipline: "Mestizo Method",
     level: "Beginner",
     format: ["in-person"],
@@ -221,7 +233,7 @@ export const trainingModules: TrainingModule[] = [
       alt: "Two members standing with championship belts.",
     },
     heritage:
-      "The Mestizo Method isn't a style someone invented — it's a lifetime Grandmaster Rudy Torres spent drawing Escrima, Arnis, and Kali together into one coherent art, then handing it to the instructors who trained under him to carry forward. What you learn in this module descends directly from that lineage. You're not learning about it — you're joining it.",
+      "The Mestizo Method isn't a style someone invented — it's a lifetime Grandmaster Rudy Torres spent drawing Esgrima, Kali, and Arnis together into one coherent art, then handing it to the instructors who trained under him to carry forward. What you learn in this module descends directly from that lineage. You're not learning about it — you're joining it.",
     prerequisites: [],
     whatYouLearn: [
       "The core principles behind the Mestizo Method",
@@ -249,6 +261,11 @@ export function getAllModules() {
 
 export function getModuleBySlug(slug: string) {
   return getAllModules().find((m) => m.slug === slug);
+}
+
+/** "Esgrima" for a course filed under its art's own name, "Esgrima · Kali" for one filed under a name within it. */
+export function disciplineLabel(m: Pick<TrainingModule, "discipline">, artName?: string) {
+  return artName && artName !== m.discipline ? `${artName} · ${m.discipline}` : m.discipline;
 }
 
 /** A stand-in outline shows (badged) in previews and is withheld on the live site. */

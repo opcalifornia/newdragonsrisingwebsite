@@ -1,4 +1,5 @@
 import { siteConfig } from "@/lib/site-config";
+import type { ArtSlug } from "./arts";
 import type { ClassSlot, KidsProgram } from "./schedule";
 
 /**
@@ -32,6 +33,8 @@ export type TrainingLocation = {
   descriptor: string;
   /** Who heads the school here, as named on the site. */
   head: { name: string; title: string; instructorSlug: string } | null;
+  /** Which of the dojo's arts are taught here (src/lib/data/arts.ts). */
+  arts: ArtSlug[];
   /** Slugs from content/instructors of the people who teach here. */
   instructorSlugs: string[];
   /**
@@ -58,6 +61,8 @@ const locations: Record<LocationSlug, TrainingLocation> = {
     href: "/train",
     descriptor: "Home school",
     head: { name: "Rudy Torres", title: "Grandmaster", instructorSlug: "rudy-torres" },
+    // From the client: Torres Dojo T.E.K. teaches Esgrima, Taekwondo and Kenpo.
+    arts: ["esgrima", "taekwondo", "kenpo"],
     // TODO(client): which instructors teach in Stockton, once the Sacramento roster is known.
     instructorSlugs: [],
     enrollmentContact: null,
@@ -88,6 +93,8 @@ const locations: Record<LocationSlug, TrainingLocation> = {
     descriptor: "New location",
     // TODO(client): who heads and who teaches the Sacramento classes (names, ranks, and a bio and photo for each).
     head: null,
+    // TODO(client): does Sacramento also teach Taekwondo and Kenpo? Until confirmed, only Esgrima is named there.
+    arts: ["esgrima"],
     instructorSlugs: [],
     enrollmentContact: { name: "O.P. Scurrah", role: "Sacramento enrollment" },
     // TODO(client): Sacramento training address — venue name, street address and ZIP.

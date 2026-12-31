@@ -83,7 +83,7 @@ export const products: Product[] = [
     kind: "physical",
     needs: ["starting-out", "train-at-home"],
     priceUsd: 24,
-    description: "Rattan stick for Escrima, Arnis, and Kali drilling.",
+    description: "Rattan stick for Esgrima, Kali, and Arnis drilling.",
     variants: [{ label: "Length", options: ['26"', '28"', '30"'] }],
     sample: true,
   },

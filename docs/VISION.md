@@ -1,7 +1,7 @@
 # New Dragons Rising — Vision
 
 The goal: turn a school website into **the online home of the Mestizo Method** —
-the place a stranger anywhere in the world can go from "what is Escrima?" to a
+the place a stranger anywhere in the world can go from "what is Esgrima?" to a
 ranked student, and the place Stockton walks in the door.
 
 This document is the plan the `evolve/vast` branch builds against. Anything
@@ -111,7 +111,7 @@ it is set.
 | Rank testing | `/academy/testing` | Built; rank names and fees **need data** |
 | Certificates | `/account/certificates/[slug]` | Built |
 | Train in Stockton | `/train` | Built; schedule and kids block **need data** |
-| Local search pages | `/classes/[slug]` | Built (Escrima, Arnis, Kali in Stockton) |
+| Local search pages | `/classes/[slug]` | Built (Esgrima, Taekwondo, Kenpo in Stockton, plus Kali and Arnis under Esgrima) |
 | Affiliate + instructor program | `/affiliates` | Built; requirements and fees **need data** |
 | School directory | `/schools` | Built; empty until first affiliate |
 | Seminars + recordings | `/seminars` | Built; events are sample data |

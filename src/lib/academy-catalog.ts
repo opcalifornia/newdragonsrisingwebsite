@@ -1,5 +1,7 @@
 import { getAcademyPath } from "@/lib/data/academy";
-import { isOutlineVisible, type TrainingModule } from "@/lib/data/modules";
+import { getArt, getArts, type ArtSlug } from "@/lib/data/arts";
+import { DEFAULT_LOCATION, getLocation } from "@/lib/data/locations";
+import { disciplineLabel, isOutlineVisible, type TrainingModule } from "@/lib/data/modules";
 import { isFreePreviewLesson, TRIAL_MODULE_SLUG } from "@/lib/data/trial-offer";
 
 /**
@@ -22,7 +24,19 @@ export type CatalogLesson = {
   thumb: string;
   courseSlug: string;
   courseTitle: string;
-  discipline: string;
+};
+
+/** One of the dojo's arts, as the Academy lays its rows out. */
+export type CatalogArt = {
+  slug: ArtSlug;
+  name: string;
+  /** Names taught under it, e.g. Kali and Arnis under Esgrima. */
+  includes: string[];
+  /** The art's own page. */
+  href: string;
+  /** Where it is taught in person, for an art with nothing to watch yet. */
+  classPage: string;
+  classLabel: string;
 };
 
 export type CatalogCourse = {
@@ -30,10 +44,12 @@ export type CatalogCourse = {
   title: string;
   tagline: string;
   description: string;
+  art: ArtSlug;
+  /** "Esgrima", or "Esgrima · Kali" for a course filed under a name within the art. */
   discipline: string;
   level: string;
   priceUsd: number;
-  /** 1-based place on the path from beginner to instructor. */
+  /** 1-based place on its art's path from beginner to instructor. */
   order: number;
   poster: CatalogImage;
   backdrop: CatalogImage;
@@ -64,7 +80,6 @@ export function toCatalogCourse(m: TrainingModule, order: number): CatalogCourse
           thumb: (u + l) % 2 === 0 ? m.backdrop.src : m.image.src,
           courseSlug: m.slug,
           courseTitle: m.title,
-          discipline: m.discipline,
         })),
       )
     : [];
@@ -74,7 +89,8 @@ export function toCatalogCourse(m: TrainingModule, order: number): CatalogCourse
     title: m.title,
     tagline: m.tagline,
     description: m.description ?? m.tagline,
-    discipline: m.discipline,
+    art: m.art,
+    discipline: disciplineLabel(m, getArt(m.art)?.name),
     level: m.level,
     priceUsd: m.priceUsd,
     order,
@@ -88,10 +104,24 @@ export function toCatalogCourse(m: TrainingModule, order: number): CatalogCourse
   };
 }
 
+/** Every course, art by art, each art's courses in path order and numbered from one. */
 export function getCatalog(): CatalogCourse[] {
-  return getAcademyPath()
-    .flatMap((step) => step.modules)
-    .map((m, i) => toCatalogCourse(m, i + 1));
+  const inPathOrder = getAcademyPath().flatMap((step) => step.modules);
+  return getArts().flatMap((art) =>
+    inPathOrder.filter((m) => m.art === art.slug).map((m, i) => toCatalogCourse(m, i + 1)),
+  );
+}
+
+export function getCatalogArts(): CatalogArt[] {
+  const home = getLocation(DEFAULT_LOCATION);
+  return getArts().map((art) => ({
+    slug: art.slug,
+    name: art.name,
+    includes: art.branches.map((b) => b.name),
+    href: `/arts/${art.slug}`,
+    classPage: art.classPage,
+    classLabel: `${art.name} classes in ${home.city}`,
+  }));
 }
 
 /** What the signed-in visitor has done, as /api/academy/progress returns it. */

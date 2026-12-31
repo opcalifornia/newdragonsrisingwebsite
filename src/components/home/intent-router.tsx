@@ -43,7 +43,7 @@ const INTENTS = [
     href: "/academy",
     kicker: "I want the whole art",
     title: "Follow the Academy path",
-    body: "Escrima, Arnis and Kali, course by course, from anywhere.",
+    body: "Esgrima, with Kali and Arnis, course by course, from anywhere.",
     image: "/images/dojo/sparring-overhead.jpg",
     alt: "Two men sparring with rattan sticks, one striking from overhead.",
     position: "object-center",

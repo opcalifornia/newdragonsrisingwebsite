@@ -21,8 +21,8 @@ export type Bundle = {
 export const bundles: Bundle[] = [
   {
     slug: "three-disciplines",
-    title: "The Three Disciplines",
-    blurb: "Escrima, Arnis and Kali together — the three arts the Mestizo Method is built from.",
+    title: "The Esgrima Courses",
+    blurb: "Esgrima Basics, the Arnis course and the Kali course together: everything taught under Esgrima.",
     moduleSlugs: ["esgrima-basics", "arnis-mastery-course", "kali-advanced-techniques"],
     priceUsd: 380,
     sample: true,

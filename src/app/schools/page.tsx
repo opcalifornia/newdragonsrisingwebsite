@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { getSchoolsByRegion } from "@/lib/data/affiliates";
 import { siteConfig } from "@/lib/site-config";
+import { artsLine } from "@/lib/data/arts";
 import { cityLine, formatAddress, getLocation } from "@/lib/data/locations";
 import { TodoBadge } from "@/components/ui/todo-badge";
 
@@ -14,6 +15,7 @@ export default function SchoolsPage() {
   const groups = getSchoolsByRegion();
   const { contact } = siteConfig;
   const sacramento = getLocation("sacramento");
+  const stockton = getLocation("stockton");
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-20 sm:px-6 lg:px-8">
@@ -34,7 +36,7 @@ export default function SchoolsPage() {
           <p className="mt-1 text-text-body">
             {contact.address.line1}, {contact.address.city}, {contact.address.state} {contact.address.zip}
           </p>
-          <p className="mt-1 text-sm text-text-muted">Grandmaster Rudy Torres · Escrima, Arnis, Kali</p>
+          <p className="mt-1 text-sm text-text-muted">Grandmaster Rudy Torres · {artsLine(stockton.arts)}</p>
           <Link href="/train" className="mt-4 inline-block border-b border-gold-core pb-1 text-sm text-white hover:text-gold-highlight">
             Train here →
           </Link>
@@ -48,7 +50,7 @@ export default function SchoolsPage() {
             {formatAddress(sacramento) ?? `${cityLine(sacramento)}. Training address to be announced.`}
             {!sacramento.address && <TodoBadge what="Sacramento address" />}
           </p>
-          <p className="mt-1 text-sm text-text-muted">The same dojo in a second city · Escrima, Arnis, Kali</p>
+          <p className="mt-1 text-sm text-text-muted">The same dojo in a second city · {artsLine(sacramento.arts)}</p>
           <Link href={sacramento.href} className="mt-4 inline-block border-b border-gold-core pb-1 text-sm text-white hover:text-gold-highlight">
             Train here →
           </Link>

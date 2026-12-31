@@ -55,7 +55,7 @@ export function getChallengeDays(): ChallengeDay[] {
       subject: "Day 3 — the words of the art",
       heading: "Learn the names",
       body: [
-        "Escrima, Arnis, Kali. Baston, punyo, sinawali. The arts carry their history in their vocabulary — Spanish, Tagalog, Cebuano and more, layered on top of each other.",
+        "Esgrima, Kali, Arnis. Baston, punyo, sinawali. The arts carry their history in their vocabulary — Spanish, Tagalog, Cebuano and more, layered on top of each other.",
         "Today, read through the glossary. You'll hear every one of these words on the mat.",
       ],
       cta: { label: "Read the glossary", path: "/glossary" },

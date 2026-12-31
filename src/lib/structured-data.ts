@@ -1,4 +1,5 @@
 import { siteConfig, socialLinks } from "@/lib/site-config";
+import { artsLine } from "@/lib/data/arts";
 import { formatAddress, getAllLocations, type TrainingLocation } from "@/lib/data/locations";
 
 /**
@@ -18,7 +19,7 @@ export function locationJsonLd(location: TrainingLocation): Record<string, unkno
     "@type": "SportsActivityLocation",
     "@id": locationId(location),
     name: `${siteConfig.name} — ${location.city}`,
-    description: `Escrima, Arnis and Kali classes in ${location.city}, ${location.region}, taught through the Mestizo Method founded by Grandmaster Rudy Torres.`,
+    description: `${artsLine(location.arts)} classes in ${location.city}, ${location.region}, at the school founded by Grandmaster Rudy Torres.`,
     url: `${siteConfig.url}${location.href}`,
     image: `${siteConfig.url}/brand/og-base.jpg`,
     parentOrganization: { "@id": ORG_ID },

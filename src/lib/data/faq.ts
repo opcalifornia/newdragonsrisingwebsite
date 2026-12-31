@@ -1,4 +1,5 @@
 import { showSampleData } from "@/lib/sample-data";
+import { artNames, underLine } from "./arts";
 import { getFirstClassGuide } from "./first-class";
 import { DEFAULT_LOCATION, formatAddress, getAllLocations } from "./locations";
 import { getAllModules } from "./modules";
@@ -64,7 +65,7 @@ export function getFaq(): FaqGroup[] {
         {
           question: "Which course should I start with?",
           answer: `${offer.module.title}. It is the one with the free unit, and the Academy lists the rest in order after it.`,
-          link: { label: "See the path", href: "/academy#path" },
+          link: { label: "See the path", href: `/academy#${offer.module.art}` },
         },
       ]
     : [];
@@ -130,8 +131,8 @@ export function getFaq(): FaqGroup[] {
     {
       question: "What do you teach?",
       answer:
-        "Escrima, Arnis and Kali, the Filipino martial arts, taught together through the Mestizo Method founded by Grandmaster Rudy Torres.",
-      link: { label: "The Mestizo Method", href: "/about/mestizo-method" },
+        `${artNames()}. ${underLine()} Esgrima is the dojo's Filipino martial art, taught through the Mestizo Method founded by Grandmaster Rudy Torres.`,
+      link: { label: "The arts", href: "/arts" },
     },
     {
       question: "What do the words mean?",

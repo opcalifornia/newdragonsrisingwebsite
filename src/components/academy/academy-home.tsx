@@ -1,11 +1,12 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { Fragment, useEffect, useState } from "react";
 import Link from "next/link";
 import { Play } from "lucide-react";
 import {
   NO_PROGRESS,
   type AcademyProgress,
+  type CatalogArt,
   type CatalogCourse,
   type CatalogLesson,
 } from "@/lib/academy-catalog";
@@ -17,15 +18,17 @@ import { useMyList } from "./my-list";
 import { Shelf } from "./shelf";
 
 /**
- * The browsing half of the Academy: the billboard, the discipline
- * filter and every row built from the courses. The page itself is
+ * The browsing half of the Academy: the billboard, the art filter and
+ * the rows, grouped by art. An art with courses gets its path, its free
+ * lessons and the rest of its lessons; an art with nothing to watch yet
+ * gets one honest card saying so. The page itself is
  * prerendered; what a signed-in student owns and has finished arrives
  * afterwards from /api/academy/progress and adds the "Continue
  * training" row and the "Yours" tags.
  */
-export function AcademyHome({ courses }: { courses: CatalogCourse[] }) {
+export function AcademyHome({ courses, arts }: { courses: CatalogCourse[]; arts: CatalogArt[] }) {
   const [progress, setProgress] = useState<AcademyProgress>(NO_PROGRESS);
-  const [discipline, setDiscipline] = useState("All");
+  const [art, setArt] = useState("All");
   const { list } = useMyList();
 
   useEffect(() => {
@@ -57,8 +60,7 @@ export function AcademyHome({ courses }: { courses: CatalogCourse[] }) {
     return { href: next.href, label: finished(course).length > 0 ? "Resume" : "Start the course" };
   }
 
-  const disciplines = [...new Set(courses.map((c) => c.discipline))];
-  const shown = courses.filter((c) => discipline === "All" || c.discipline === discipline);
+  const shownArts = arts.filter((a) => art === "All" || a.name === art);
 
   // Courses the student has started (has a row for) and not finished, with the lesson they are up to.
   const inProgress = courses.flatMap((course) => {
@@ -69,37 +71,32 @@ export function AcademyHome({ courses }: { courses: CatalogCourse[] }) {
   });
 
   const listed = courses.filter((c) => list.includes(c.slug));
-  const freeLessons = shown.flatMap((c) => c.lessons.filter((l) => l.free));
-  const freeCourse = shown.find((c) => c.freeHref);
-  const otherLessons = shown.flatMap((c) => c.lessons.filter((l) => !l.free));
-  const sampleTitles = shown.some((c) => c.outlineIsSample && c.lessons.length > 0) && (
-    <SampleBadge label="Sample titles" />
-  );
+  const link = "text-sm text-white underline decoration-gold-core underline-offset-4 hover:text-gold-highlight";
 
   return (
     <>
       <Billboard courses={courses} resumeFor={resumeFor} />
 
-      {disciplines.length > 1 && (
+      {arts.length > 1 && (
         <div
           role="group"
-          aria-label="Show one discipline"
+          aria-label="Show one art"
           className="shelf-pad shelf-scroll relative mt-6 flex gap-2 overflow-x-auto"
         >
-          {["All", ...disciplines].map((d) => (
+          {["All", ...arts.map((a) => a.name)].map((name) => (
             <button
-              key={d}
+              key={name}
               type="button"
-              aria-pressed={discipline === d}
-              onClick={() => setDiscipline(d)}
+              aria-pressed={art === name}
+              onClick={() => setArt(name)}
               className={cn(
                 "h-9 shrink-0 rounded-full border px-3.5 text-[13px] transition-colors motion-reduce:transition-none",
-                discipline === d
+                art === name
                   ? "border-gold-core bg-gold-core/10 text-gold-highlight"
                   : "border-white/15 text-text-body hover:border-white/40",
               )}
             >
-              {d}
+              {name}
             </button>
           ))}
         </div>
@@ -127,57 +124,110 @@ export function AcademyHome({ courses }: { courses: CatalogCourse[] }) {
         </Shelf>
       )}
 
-      <Shelf
-        id="path"
-        anchorId="path"
-        title="The path, in order"
-        note={<p className="text-[13px] text-text-muted">Start at one.</p>}
-      >
-        {shown.map((course) => (
-          <CoursePoster key={course.slug} course={course} owned={owns(course.slug)} numbered />
-        ))}
-      </Shelf>
+      {shownArts.map((a) => {
+        const mine = courses.filter((c) => c.art === a.slug);
 
-      {freeCourse && freeLessons.length > 0 && (
-        <Shelf id="free" title="Free to watch" note={sampleTitles}>
-          {freeLessons.map((lesson) => (
-            <LessonCard key={`${lesson.courseSlug}:${lesson.id}`} lesson={lesson} playable />
-          ))}
-          <li
-            data-discipline={freeCourse.discipline}
-            className="flex w-[72vw] max-w-[300px] flex-col justify-between gap-4 rounded-md border border-gold-core bg-gradient-to-br from-gold-core/15 to-transparent to-60% p-4 lg:w-[318px] lg:max-w-none"
-          >
-            <div>
-              <p className="font-display text-lg leading-tight text-white">
-                The opening lessons of {freeCourse.title} are free
-              </p>
-              <p className="mt-2 text-[13.5px] leading-relaxed text-text-body">
-                Watch them now, or have five short emails walk you through them over five days.
-              </p>
-            </div>
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-              <Link
-                href={freeCourse.freeHref!}
-                className="inline-flex h-11 items-center gap-2 rounded-sm bg-gold-core px-4 text-sm font-semibold text-black transition-colors hover:bg-gold-highlight motion-reduce:transition-none"
+        if (mine.length === 0) {
+          return (
+            <Shelf key={a.slug} id={a.slug} anchorId={a.slug} art={a.name} title={a.name}>
+              <li className="flex w-[80vw] max-w-[360px] flex-col justify-between gap-5 rounded-md border border-dashed border-white/25 p-5 lg:w-[380px] lg:max-w-none">
+                <div>
+                  <p className="font-display text-lg leading-tight text-white">The {a.name} course is being prepared</p>
+                  <p className="mt-2 text-[13.5px] leading-relaxed text-text-body">
+                    There is nothing to watch here yet. {a.name} is taught in person.
+                  </p>
+                </div>
+                <div className="flex flex-wrap gap-x-5 gap-y-2">
+                  <Link href={a.classPage} className={link}>
+                    {a.classLabel}
+                  </Link>
+                  <Link href={a.href} className={link}>
+                    About {a.name}
+                  </Link>
+                </div>
+              </li>
+            </Shelf>
+          );
+        }
+
+        const freeLessons = mine.flatMap((c) => c.lessons.filter((l) => l.free));
+        const freeCourse = mine.find((c) => c.freeHref);
+        const otherLessons = mine.flatMap((c) => c.lessons.filter((l) => !l.free));
+        const sampleTitles = mine.some((c) => c.outlineIsSample && c.lessons.length > 0) && (
+          <SampleBadge label="Sample titles" />
+        );
+
+        return (
+          <Fragment key={a.slug}>
+            <Shelf
+              id={a.slug}
+              anchorId={a.slug}
+              art={a.name}
+              title={a.name}
+              note={
+                <p className="text-[13px] text-text-muted">
+                  {a.includes.length > 0 && `${a.includes.join(" and ")} are taught here. `}
+                  Start at one.{" "}
+                  <Link href={a.href} className="text-text-body underline underline-offset-4 hover:text-white">
+                    About {a.name}
+                  </Link>
+                </p>
+              }
+            >
+              {mine.map((course) => (
+                <CoursePoster key={course.slug} course={course} owned={owns(course.slug)} numbered />
+              ))}
+            </Shelf>
+
+            {freeCourse && freeLessons.length > 0 && (
+              <Shelf id={`${a.slug}-free`} art={a.name} title={`${a.name}, free to watch`} note={sampleTitles}>
+                {freeLessons.map((lesson) => (
+                  <LessonCard key={`${lesson.courseSlug}:${lesson.id}`} lesson={lesson} playable />
+                ))}
+                <li className="flex w-[72vw] max-w-[300px] flex-col justify-between gap-4 rounded-md border border-gold-core bg-gradient-to-br from-gold-core/15 to-transparent to-60% p-4 lg:w-[318px] lg:max-w-none">
+                  <div>
+                    <p className="font-display text-lg leading-tight text-white">
+                      The opening lessons of {freeCourse.title} are free
+                    </p>
+                    <p className="mt-2 text-[13.5px] leading-relaxed text-text-body">
+                      Watch them now, or have five short emails walk you through them over five days.
+                    </p>
+                  </div>
+                  <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+                    <Link
+                      href={freeCourse.freeHref!}
+                      className="inline-flex h-11 items-center gap-2 rounded-sm bg-gold-core px-4 text-sm font-semibold text-black transition-colors hover:bg-gold-highlight motion-reduce:transition-none"
+                    >
+                      <Play size={15} fill="currentColor" aria-hidden="true" />
+                      Start watching
+                    </Link>
+                    <Link href="/trial" className={link}>
+                      Get the emails
+                    </Link>
+                  </div>
+                </li>
+              </Shelf>
+            )}
+
+            {otherLessons.length > 0 && (
+              <Shelf
+                id={`${a.slug}-lessons`}
+                art={a.name}
+                title={progress.authenticated ? `More ${a.name} lessons` : `Inside the ${a.name} courses`}
+                note={sampleTitles}
               >
-                <Play size={15} fill="currentColor" aria-hidden="true" />
-                Start watching
-              </Link>
-              <Link href="/trial" className="text-sm text-white underline decoration-gold-core underline-offset-4 hover:text-gold-highlight">
-                Get the emails
-              </Link>
-            </div>
-          </li>
-        </Shelf>
-      )}
-
-      {otherLessons.length > 0 && (
-        <Shelf id="lessons" title={progress.authenticated ? "More lessons" : "Inside the courses"} note={sampleTitles}>
-          {otherLessons.map((lesson) => (
-            <LessonCard key={`${lesson.courseSlug}:${lesson.id}`} lesson={lesson} playable={owns(lesson.courseSlug)} />
-          ))}
-        </Shelf>
-      )}
+                {otherLessons.map((lesson) => (
+                  <LessonCard
+                    key={`${lesson.courseSlug}:${lesson.id}`}
+                    lesson={lesson}
+                    playable={owns(lesson.courseSlug)}
+                  />
+                ))}
+              </Shelf>
+            )}
+          </Fragment>
+        );
+      })}
     </>
   );
 }

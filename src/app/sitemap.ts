@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { siteConfig } from "@/lib/site-config";
 import { getAllInstructors } from "@/lib/content/instructors";
+import { getArts } from "@/lib/data/arts";
 import { getAllModules } from "@/lib/data/modules";
 import { getAllProducts } from "@/lib/data/products";
 import { getAllEvents } from "@/lib/data/events";
@@ -19,9 +20,7 @@ const staticRoutes = [
   "/academy/testing",
   "/train",
   "/sacramento",
-  "/classes/escrima-stockton",
-  "/classes/arnis-stockton",
-  "/classes/kali-stockton",
+  "/arts",
   "/affiliates",
   "/schools",
   "/glossary",
@@ -45,6 +44,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     lastModified: now,
   }));
 
+  for (const art of getArts()) {
+    entries.push({ url: `${base}/arts/${art.slug}`, lastModified: now });
+    for (const page of [art.classPage, ...art.branches.map((b) => b.classPage)]) {
+      entries.push({ url: `${base}${page}`, lastModified: now });
+    }
+  }
   for (const i of getAllInstructors()) {
     entries.push({ url: `${base}/instructors/${i.slug}`, lastModified: now });
   }

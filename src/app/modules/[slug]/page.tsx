@@ -4,7 +4,8 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { ChevronLeft, Play } from "lucide-react";
 import { getCatalog, lessonHref } from "@/lib/academy-catalog";
-import { getAllModules, getModuleBySlug, isOutlineVisible } from "@/lib/data/modules";
+import { getArt } from "@/lib/data/arts";
+import { disciplineLabel, getAllModules, getModuleBySlug, isOutlineVisible } from "@/lib/data/modules";
 import { isFreePreviewLesson, TRIAL_MODULE_SLUG } from "@/lib/data/trial-offer";
 import { getInstructorBySlug } from "@/lib/content/instructors";
 import { siteConfig } from "@/lib/site-config";
@@ -117,7 +118,9 @@ export default async function ModuleDetailPage({
 
         <div className="relative mx-auto -mt-20 max-w-6xl px-4 sm:-mt-28 sm:px-6 lg:px-8">
           <div className="flex flex-wrap items-center gap-3">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-red-highlight">{m.discipline}</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-red-highlight">
+              {disciplineLabel(m, getArt(m.art)?.name)}
+            </p>
             {m.sample && <SampleBadge label="Sample course" />}
           </div>
           <h1 className="mt-2 max-w-3xl font-display text-[clamp(1.9rem,7.4vw,3.5rem)] font-bold leading-[1.05] text-white">
